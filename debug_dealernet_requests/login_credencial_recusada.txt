@@ -1,0 +1,3 @@
+status=200
+url_final=https://saldanhamoreira.dealernetworkflow.com.br/LoginAux.aspx?Windows
+cookies=ASP.NET_SessionId,GX_SESSION_ID,GxTZOffset,Usuario

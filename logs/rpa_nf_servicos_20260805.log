@@ -1,0 +1,86 @@
+2026-08-05 12:06:10 | INFO     | Iniciando RPA - Lancamento NFS - Saldanha Moreira - VALIDACAO SEM GRAVAR - somente requests
+2026-08-05 12:06:10 | INFO     | Consultando processo/protocolo Holmes: 20260803153322
+2026-08-05 12:06:10 | DEBUG    | Consultando tarefas do processo 20260803153322 com status=opened
+2026-08-05 12:06:12 | ERROR    | Erro critico: Client error '401 Unauthorized' for url 'https://app-api.holmesdoc.io/v2/search'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+2026-08-05 12:06:13 | INFO     | Relatório salvo: C:\Users\User\Documents\lancamento-notas-servicos\relatorios\relatorio_20260805_120613.xlsx
+2026-08-05 12:06:13 | INFO     | RPA - Lancamento NFS - Saldanha Moreira finalizado
+2026-08-05 12:14:57 | INFO     | Iniciando RPA - Lancamento NFS - Saldanha Moreira - VALIDACAO SEM GRAVAR - somente requests
+2026-08-05 12:14:57 | INFO     | Consultando processo/protocolo Holmes: 20260803153322
+2026-08-05 12:14:57 | DEBUG    | Consultando tarefas do processo 20260803153322 com status=opened
+2026-08-05 12:14:58 | ERROR    | Erro critico: Token da API Holmes invalido ou expirado (HTTP 401). Atualize [holmes] token no .ini ou HOLMES_API_TOKEN.
+2026-08-05 12:14:58 | INFO     | Relatório salvo: C:\Users\User\Documents\lancamento-notas-servicos\relatorios\relatorio_20260805_121458.xlsx
+2026-08-05 12:14:58 | INFO     | RPA - Lancamento NFS - Saldanha Moreira finalizado
+2026-08-05 12:27:06 | INFO     | Iniciando RPA - Lancamento NFS - Saldanha Moreira - VALIDACAO SEM GRAVAR - somente requests
+2026-08-05 12:27:06 | INFO     | Consultando processo/protocolo Holmes: 20260803153322
+2026-08-05 12:27:06 | DEBUG    | Consultando tarefas do processo 20260803153322 com status=opened
+2026-08-05 12:27:07 | INFO     | 0 tarefa(s) serao processadas
+2026-08-05 12:27:08 | INFO     | Relatório salvo: C:\Users\User\Documents\lancamento-notas-servicos\relatorios\relatorio_20260805_122707.xlsx
+2026-08-05 12:27:08 | INFO     | RPA - Lancamento NFS - Saldanha Moreira finalizado
+2026-08-05 12:28:35 | INFO     | Iniciando RPA - Lancamento NFS - Saldanha Moreira - VALIDACAO SEM GRAVAR - somente requests
+2026-08-05 12:28:35 | INFO     | Consultando processo/protocolo Holmes: 20260803153322
+2026-08-05 12:28:35 | DEBUG    | Consultando tarefas do processo 20260803153322 com status=opened
+2026-08-05 12:28:37 | INFO     | 0 tarefa(s) serao processadas
+2026-08-05 12:28:37 | INFO     | Relatório salvo: C:\Users\User\Documents\lancamento-notas-servicos\relatorios\relatorio_20260805_122837.xlsx
+2026-08-05 12:28:37 | INFO     | RPA - Lancamento NFS - Saldanha Moreira finalizado
+2026-08-05 12:30:14 | INFO     | Iniciando RPA - Lancamento NFS - Saldanha Moreira - VALIDACAO SEM GRAVAR - somente requests
+2026-08-05 12:30:14 | INFO     | Consultando processo/protocolo Holmes: 20260803153322
+2026-08-05 12:30:14 | DEBUG    | Consultando tarefas do processo 20260803153322 com status=opened
+2026-08-05 12:30:15 | INFO     | 0 tarefa(s) serao processadas
+2026-08-05 12:30:15 | INFO     | Relatório salvo: C:\Users\User\Documents\lancamento-notas-servicos\relatorios\relatorio_20260805_123015.xlsx
+2026-08-05 12:30:15 | INFO     | RPA - Lancamento NFS - Saldanha Moreira finalizado
+2026-08-05 12:31:32 | INFO     | Iniciando RPA - Lancamento NFS - Saldanha Moreira - VALIDACAO SEM GRAVAR - somente requests
+2026-08-05 12:31:32 | INFO     | Consultando processo/protocolo Holmes: 20260803153322
+2026-08-05 12:31:32 | DEBUG    | Consultando tarefas do processo 20260803153322 com status=opened
+2026-08-05 12:31:33 | INFO     | 0 tarefa(s) serao processadas
+2026-08-05 12:31:34 | INFO     | Relatório salvo: C:\Users\User\Documents\lancamento-notas-servicos\relatorios\relatorio_20260805_123133.xlsx
+2026-08-05 12:31:34 | INFO     | RPA - Lancamento NFS - Saldanha Moreira finalizado
+2026-08-05 12:35:09 | INFO     | Iniciando RPA - Lancamento NFS - Saldanha Moreira - VALIDACAO SEM GRAVAR - somente requests
+2026-08-05 12:35:09 | DEBUG    | Consultando tarefa Holmes: 6a70df0070e04155007db2bc
+2026-08-05 12:35:10 | ERROR    | Erro critico: Client error '404 Not Found' for url 'https://app-api.holmesdoc.io/v1/tasks/6a70df0070e04155007db2bc'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-08-05 12:35:11 | INFO     | Relatório salvo: C:\Users\User\Documents\lancamento-notas-servicos\relatorios\relatorio_20260805_123510.xlsx
+2026-08-05 12:35:11 | INFO     | RPA - Lancamento NFS - Saldanha Moreira finalizado
+2026-08-05 12:35:38 | INFO     | Iniciando RPA - Lancamento NFS - Saldanha Moreira - VALIDACAO SEM GRAVAR - somente requests
+2026-08-05 12:35:38 | INFO     | Consultando processo Holmes pelo ID interno: 6a70df0070e04155007db2bc
+2026-08-05 12:35:38 | DEBUG    | Consultando tarefas do processo 6a70df0070e04155007db2bc com status=opened
+2026-08-05 12:35:40 | INFO     | 0 tarefa(s) serao processadas
+2026-08-05 12:35:40 | INFO     | Relatório salvo: C:\Users\User\Documents\lancamento-notas-servicos\relatorios\relatorio_20260805_123540.xlsx
+2026-08-05 12:35:40 | INFO     | RPA - Lancamento NFS - Saldanha Moreira finalizado
+2026-08-05 12:37:22 | INFO     | Iniciando RPA - Lancamento NFS - Saldanha Moreira - VALIDACAO SEM GRAVAR - somente requests
+2026-08-05 12:37:22 | INFO     | Consultando processo Holmes pelo ID interno: 6a70df0070e04155007db2bc
+2026-08-05 12:37:22 | DEBUG    | Consultando tarefas do processo 6a70df0070e04155007db2bc com status=opened
+2026-08-05 12:37:23 | INFO     | 1 tarefa(s) serao processadas
+2026-08-05 12:37:23 | DEBUG    | Consultando tarefa Holmes: Activity_1f1l33z
+2026-08-05 12:37:23 | ERROR    | Erro critico: Client error '404 Not Found' for url 'https://app-api.holmesdoc.io/v1/tasks/Activity_1f1l33z'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-08-05 12:37:24 | INFO     | Relatório salvo: C:\Users\User\Documents\lancamento-notas-servicos\relatorios\relatorio_20260805_123723.xlsx
+2026-08-05 12:37:24 | INFO     | RPA - Lancamento NFS - Saldanha Moreira finalizado
+2026-08-05 12:38:37 | INFO     | Iniciando RPA - Lancamento NFS - Saldanha Moreira - VALIDACAO SEM GRAVAR - somente requests
+2026-08-05 12:38:37 | INFO     | Consultando processo Holmes pelo ID interno: 6a70df0070e04155007db2bc
+2026-08-05 12:38:37 | DEBUG    | Consultando tarefas do processo 6a70df0070e04155007db2bc com status=opened
+2026-08-05 12:38:38 | INFO     | 1 tarefa(s) serao processadas
+2026-08-05 12:38:38 | DEBUG    | Consultando tarefa Holmes: 6a734f5d27f2049c5799db49
+2026-08-05 12:38:38 | ERROR    | Falha na tarefa 6a734f5d27f2049c5799db49: TE03: Campos obrigatorios ausentes no Holmes: numero_nf, data_emissao, departamento, conta_gerencial
+2026-08-05 12:38:38 | INFO     | Relatório salvo: C:\Users\User\Documents\lancamento-notas-servicos\relatorios\relatorio_20260805_123838.xlsx
+2026-08-05 12:38:38 | INFO     | RPA - Lancamento NFS - Saldanha Moreira finalizado
+2026-08-05 12:41:05 | INFO     | Iniciando RPA - Lancamento NFS - Saldanha Moreira - VALIDACAO SEM GRAVAR - somente requests
+2026-08-05 12:41:05 | INFO     | Consultando processo Holmes pelo ID interno: 6a70df0070e04155007db2bc
+2026-08-05 12:41:05 | DEBUG    | Consultando tarefas do processo 6a70df0070e04155007db2bc com status=opened
+2026-08-05 12:41:06 | INFO     | 1 tarefa(s) serao processadas
+2026-08-05 12:41:06 | DEBUG    | Consultando tarefa Holmes: 6a734f5d27f2049c5799db49
+2026-08-05 12:41:06 | DEBUG    | Consultando processo Holmes: 6a70df0070e04155007db2bc
+2026-08-05 12:41:06 | ERROR    | Falha na tarefa 6a734f5d27f2049c5799db49: TE03: Campos obrigatorios ausentes no Holmes: numero_nf, data_emissao, departamento, conta_gerencial
+2026-08-05 12:41:06 | INFO     | Relatório salvo: C:\Users\User\Documents\lancamento-notas-servicos\relatorios\relatorio_20260805_124106.xlsx
+2026-08-05 12:41:06 | INFO     | RPA - Lancamento NFS - Saldanha Moreira finalizado
+2026-08-05 12:47:06 | INFO     | Iniciando RPA - Lancamento NFS - Saldanha Moreira - VALIDACAO SEM GRAVAR - somente requests
+2026-08-05 12:47:06 | INFO     | Consultando processo Holmes pelo ID interno: 6a70df0070e04155007db2bc
+2026-08-05 12:47:06 | DEBUG    | Consultando tarefas do processo 6a70df0070e04155007db2bc com status=opened
+2026-08-05 12:47:07 | INFO     | 1 tarefa(s) serao processadas
+2026-08-05 12:47:08 | DEBUG    | Consultando tarefa Holmes: 6a734f5d27f2049c5799db49
+2026-08-05 12:47:08 | DEBUG    | Consultando processo Holmes: 6a70df0070e04155007db2bc
+2026-08-05 12:47:08 | DEBUG    | Consultando detalhes do processo Holmes: 6a70df0070e04155007db2bc
+2026-08-05 12:47:08 | INFO     | Holmes retornou 26 campo(s): CNPJ, Custo - ADM, Custo - Oficina, Custo - Peças, Custo - Vendas, Data da Solicitação, Data de Vencimento, Descrição, Descrição de Serviço(os), Email, Forma de Pagamento, Gestor Aprovador, Grupo Responsável, Motivo Pendência - Gestor Imediato, Nome, Nome Fantasia, Nome da Empresa, Nome do Colaborador, Nome do Fornecedor, Nº da Nota Fiscal, Observações, Protocolo, Responsável pela Assinatura (Departamento), Setores Envolvidos (Rateio), Tipo de Despesa, Tipo de Solicitação
+2026-08-05 12:47:08 | ERROR    | Falha na tarefa 6a734f5d27f2049c5799db49: TE03: Campos obrigatorios ausentes no Holmes: data_emissao, conta_gerencial
+2026-08-05 12:47:08 | INFO     | Relatório salvo: C:\Users\User\Documents\lancamento-notas-servicos\relatorios\relatorio_20260805_124708.xlsx
+2026-08-05 12:47:09 | INFO     | RPA - Lancamento NFS - Saldanha Moreira finalizado

@@ -1,0 +1,68 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+    <link href="./images/favicon.ico" rel="shortcut icon" type="image/x-icon" /> 
+    <title> DealerNet WF </title>
+    
+	<!-- ExtJS -->
+		<link rel='stylesheet' media='all' type='text/css' href='javascript/ExtJS/resources/css/ext-all.css' />
+		<script type='text/javascript' src='javascript/ExtJS/adapter/ext/ext-base.js'></script>
+		<script type='text/javascript' src='javascript/ExtJS/ext-all.js'></script>
+		
+    <!-- Notification -->
+    	<script type="text/javascript" src="javascript/Notification/Ext.ux.Notification.js"></script>
+	    <!--<script type="text/javascript" src="javascript/Notification/protoculous-packer.js"></script>-->
+       
+	<!-- UTILS -->
+		<script type='text/javascript' src='javascript/utils/JSON2.js'></script>
+		<script type='text/javascript' src='javascript/utils/JSONRequest.js'></script>
+		<script type='text/javascript' src='javascript/utils/doAjax.js'></script>
+		<script type='text/javascript' src='javascript/utils/xmlhttp.js'></script>
+		<script type='text/javascript' src='javascript/utils/Utils.js'></script>
+	
+		<!-- i18n -->
+			<!-- <script type='text/javascript' src='http://localhost/w5/js/libs/i18n.js'></script>
+			<script type='text/javascript'>
+				i18n.setTranslationPage( 'data/i18n.json' );
+				i18n.init();
+				i18n.setLanguage( 'pt_BR' );
+			</script> -->
+		<!-- SOAP CLIENT -->
+			<!-- <script type='text/javascript' src='http://localhost/libs/SOAPClient/soapclient.js'></script> -->
+		
+	<!-- W5 Portal -->
+		<link rel='stylesheet' media='all' type='text/css' href='styles/W5Portal.css' />
+		<link rel="stylesheet" href="javascript/ExtJS/resources/css/font-awesome.min.css" />
+		<script type='text/javascript' src='javascript/W5Portal.js'></script>
+		
+    <style>
+		body {overflow: hidden;}
+		.x-icon-error{background-image:url(images/icons/exclamation.gif) ! important;}
+		.x-icon-information{background-image:url(images/icons/information.gif) ! important;}
+		.x-notification .x-window-body{margin: 0;padding:1em ! important; width: auto ! important;}
+		.x-notification .x-tool-close{display: none}
+		.x-notification.fixed .x-tool-close{display: block}
+	</style>
+	
+</head>
+
+<body>
+
+	<script type='text/javascript'>
+	
+        //W5PORTAL_CONFIG_PATH = 'data/config.json?nocache='+ Math.random();
+        W5PORTAL_CONFIG_PATH = '../aprc_wsconfig.aspx?nocache='+ Math.random();
+
+		var oW5Portal;
+		Ext.onReady ( function() {
+			oW5Portal = new W5Portal();
+		} )
+
+	</script>
+
+</body>
+
+</html>

@@ -1,0 +1,123 @@
+2026-08-27 09:51:07 | INFO     | Iniciando login no Pegasus...
+2026-08-27 09:51:07 | DEBUG    | Pagina de login carregada - PHPSESSID obtido
+2026-08-27 09:51:07 | DEBUG    | Resposta login: 2362<<=>>02199684000128<<=>>DOURAMOTORS VEICULOS LTDA<<=>>DOURAMOTORS  <<=>>N<<=>>2363<<=>>02199684000209<<=>>DOURAMOTORS VEICULOS LTDA<<=>>TRES LAGOAS<<=>>N<<=>>2364<<=>>02199684000390<<=>>DOURAMOTOR
+2026-08-27 09:51:07 | INFO     | Login no Pegasus realizado com sucesso
+2026-08-27 09:51:07 | INFO     | Selecionando empresa CNPJ 02199684000390 no Pegasus...
+2026-08-27 09:51:08 | INFO     | Empresa 02199684000390 selecionada com sucesso
+2026-08-27 09:51:08 | INFO     | Consultando XML da NF  no Pegasus (emissao: 2026-05-06)...
+2026-08-27 09:51:08 | DEBUG    | Filtro: {"nr_documen": "NS", "nr_operaca": "0", "ds_manifes": "0", "ds_statnfe": "0", "nr_cnpjdes": "0", "nr_cnpjemi": "0", "dt_dataini": "2026-05-06", "dt_datafin": "2026-05-06", "dt_receini": "1900-02-01T03:44:20.000Z", "dt_recefin": "2099-02-01T04:00:00.000Z", "xml_ds_pesquis": "", "xml_id_docpega": null, "ds_devol": "NAO DEVOLVIDA", "ds_stdemo": "0"}
+2026-08-27 09:51:08 | DEBUG    | Encontrados 4 dataSource(s) na resposta (103741 chars)
+2026-08-27 09:51:08 | DEBUG    |   dataSource #4: apos unescape 285 chars, start: '[{"status": "NORMAL"                                     },                                     {"st'
+2026-08-27 09:51:08 | DEBUG    |   dataSource #4: 3 itens extraidos
+2026-08-27 09:51:08 | DEBUG    |   dataSource #3: apos unescape 495 chars, start: '[{"status": "Pendente"                                     },                                     {"'
+2026-08-27 09:51:08 | DEBUG    |   dataSource #3: 5 itens extraidos
+2026-08-27 09:51:08 | DEBUG    |   dataSource #2: apos unescape 507 chars, start: '[{"status": "Ciencia"                                     },                                     {"s'
+2026-08-27 09:51:08 | DEBUG    |   dataSource #2: 5 itens extraidos
+2026-08-27 09:51:08 | DEBUG    |   dataSource #1: apos unescape 706 chars, start: '[{"status": "Autorizada"                                     },                                     '
+2026-08-27 09:51:08 | DEBUG    |   dataSource #1: 7 itens extraidos
+2026-08-27 09:51:08 | DEBUG    | Total combinado: 56 itens
+2026-08-27 09:51:08 | DEBUG    | Encontrados 4 dataSource(s) na resposta (103741 chars)
+2026-08-27 09:51:08 | DEBUG    |   dataSource #4: apos unescape 285 chars, start: '[{"status": "NORMAL"                                     },                                     {"st'
+2026-08-27 09:51:08 | DEBUG    |   dataSource #4: 3 itens extraidos
+2026-08-27 09:51:08 | DEBUG    |   dataSource #3: apos unescape 495 chars, start: '[{"status": "Pendente"                                     },                                     {"'
+2026-08-27 09:51:08 | DEBUG    |   dataSource #3: 5 itens extraidos
+2026-08-27 09:51:08 | DEBUG    |   dataSource #2: apos unescape 507 chars, start: '[{"status": "Ciencia"                                     },                                     {"s'
+2026-08-27 09:51:08 | DEBUG    |   dataSource #2: 5 itens extraidos
+2026-08-27 09:51:08 | DEBUG    |   dataSource #1: apos unescape 706 chars, start: '[{"status": "Autorizada"                                     },                                     '
+2026-08-27 09:51:08 | DEBUG    |   dataSource #1: 7 itens extraidos
+2026-08-27 09:51:08 | DEBUG    | Total combinado: 56 itens
+2026-08-27 09:57:19 | INFO     | Iniciando login no Pegasus...
+2026-08-27 09:57:19 | DEBUG    | Pagina de login carregada - PHPSESSID obtido
+2026-08-27 09:57:19 | DEBUG    | Resposta login: 2362<<=>>02199684000128<<=>>DOURAMOTORS VEICULOS LTDA<<=>>DOURAMOTORS  <<=>>N<<=>>2363<<=>>02199684000209<<=>>DOURAMOTORS VEICULOS LTDA<<=>>TRES LAGOAS<<=>>N<<=>>2364<<=>>02199684000390<<=>>DOURAMOTOR
+2026-08-27 09:57:19 | INFO     | Login no Pegasus realizado com sucesso
+2026-08-27 09:57:19 | INFO     | Selecionando empresa CNPJ 02199684000128 no Pegasus...
+2026-08-27 09:57:20 | INFO     | Empresa 02199684000128 selecionada com sucesso
+2026-08-27 09:57:20 | INFO     | Consultando XML da NF 1850613 no Pegasus (emissao: None)...
+2026-08-27 09:57:20 | DEBUG    | Filtro: {"nr_documen": "55", "nr_operaca": "0", "ds_manifes": "0", "ds_statnfe": "0", "nr_cnpjdes": "0", "nr_cnpjemi": "0", "dt_dataini": "2026-08-27", "dt_datafin": "2026-08-27", "dt_receini": "1900-02-01T03:44:20.000Z", "dt_recefin": "2099-02-01T04:00:00.000Z", "xml_ds_pesquis": "1850613", "xml_id_docpega": null, "ds_devol": "NAO DEVOLVIDA", "ds_stdemo": "0"}
+2026-08-27 09:57:20 | DEBUG    | Encontrados 4 dataSource(s) na resposta (65762 chars)
+2026-08-27 09:57:20 | DEBUG    |   dataSource #4: apos unescape 285 chars, start: '[{"status": "NORMAL"                                     },                                     {"st'
+2026-08-27 09:57:20 | DEBUG    |   dataSource #4: 3 itens extraidos
+2026-08-27 09:57:20 | DEBUG    |   dataSource #3: apos unescape 495 chars, start: '[{"status": "Pendente"                                     },                                     {"'
+2026-08-27 09:57:20 | DEBUG    |   dataSource #3: 5 itens extraidos
+2026-08-27 09:57:20 | DEBUG    |   dataSource #2: apos unescape 507 chars, start: '[{"status": "Ciencia"                                     },                                     {"s'
+2026-08-27 09:57:20 | DEBUG    |   dataSource #2: 5 itens extraidos
+2026-08-27 09:57:20 | DEBUG    |   dataSource #1: apos unescape 706 chars, start: '[{"status": "Autorizada"                                     },                                     '
+2026-08-27 09:57:20 | DEBUG    |   dataSource #1: 7 itens extraidos
+2026-08-27 09:57:20 | DEBUG    | Total combinado: 20 itens
+2026-08-27 09:58:42 | INFO     | Iniciando login no Pegasus...
+2026-08-27 09:58:42 | DEBUG    | Pagina de login carregada - PHPSESSID obtido
+2026-08-27 09:58:42 | DEBUG    | Resposta login: 2362<<=>>02199684000128<<=>>DOURAMOTORS VEICULOS LTDA<<=>>DOURAMOTORS  <<=>>N<<=>>2363<<=>>02199684000209<<=>>DOURAMOTORS VEICULOS LTDA<<=>>TRES LAGOAS<<=>>N<<=>>2364<<=>>02199684000390<<=>>DOURAMOTOR
+2026-08-27 09:58:42 | INFO     | Login no Pegasus realizado com sucesso
+2026-08-27 09:58:42 | INFO     | Selecionando empresa CNPJ 02199684000128 no Pegasus...
+2026-08-27 09:58:43 | INFO     | Empresa 02199684000128 selecionada com sucesso
+2026-08-27 09:58:43 | INFO     | Consultando XML da NF 1850613 no Pegasus (emissao: None)...
+2026-08-27 09:58:43 | DEBUG    | Filtro: {"nr_documen": "55", "nr_operaca": "0", "ds_manifes": "0", "ds_statnfe": "0", "nr_cnpjdes": "0", "nr_cnpjemi": "12345678000199", "dt_dataini": "2026-08-27", "dt_datafin": "2026-08-27", "dt_receini": "1900-02-01T03:44:20.000Z", "dt_recefin": "2099-02-01T04:00:00.000Z", "xml_ds_pesquis": "1850613", "xml_id_docpega": null, "ds_devol": "NAO DEVOLVIDA", "ds_stdemo": "0"}
+2026-08-27 09:58:43 | DEBUG    | Encontrados 4 dataSource(s) na resposta (65762 chars)
+2026-08-27 09:58:43 | DEBUG    |   dataSource #4: apos unescape 285 chars, start: '[{"status": "NORMAL"                                     },                                     {"st'
+2026-08-27 09:58:43 | DEBUG    |   dataSource #4: 3 itens extraidos
+2026-08-27 09:58:43 | DEBUG    |   dataSource #3: apos unescape 495 chars, start: '[{"status": "Pendente"                                     },                                     {"'
+2026-08-27 09:58:43 | DEBUG    |   dataSource #3: 5 itens extraidos
+2026-08-27 09:58:43 | DEBUG    |   dataSource #2: apos unescape 507 chars, start: '[{"status": "Ciencia"                                     },                                     {"s'
+2026-08-27 09:58:43 | DEBUG    |   dataSource #2: 5 itens extraidos
+2026-08-27 09:58:43 | DEBUG    |   dataSource #1: apos unescape 706 chars, start: '[{"status": "Autorizada"                                     },                                     '
+2026-08-27 09:58:43 | DEBUG    |   dataSource #1: 7 itens extraidos
+2026-08-27 09:58:43 | DEBUG    | Total combinado: 20 itens
+2026-08-27 09:58:56 | INFO     | Iniciando login no Pegasus...
+2026-08-27 09:58:57 | DEBUG    | Pagina de login carregada - PHPSESSID obtido
+2026-08-27 09:58:57 | DEBUG    | Resposta login: 2362<<=>>02199684000128<<=>>DOURAMOTORS VEICULOS LTDA<<=>>DOURAMOTORS  <<=>>N<<=>>2363<<=>>02199684000209<<=>>DOURAMOTORS VEICULOS LTDA<<=>>TRES LAGOAS<<=>>N<<=>>2364<<=>>02199684000390<<=>>DOURAMOTOR
+2026-08-27 09:58:57 | INFO     | Login no Pegasus realizado com sucesso
+2026-08-27 09:58:57 | INFO     | Selecionando empresa CNPJ 02199684000128 no Pegasus...
+2026-08-27 09:58:57 | INFO     | Empresa 02199684000128 selecionada com sucesso
+2026-08-27 09:58:57 | INFO     | Consultando XML da NF 1850613 no Pegasus (emissao: None)...
+2026-08-27 09:58:57 | DEBUG    | Filtro: {"nr_documen": "55", "nr_operaca": "0", "ds_manifes": "0", "ds_statnfe": "0", "nr_cnpjdes": "0", "nr_cnpjemi": "02199684000209", "dt_dataini": "2026-08-27", "dt_datafin": "2026-08-27", "dt_receini": "1900-02-01T03:44:20.000Z", "dt_recefin": "2099-02-01T04:00:00.000Z", "xml_ds_pesquis": "1850613", "xml_id_docpega": null, "ds_devol": "NAO DEVOLVIDA", "ds_stdemo": "0"}
+2026-08-27 09:58:58 | DEBUG    | Encontrados 4 dataSource(s) na resposta (65762 chars)
+2026-08-27 09:58:58 | DEBUG    |   dataSource #4: apos unescape 285 chars, start: '[{"status": "NORMAL"                                     },                                     {"st'
+2026-08-27 09:58:58 | DEBUG    |   dataSource #4: 3 itens extraidos
+2026-08-27 09:58:58 | DEBUG    |   dataSource #3: apos unescape 495 chars, start: '[{"status": "Pendente"                                     },                                     {"'
+2026-08-27 09:58:58 | DEBUG    |   dataSource #3: 5 itens extraidos
+2026-08-27 09:58:58 | DEBUG    |   dataSource #2: apos unescape 507 chars, start: '[{"status": "Ciencia"                                     },                                     {"s'
+2026-08-27 09:58:58 | DEBUG    |   dataSource #2: 5 itens extraidos
+2026-08-27 09:58:58 | DEBUG    |   dataSource #1: apos unescape 706 chars, start: '[{"status": "Autorizada"                                     },                                     '
+2026-08-27 09:58:58 | DEBUG    |   dataSource #1: 7 itens extraidos
+2026-08-27 09:58:58 | DEBUG    | Total combinado: 20 itens
+2026-08-27 10:02:37 | INFO     | Iniciando login no Pegasus...
+2026-08-27 10:02:37 | DEBUG    | Pagina de login carregada - PHPSESSID obtido
+2026-08-27 10:02:37 | DEBUG    | Resposta login: 2362<<=>>02199684000128<<=>>DOURAMOTORS VEICULOS LTDA<<=>>DOURAMOTORS  <<=>>N<<=>>2363<<=>>02199684000209<<=>>DOURAMOTORS VEICULOS LTDA<<=>>TRES LAGOAS<<=>>N<<=>>2364<<=>>02199684000390<<=>>DOURAMOTOR
+2026-08-27 10:02:37 | INFO     | Login no Pegasus realizado com sucesso
+2026-08-27 10:02:37 | INFO     | Selecionando empresa CNPJ 02199684000128 no Pegasus...
+2026-08-27 10:02:38 | INFO     | Empresa 02199684000128 selecionada com sucesso
+2026-08-27 10:02:38 | INFO     | Consultando XML da NF 1850613 no Pegasus (emissao: 2026-08-26)...
+2026-08-27 10:02:38 | DEBUG    | Filtro: {"nr_documen": "55", "nr_operaca": "0", "ds_manifes": "0", "ds_statnfe": "0", "nr_cnpjdes": "0", "nr_cnpjemi": "0", "dt_dataini": "2026-08-26", "dt_datafin": "2026-08-26", "dt_receini": "1900-02-01T03:44:20.000Z", "dt_recefin": "2099-02-01T04:00:00.000Z", "xml_ds_pesquis": "1850613", "xml_id_docpega": null, "ds_devol": "NAO DEVOLVIDA", "ds_stdemo": "0"}
+2026-08-27 10:02:38 | DEBUG    | Encontrados 4 dataSource(s) na resposta (66799 chars)
+2026-08-27 10:02:38 | DEBUG    |   dataSource #4: apos unescape 285 chars, start: '[{"status": "NORMAL"                                     },                                     {"st'
+2026-08-27 10:02:38 | DEBUG    |   dataSource #4: 3 itens extraidos
+2026-08-27 10:02:38 | DEBUG    |   dataSource #3: apos unescape 495 chars, start: '[{"status": "Pendente"                                     },                                     {"'
+2026-08-27 10:02:38 | DEBUG    |   dataSource #3: 5 itens extraidos
+2026-08-27 10:02:38 | DEBUG    |   dataSource #2: apos unescape 507 chars, start: '[{"status": "Ciencia"                                     },                                     {"s'
+2026-08-27 10:02:38 | DEBUG    |   dataSource #2: 5 itens extraidos
+2026-08-27 10:02:38 | DEBUG    |   dataSource #1: apos unescape 706 chars, start: '[{"status": "Autorizada"                                     },                                     '
+2026-08-27 10:02:38 | DEBUG    |   dataSource #1: 7 itens extraidos
+2026-08-27 10:02:38 | DEBUG    | Total combinado: 21 itens
+2026-08-27 10:13:03 | INFO     | Iniciando login no Pegasus...
+2026-08-27 10:13:04 | DEBUG    | Pagina de login carregada - PHPSESSID obtido
+2026-08-27 10:13:04 | DEBUG    | Resposta login: 2362<<=>>02199684000128<<=>>DOURAMOTORS VEICULOS LTDA<<=>>DOURAMOTORS  <<=>>N<<=>>2363<<=>>02199684000209<<=>>DOURAMOTORS VEICULOS LTDA<<=>>TRES LAGOAS<<=>>N<<=>>2364<<=>>02199684000390<<=>>DOURAMOTOR
+2026-08-27 10:13:04 | INFO     | Login no Pegasus realizado com sucesso
+2026-08-27 10:13:04 | INFO     | Selecionando empresa CNPJ 02199684000128 no Pegasus...
+2026-08-27 10:13:04 | INFO     | Empresa 02199684000128 selecionada com sucesso
+2026-08-27 10:13:04 | INFO     | Consultando XML da NF 18506 no Pegasus (emissao: 2026-08-26)...
+2026-08-27 10:13:04 | DEBUG    | Filtro: {"nr_documen": "55", "nr_operaca": "0", "ds_manifes": "0", "ds_statnfe": "0", "nr_cnpjdes": "0", "nr_cnpjemi": "0", "dt_dataini": "2026-08-26", "dt_datafin": "2026-08-26", "dt_receini": "1900-02-01T03:44:20.000Z", "dt_recefin": "2099-02-01T04:00:00.000Z", "xml_ds_pesquis": "18506", "xml_id_docpega": null, "ds_devol": "NAO DEVOLVIDA", "ds_stdemo": "0"}
+2026-08-27 10:13:05 | DEBUG    | Encontrados 4 dataSource(s) na resposta (91677 chars)
+2026-08-27 10:13:05 | DEBUG    |   dataSource #4: apos unescape 285 chars, start: '[{"status": "NORMAL"                                     },                                     {"st'
+2026-08-27 10:13:05 | DEBUG    |   dataSource #4: 3 itens extraidos
+2026-08-27 10:13:05 | DEBUG    |   dataSource #3: apos unescape 495 chars, start: '[{"status": "Pendente"                                     },                                     {"'
+2026-08-27 10:13:05 | DEBUG    |   dataSource #3: 5 itens extraidos
+2026-08-27 10:13:05 | DEBUG    |   dataSource #2: apos unescape 507 chars, start: '[{"status": "Ciencia"                                     },                                     {"s'
+2026-08-27 10:13:05 | DEBUG    |   dataSource #2: 5 itens extraidos
+2026-08-27 10:13:05 | DEBUG    |   dataSource #1: apos unescape 706 chars, start: '[{"status": "Autorizada"                                     },                                     '
+2026-08-27 10:13:05 | DEBUG    |   dataSource #1: 7 itens extraidos
+2026-08-27 10:13:05 | DEBUG    | Total combinado: 45 itens
+2026-08-27 10:31:55 | INFO     | Empresa DealerNet configurada: codigo 1
+2026-08-27 10:31:55 | INFO     | Iniciando login no DealerNet via requests
+2026-08-27 10:32:00 | DEBUG    | Login tradicional: status=200, url=https://saldanhamoreira.dealernetworkflow.com.br/LoginAux.aspx?Windows
+2026-08-27 10:32:00 | ERROR    | A credencial DealerNet nao foi aceita. Confirme a opcao 'senha' da secao [dealernet] no arquivo .ini.
+2026-08-27 10:32:00 | ERROR    | Evidencia salva em: C:\Users\User\Documents\lancamento-notas-servicos\debug_dealernet_requests\login_credencial_recusada.html

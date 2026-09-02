@@ -1,0 +1,514 @@
+2026-07-30 14:37:55 | INFO     | Iniciando login no DealerNet via requests
+2026-07-30 14:37:59 | DEBUG    | Login tradicional: status=200, url=https://saldanhamoreira.dealernetworkflow.com.br/Portal/default.html
+2026-07-30 14:38:00 | INFO     | Login OK
+2026-07-30 14:38:00 | INFO     | Abrindo tela NF Entrada Item Avulso...
+2026-07-30 14:38:00 | DEBUG    | GET /Portal/_SERVER/redirect.asp?url=../wp_nfitemavulsoentrada.aspx -> 200
+2026-07-30 14:38:00 | DEBUG    | GET /wp_nfitemavulsoentrada.aspx -> 200
+2026-07-30 14:38:00 | DEBUG    | GET /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200
+2026-07-30 14:38:00 | DEBUG    | POST /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada&gx-no-cache=1785436680254 -> 440
+2026-07-30 14:38:00 | DEBUG    | POST tradicional /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada)
+2026-07-30 14:38:00 | INFO     | Tela de consulta aberta
+2026-07-30 14:38:13 | INFO     | Iniciando login no DealerNet via requests
+2026-07-30 14:38:18 | DEBUG    | Login tradicional: status=200, url=https://saldanhamoreira.dealernetworkflow.com.br/Portal/default.html
+2026-07-30 14:38:18 | INFO     | Login OK
+2026-07-30 14:38:18 | INFO     | Abrindo tela NF Entrada Item Avulso...
+2026-07-30 14:38:18 | DEBUG    | GET /Portal/_SERVER/redirect.asp?url=../wp_nfitemavulsoentrada.aspx -> 200
+2026-07-30 14:38:18 | DEBUG    | GET /wp_nfitemavulsoentrada.aspx -> 200
+2026-07-30 14:38:18 | DEBUG    | GET /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200
+2026-07-30 14:38:18 | DEBUG    | POST /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada&gx-no-cache=1785436698864 -> 440
+2026-07-30 14:38:18 | DEBUG    | POST tradicional /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada)
+2026-07-30 14:38:18 | INFO     | Tela de consulta aberta
+2026-07-30 14:38:18 | INFO     | Clicando em Incluir (+)...
+2026-07-30 14:38:18 | DEBUG    | POST /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada&gx-no-cache=1785436698910 -> 440
+2026-07-30 14:38:18 | DEBUG    | POST tradicional /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,87c793fe-ad14-49b5-9c0a-c43708e106ad)
+2026-07-30 14:38:19 | DEBUG    | Token NF: 87c793fe-ad14-49b5-9c0a-c43708e106ad
+2026-07-30 14:38:19 | DEBUG    | GET /wp_nfmanutencao.aspx?1,E,OUT,0,INS -> 200
+2026-07-30 14:38:19 | DEBUG    | GET /wp_notafiscal.aspx?NotaFiscal,INS,87c793fe-ad14-49b5-9c0a-c43708e106ad -> 200
+2026-07-30 14:38:19 | INFO     | NF criada. Token: 87c793fe-ad14-49b5-9c0a-c43708e106ad
+2026-07-30 14:38:57 | INFO     | Iniciando login no DealerNet via requests
+2026-07-30 14:39:02 | DEBUG    | Login tradicional: status=200, url=https://saldanhamoreira.dealernetworkflow.com.br/Portal/default.html
+2026-07-30 14:39:02 | INFO     | Login OK
+2026-07-30 14:39:02 | INFO     | Abrindo tela NF Entrada Item Avulso...
+2026-07-30 14:39:02 | DEBUG    | GET /Portal/_SERVER/redirect.asp?url=../wp_nfitemavulsoentrada.aspx -> 200
+2026-07-30 14:39:02 | DEBUG    | GET /wp_nfitemavulsoentrada.aspx -> 200
+2026-07-30 14:39:02 | DEBUG    | GET /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200
+2026-07-30 14:39:02 | DEBUG    | POST /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada&gx-no-cache=1785436742764 -> 440
+2026-07-30 14:39:02 | DEBUG    | POST tradicional /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada)
+2026-07-30 14:39:02 | INFO     | Tela de consulta aberta
+2026-07-30 14:39:02 | INFO     | Clicando em Incluir (+)...
+2026-07-30 14:39:02 | DEBUG    | POST /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada&gx-no-cache=1785436742806 -> 440
+2026-07-30 14:39:02 | DEBUG    | POST tradicional /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,d3a79e9e-3661-43dc-84f4-c54420e3332e)
+2026-07-30 14:39:02 | DEBUG    | Token NF: d3a79e9e-3661-43dc-84f4-c54420e3332e
+2026-07-30 14:39:03 | DEBUG    | GET /wp_nfmanutencao.aspx?1,E,OUT,0,INS -> 200
+2026-07-30 14:39:03 | DEBUG    | GET /wp_notafiscal.aspx?NotaFiscal,INS,d3a79e9e-3661-43dc-84f4-c54420e3332e -> 200
+2026-07-30 14:39:03 | INFO     | NF criada. Token: d3a79e9e-3661-43dc-84f4-c54420e3332e
+2026-07-30 14:39:03 | INFO     | Preenchendo capa da NF 1737031...
+2026-07-30 14:39:03 | INFO     | Selecionando pessoa com CNPJ: 59104760001406
+2026-07-30 14:39:03 | DEBUG    | GET /sel_pessoa.aspx?,,gxPopupLevel%3D0%3B -> 200
+2026-07-30 14:39:03 | DEBUG    | POST /sel_pessoa.aspx?959D2AF79B229E5A8118EB218F864BE8,,,gxPopupLevel%3D0%3B&gx-no-cache=1785436743118 -> 440
+2026-07-30 14:39:03 | DEBUG    | POST tradicional /sel_pessoa.aspx?959D2AF79B229E5A8118EB218F864BE8,,,gxPopupLevel%3D0%3B -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/sel_pessoa.aspx?959D2AF79B229E5A8118EB218F864BE8,,,gxPopupLevel%3D0%3B)
+2026-07-30 14:39:03 | ERROR    | Pessoa nao encontrada na grid de resultados
+2026-07-30 14:39:03 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,d3a79e9e-3661-43dc-84f4-c54420e3332e&gx-no-cache=1785436743151 -> 440
+2026-07-30 14:39:03 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,d3a79e9e-3661-43dc-84f4-c54420e3332e -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,d3a79e9e-3661-43dc-84f4-c54420e3332e)
+2026-07-30 14:39:03 | INFO     | Capa preenchida
+2026-07-30 14:40:45 | INFO     | Iniciando login no DealerNet via requests
+2026-07-30 14:40:50 | DEBUG    | Login tradicional: status=200, url=https://saldanhamoreira.dealernetworkflow.com.br/Portal/default.html
+2026-07-30 14:40:50 | INFO     | Login OK
+2026-07-30 14:40:50 | INFO     | Abrindo tela NF Entrada Item Avulso...
+2026-07-30 14:40:50 | DEBUG    | GET /Portal/_SERVER/redirect.asp?url=../wp_nfitemavulsoentrada.aspx -> 200
+2026-07-30 14:40:50 | DEBUG    | GET /wp_nfitemavulsoentrada.aspx -> 200
+2026-07-30 14:40:50 | DEBUG    | GET /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200
+2026-07-30 14:40:50 | DEBUG    | POST /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada&gx-no-cache=1785436850354 -> 440
+2026-07-30 14:40:50 | DEBUG    | POST tradicional /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada)
+2026-07-30 14:40:50 | INFO     | Tela de consulta aberta
+2026-07-30 14:40:50 | INFO     | Clicando em Incluir (+)...
+2026-07-30 14:40:50 | DEBUG    | POST /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada&gx-no-cache=1785436850415 -> 440
+2026-07-30 14:40:50 | DEBUG    | POST tradicional /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,bf77ff23-6dba-4918-81cf-0c02befd42bc)
+2026-07-30 14:40:50 | DEBUG    | Token NF: bf77ff23-6dba-4918-81cf-0c02befd42bc
+2026-07-30 14:40:50 | DEBUG    | GET /wp_nfmanutencao.aspx?1,E,OUT,0,INS -> 200
+2026-07-30 14:40:50 | DEBUG    | GET /wp_notafiscal.aspx?NotaFiscal,INS,bf77ff23-6dba-4918-81cf-0c02befd42bc -> 200
+2026-07-30 14:40:50 | INFO     | NF criada. Token: bf77ff23-6dba-4918-81cf-0c02befd42bc
+2026-07-30 14:40:50 | INFO     | Preenchendo capa da NF 1737031...
+2026-07-30 14:40:50 | INFO     | Selecionando pessoa com CNPJ: 59104760001406
+2026-07-30 14:40:50 | DEBUG    | GET /sel_pessoa.aspx?,,gxPopupLevel%3D0%3B -> 200
+2026-07-30 14:40:50 | DEBUG    | POST /sel_pessoa.aspx?,,gxPopupLevel%3D0%3B&gx-no-cache=1785436850688 -> 440
+2026-07-30 14:40:50 | DEBUG    | POST tradicional /sel_pessoa.aspx?,,gxPopupLevel%3D0%3B -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/sel_pessoa.aspx?,,gxPopupLevel%3D0%3B)
+2026-07-30 14:40:50 | ERROR    | Pessoa nao encontrada na grid de resultados
+2026-07-30 14:40:50 | DEBUG    | Respostas da busca salvas em debug_dealernet_requests/sel_pessoa_*
+2026-07-30 15:06:29 | INFO     | Iniciando login no DealerNet via requests
+2026-07-30 15:06:33 | DEBUG    | Login tradicional: status=200, url=https://saldanhamoreira.dealernetworkflow.com.br/Portal/default.html
+2026-07-30 15:06:34 | INFO     | Login OK
+2026-07-30 15:06:34 | INFO     | Abrindo tela NF Entrada Item Avulso...
+2026-07-30 15:06:34 | DEBUG    | GET /Portal/_SERVER/redirect.asp?url=../wp_nfitemavulsoentrada.aspx -> 200
+2026-07-30 15:06:34 | DEBUG    | GET /wp_nfitemavulsoentrada.aspx -> 200
+2026-07-30 15:06:34 | DEBUG    | GET /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200
+2026-07-30 15:06:34 | DEBUG    | POST /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada&gx-no-cache=1785438394159 -> 440
+2026-07-30 15:06:34 | DEBUG    | POST tradicional /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada)
+2026-07-30 15:06:34 | INFO     | Tela de consulta aberta
+2026-07-30 15:06:34 | INFO     | Clicando em Incluir (+)...
+2026-07-30 15:06:34 | DEBUG    | POST /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada&gx-no-cache=1785438394231 -> 440
+2026-07-30 15:06:34 | DEBUG    | POST tradicional /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,0644f8cb-1e0d-4fb2-80f4-559d8eade646)
+2026-07-30 15:06:34 | DEBUG    | Token NF: 0644f8cb-1e0d-4fb2-80f4-559d8eade646
+2026-07-30 15:06:34 | DEBUG    | GET /wp_nfmanutencao.aspx?1,E,OUT,0,INS -> 200
+2026-07-30 15:06:34 | DEBUG    | GET /wp_notafiscal.aspx?NotaFiscal,INS,0644f8cb-1e0d-4fb2-80f4-559d8eade646 -> 200
+2026-07-30 15:06:34 | INFO     | NF criada. Token: 0644f8cb-1e0d-4fb2-80f4-559d8eade646
+2026-07-30 15:06:34 | INFO     | Preenchendo capa da NF 25820...
+2026-07-30 15:06:34 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,0644f8cb-1e0d-4fb2-80f4-559d8eade646&gx-no-cache=1785438394494 -> 440
+2026-07-30 15:06:34 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,0644f8cb-1e0d-4fb2-80f4-559d8eade646 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,0644f8cb-1e0d-4fb2-80f4-559d8eade646)
+2026-07-30 15:06:34 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,0644f8cb-1e0d-4fb2-80f4-559d8eade646&gx-no-cache=1785438394657 -> 440
+2026-07-30 15:06:34 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,0644f8cb-1e0d-4fb2-80f4-559d8eade646 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,0644f8cb-1e0d-4fb2-80f4-559d8eade646)
+2026-07-30 15:06:34 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,0644f8cb-1e0d-4fb2-80f4-559d8eade646&gx-no-cache=1785438394774 -> 440
+2026-07-30 15:06:34 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,0644f8cb-1e0d-4fb2-80f4-559d8eade646 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,0644f8cb-1e0d-4fb2-80f4-559d8eade646)
+2026-07-30 15:06:34 | INFO     | Capa preenchida
+2026-07-30 15:06:34 | INFO     | Abrindo aba de Itens...
+2026-07-30 15:06:34 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,0644f8cb-1e0d-4fb2-80f4-559d8eade646&gx-no-cache=1785438394891 -> 440
+2026-07-30 15:06:35 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,0644f8cb-1e0d-4fb2-80f4-559d8eade646 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,0644f8cb-1e0d-4fb2-80f4-559d8eade646)
+2026-07-30 15:06:35 | DEBUG    | GET /wp_nfitemavulso.aspx?NotaFiscal,INS,0,0644f8cb-1e0d-4fb2-80f4-559d8eade646 -> 200
+2026-07-30 15:06:35 | INFO     | Tela de Itens aberta
+2026-07-30 15:18:58 | INFO     | Iniciando login no DealerNet via requests
+2026-07-30 15:19:03 | DEBUG    | Login tradicional: status=200, url=https://saldanhamoreira.dealernetworkflow.com.br/Portal/default.html
+2026-07-30 15:19:03 | INFO     | Login OK
+2026-07-30 15:19:03 | INFO     | Abrindo tela NF Entrada Item Avulso...
+2026-07-30 15:19:03 | DEBUG    | GET /Portal/_SERVER/redirect.asp?url=../wp_nfitemavulsoentrada.aspx -> 200
+2026-07-30 15:19:03 | DEBUG    | GET /wp_nfitemavulsoentrada.aspx -> 200
+2026-07-30 15:19:03 | DEBUG    | GET /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200
+2026-07-30 15:19:03 | DEBUG    | POST /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada&gx-no-cache=1785439143598 -> 440
+2026-07-30 15:19:03 | DEBUG    | POST tradicional /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada)
+2026-07-30 15:19:03 | INFO     | Tela de consulta aberta
+2026-07-30 15:19:03 | INFO     | Clicando em Incluir (+)...
+2026-07-30 15:19:03 | DEBUG    | POST /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada&gx-no-cache=1785439143657 -> 440
+2026-07-30 15:19:03 | DEBUG    | POST tradicional /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,f7813cc0-16e6-4c6d-ab86-c233ac1bef85)
+2026-07-30 15:19:03 | DEBUG    | Token NF: f7813cc0-16e6-4c6d-ab86-c233ac1bef85
+2026-07-30 15:19:03 | DEBUG    | GET /wp_nfmanutencao.aspx?1,E,OUT,0,INS -> 200
+2026-07-30 15:19:03 | DEBUG    | GET /wp_notafiscal.aspx?NotaFiscal,INS,f7813cc0-16e6-4c6d-ab86-c233ac1bef85 -> 200
+2026-07-30 15:19:03 | INFO     | NF criada. Token: f7813cc0-16e6-4c6d-ab86-c233ac1bef85
+2026-07-30 15:19:03 | INFO     | Preenchendo capa da NF 25820...
+2026-07-30 15:19:03 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,f7813cc0-16e6-4c6d-ab86-c233ac1bef85&gx-no-cache=1785439143922 -> 440
+2026-07-30 15:19:04 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,f7813cc0-16e6-4c6d-ab86-c233ac1bef85 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,f7813cc0-16e6-4c6d-ab86-c233ac1bef85)
+2026-07-30 15:19:04 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,f7813cc0-16e6-4c6d-ab86-c233ac1bef85&gx-no-cache=1785439144155 -> 440
+2026-07-30 15:19:04 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,f7813cc0-16e6-4c6d-ab86-c233ac1bef85 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,f7813cc0-16e6-4c6d-ab86-c233ac1bef85)
+2026-07-30 15:19:04 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,f7813cc0-16e6-4c6d-ab86-c233ac1bef85&gx-no-cache=1785439144340 -> 440
+2026-07-30 15:19:04 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,f7813cc0-16e6-4c6d-ab86-c233ac1bef85 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,f7813cc0-16e6-4c6d-ab86-c233ac1bef85)
+2026-07-30 15:19:04 | INFO     | Capa preenchida
+2026-07-30 15:19:04 | INFO     | Abrindo aba de Itens...
+2026-07-30 15:19:04 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,f7813cc0-16e6-4c6d-ab86-c233ac1bef85&gx-no-cache=1785439144441 -> 440
+2026-07-30 15:19:04 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,f7813cc0-16e6-4c6d-ab86-c233ac1bef85 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,f7813cc0-16e6-4c6d-ab86-c233ac1bef85)
+2026-07-30 15:19:04 | DEBUG    | GET /wp_nfitemavulso.aspx?NotaFiscal,INS,0,f7813cc0-16e6-4c6d-ab86-c233ac1bef85 -> 200
+2026-07-30 15:19:04 | INFO     | Tela de Itens aberta
+2026-07-30 15:19:04 | INFO     | Preenchendo item avulso: MONITORAMENTO DO SISTEMA DE ALARME REF. MAIO/2026...
+2026-07-30 15:19:04 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,f7813cc0-16e6-4c6d-ab86-c233ac1bef85&gx-no-cache=1785439144637 -> 440
+2026-07-30 15:19:04 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,f7813cc0-16e6-4c6d-ab86-c233ac1bef85 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,f7813cc0-16e6-4c6d-ab86-c233ac1bef85)
+2026-07-30 15:19:04 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,f7813cc0-16e6-4c6d-ab86-c233ac1bef85&gx-no-cache=1785439144942 -> 440
+2026-07-30 15:19:05 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,f7813cc0-16e6-4c6d-ab86-c233ac1bef85 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,f7813cc0-16e6-4c6d-ab86-c233ac1bef85)
+2026-07-30 15:19:05 | INFO     | Item avulso preenchido
+2026-07-30 15:19:05 | INFO     | Confirmando item avulso...
+2026-07-30 15:19:05 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,f7813cc0-16e6-4c6d-ab86-c233ac1bef85&gx-no-cache=1785439145247 -> 440
+2026-07-30 15:19:05 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,f7813cc0-16e6-4c6d-ab86-c233ac1bef85 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,f7813cc0-16e6-4c6d-ab86-c233ac1bef85)
+2026-07-30 15:19:05 | INFO     | Item confirmado
+2026-07-30 16:08:54 | INFO     | Iniciando login no DealerNet via requests
+2026-07-30 16:08:59 | DEBUG    | Login tradicional: status=200, url=https://saldanhamoreira.dealernetworkflow.com.br/Portal/default.html
+2026-07-30 16:08:59 | INFO     | Login OK
+2026-07-30 16:08:59 | INFO     | Abrindo tela NF Entrada Item Avulso...
+2026-07-30 16:08:59 | DEBUG    | GET /Portal/_SERVER/redirect.asp?url=../wp_nfitemavulsoentrada.aspx -> 200
+2026-07-30 16:08:59 | DEBUG    | GET /wp_nfitemavulsoentrada.aspx -> 200
+2026-07-30 16:08:59 | DEBUG    | GET /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200
+2026-07-30 16:08:59 | DEBUG    | POST /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada&gx-no-cache=1785442139407 -> 440
+2026-07-30 16:08:59 | DEBUG    | POST tradicional /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada)
+2026-07-30 16:08:59 | INFO     | Tela de consulta aberta
+2026-07-30 16:08:59 | INFO     | Clicando em Incluir (+)...
+2026-07-30 16:08:59 | DEBUG    | POST /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada&gx-no-cache=1785442139451 -> 440
+2026-07-30 16:08:59 | DEBUG    | POST tradicional /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,7d8830ff-5714-44c1-a939-e2ba2b64be00)
+2026-07-30 16:08:59 | DEBUG    | Token NF: 7d8830ff-5714-44c1-a939-e2ba2b64be00
+2026-07-30 16:08:59 | DEBUG    | GET /wp_nfmanutencao.aspx?1,E,OUT,0,INS -> 200
+2026-07-30 16:08:59 | DEBUG    | GET /wp_notafiscal.aspx?NotaFiscal,INS,7d8830ff-5714-44c1-a939-e2ba2b64be00 -> 200
+2026-07-30 16:08:59 | INFO     | NF criada. Token: 7d8830ff-5714-44c1-a939-e2ba2b64be00
+2026-07-30 16:08:59 | INFO     | Preenchendo capa da NF 25820...
+2026-07-30 16:08:59 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,7d8830ff-5714-44c1-a939-e2ba2b64be00&gx-no-cache=1785442139708 -> 440
+2026-07-30 16:08:59 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,7d8830ff-5714-44c1-a939-e2ba2b64be00 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,7d8830ff-5714-44c1-a939-e2ba2b64be00)
+2026-07-30 16:08:59 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,7d8830ff-5714-44c1-a939-e2ba2b64be00&gx-no-cache=1785442139895 -> 440
+2026-07-30 16:09:00 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,7d8830ff-5714-44c1-a939-e2ba2b64be00 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,7d8830ff-5714-44c1-a939-e2ba2b64be00)
+2026-07-30 16:09:00 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,7d8830ff-5714-44c1-a939-e2ba2b64be00&gx-no-cache=1785442140034 -> 440
+2026-07-30 16:09:00 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,7d8830ff-5714-44c1-a939-e2ba2b64be00 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,7d8830ff-5714-44c1-a939-e2ba2b64be00)
+2026-07-30 16:09:00 | INFO     | Capa preenchida
+2026-07-30 16:09:00 | INFO     | Abrindo aba de Itens...
+2026-07-30 16:09:00 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,7d8830ff-5714-44c1-a939-e2ba2b64be00&gx-no-cache=1785442140162 -> 440
+2026-07-30 16:09:00 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,7d8830ff-5714-44c1-a939-e2ba2b64be00 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,7d8830ff-5714-44c1-a939-e2ba2b64be00)
+2026-07-30 16:09:00 | DEBUG    | GET /wp_nfitemavulso.aspx?NotaFiscal,INS,0,7d8830ff-5714-44c1-a939-e2ba2b64be00 -> 200
+2026-07-30 16:09:00 | INFO     | Tela de Itens aberta
+2026-07-30 16:09:00 | INFO     | Preenchendo item avulso: MONITORAMENTO DO SISTEMA DE ALARME REF. MAIO/2026...
+2026-07-30 16:09:00 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,7d8830ff-5714-44c1-a939-e2ba2b64be00&gx-no-cache=1785442140370 -> 440
+2026-07-30 16:09:00 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,7d8830ff-5714-44c1-a939-e2ba2b64be00 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,7d8830ff-5714-44c1-a939-e2ba2b64be00)
+2026-07-30 16:09:00 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,7d8830ff-5714-44c1-a939-e2ba2b64be00&gx-no-cache=1785442140633 -> 440
+2026-07-30 16:09:01 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,7d8830ff-5714-44c1-a939-e2ba2b64be00 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,7d8830ff-5714-44c1-a939-e2ba2b64be00)
+2026-07-30 16:09:01 | INFO     | Item avulso preenchido
+2026-07-30 16:09:01 | INFO     | Confirmando item avulso...
+2026-07-30 16:09:01 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,7d8830ff-5714-44c1-a939-e2ba2b64be00&gx-no-cache=1785442141268 -> 440
+2026-07-30 16:09:01 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,7d8830ff-5714-44c1-a939-e2ba2b64be00 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,7d8830ff-5714-44c1-a939-e2ba2b64be00)
+2026-07-30 16:09:01 | DEBUG    | GET /wp_notafiscal.aspx?NotaFiscal,INS,7d8830ff-5714-44c1-a939-e2ba2b64be00 -> 200
+2026-07-30 16:25:02 | INFO     | Iniciando login no DealerNet via requests
+2026-07-30 16:25:06 | DEBUG    | Login tradicional: status=200, url=https://saldanhamoreira.dealernetworkflow.com.br/Portal/default.html
+2026-07-30 16:25:07 | INFO     | Login OK
+2026-07-30 16:25:07 | INFO     | Abrindo tela NF Entrada Item Avulso...
+2026-07-30 16:25:07 | DEBUG    | GET /Portal/_SERVER/redirect.asp?url=../wp_nfitemavulsoentrada.aspx -> 200
+2026-07-30 16:25:07 | DEBUG    | GET /wp_nfitemavulsoentrada.aspx -> 200
+2026-07-30 16:25:07 | DEBUG    | GET /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200
+2026-07-30 16:25:07 | DEBUG    | POST /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada&gx-no-cache=1785443107210 -> 440
+2026-07-30 16:25:07 | DEBUG    | POST tradicional /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada)
+2026-07-30 16:25:07 | INFO     | Tela de consulta aberta
+2026-07-30 16:25:07 | INFO     | Clicando em Incluir (+)...
+2026-07-30 16:25:07 | DEBUG    | POST /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada&gx-no-cache=1785443107278 -> 440
+2026-07-30 16:25:07 | DEBUG    | POST tradicional /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,3d3bbf9c-6f86-4981-bebf-b588887135ff)
+2026-07-30 16:25:07 | DEBUG    | Token NF: 3d3bbf9c-6f86-4981-bebf-b588887135ff
+2026-07-30 16:25:07 | DEBUG    | GET /wp_nfmanutencao.aspx?1,E,OUT,0,INS -> 200
+2026-07-30 16:25:07 | DEBUG    | GET /wp_notafiscal.aspx?NotaFiscal,INS,3d3bbf9c-6f86-4981-bebf-b588887135ff -> 200
+2026-07-30 16:25:07 | INFO     | NF criada. Token: 3d3bbf9c-6f86-4981-bebf-b588887135ff
+2026-07-30 16:25:07 | INFO     | Preenchendo capa da NF 25820...
+2026-07-30 16:25:07 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,3d3bbf9c-6f86-4981-bebf-b588887135ff&gx-no-cache=1785443107583 -> 440
+2026-07-30 16:25:07 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,3d3bbf9c-6f86-4981-bebf-b588887135ff -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,3d3bbf9c-6f86-4981-bebf-b588887135ff)
+2026-07-30 16:25:07 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,3d3bbf9c-6f86-4981-bebf-b588887135ff&gx-no-cache=1785443107765 -> 440
+2026-07-30 16:25:07 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,3d3bbf9c-6f86-4981-bebf-b588887135ff -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,3d3bbf9c-6f86-4981-bebf-b588887135ff)
+2026-07-30 16:25:07 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,3d3bbf9c-6f86-4981-bebf-b588887135ff&gx-no-cache=1785443107939 -> 440
+2026-07-30 16:25:08 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,3d3bbf9c-6f86-4981-bebf-b588887135ff -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,3d3bbf9c-6f86-4981-bebf-b588887135ff)
+2026-07-30 16:25:08 | INFO     | Capa preenchida
+2026-07-30 16:25:08 | INFO     | Abrindo aba de Itens...
+2026-07-30 16:25:08 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,3d3bbf9c-6f86-4981-bebf-b588887135ff&gx-no-cache=1785443108071 -> 440
+2026-07-30 16:25:08 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,3d3bbf9c-6f86-4981-bebf-b588887135ff -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,3d3bbf9c-6f86-4981-bebf-b588887135ff)
+2026-07-30 16:25:08 | DEBUG    | GET /wp_nfitemavulso.aspx?NotaFiscal,INS,0,3d3bbf9c-6f86-4981-bebf-b588887135ff -> 200
+2026-07-30 16:25:08 | INFO     | Tela de Itens aberta
+2026-07-30 16:25:08 | INFO     | Preenchendo item avulso: MONITORAMENTO DO SISTEMA DE ALARME REF. MAIO/2026...
+2026-07-30 16:25:08 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,3d3bbf9c-6f86-4981-bebf-b588887135ff&gx-no-cache=1785443108404 -> 440
+2026-07-30 16:25:08 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,3d3bbf9c-6f86-4981-bebf-b588887135ff -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,3d3bbf9c-6f86-4981-bebf-b588887135ff)
+2026-07-30 16:25:08 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,3d3bbf9c-6f86-4981-bebf-b588887135ff&gx-no-cache=1785443108526 -> 440
+2026-07-30 16:25:08 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,3d3bbf9c-6f86-4981-bebf-b588887135ff -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,3d3bbf9c-6f86-4981-bebf-b588887135ff)
+2026-07-30 16:25:08 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,3d3bbf9c-6f86-4981-bebf-b588887135ff&gx-no-cache=1785443108639 -> 440
+2026-07-30 16:25:08 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,3d3bbf9c-6f86-4981-bebf-b588887135ff -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,3d3bbf9c-6f86-4981-bebf-b588887135ff)
+2026-07-30 16:25:08 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,3d3bbf9c-6f86-4981-bebf-b588887135ff&gx-no-cache=1785443108744 -> 440
+2026-07-30 16:25:08 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,3d3bbf9c-6f86-4981-bebf-b588887135ff -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,3d3bbf9c-6f86-4981-bebf-b588887135ff)
+2026-07-30 16:25:08 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,3d3bbf9c-6f86-4981-bebf-b588887135ff&gx-no-cache=1785443108860 -> 440
+2026-07-30 16:25:08 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,3d3bbf9c-6f86-4981-bebf-b588887135ff -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,3d3bbf9c-6f86-4981-bebf-b588887135ff)
+2026-07-30 16:25:08 | INFO     | Item avulso preenchido
+2026-07-30 16:25:08 | INFO     | Confirmando item avulso...
+2026-07-30 16:25:08 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,3d3bbf9c-6f86-4981-bebf-b588887135ff&gx-no-cache=1785443108992 -> 440
+2026-07-30 16:25:09 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,3d3bbf9c-6f86-4981-bebf-b588887135ff -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,3d3bbf9c-6f86-4981-bebf-b588887135ff)
+2026-07-30 16:25:09 | DEBUG    | GET /wp_notafiscal.aspx?NotaFiscal,INS,3d3bbf9c-6f86-4981-bebf-b588887135ff -> 200
+2026-07-30 16:29:31 | INFO     | Iniciando login no DealerNet via requests
+2026-07-30 16:29:35 | DEBUG    | Login tradicional: status=200, url=https://saldanhamoreira.dealernetworkflow.com.br/Portal/default.html
+2026-07-30 16:29:35 | INFO     | Login OK
+2026-07-30 16:29:36 | INFO     | Abrindo tela NF Entrada Item Avulso...
+2026-07-30 16:29:36 | DEBUG    | GET /Portal/_SERVER/redirect.asp?url=../wp_nfitemavulsoentrada.aspx -> 200
+2026-07-30 16:29:36 | DEBUG    | GET /wp_nfitemavulsoentrada.aspx -> 200
+2026-07-30 16:29:36 | DEBUG    | GET /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200
+2026-07-30 16:29:36 | DEBUG    | POST /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada&gx-no-cache=1785443376097 -> 440
+2026-07-30 16:29:36 | DEBUG    | POST tradicional /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada)
+2026-07-30 16:29:36 | INFO     | Tela de consulta aberta
+2026-07-30 16:29:36 | INFO     | Clicando em Incluir (+)...
+2026-07-30 16:29:36 | DEBUG    | POST /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada&gx-no-cache=1785443376142 -> 440
+2026-07-30 16:29:36 | DEBUG    | POST tradicional /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,097d8964-8a1d-4d60-a459-b5d4a44f1ccc)
+2026-07-30 16:29:36 | DEBUG    | Token NF: 097d8964-8a1d-4d60-a459-b5d4a44f1ccc
+2026-07-30 16:29:36 | DEBUG    | GET /wp_nfmanutencao.aspx?1,E,OUT,0,INS -> 200
+2026-07-30 16:29:36 | DEBUG    | GET /wp_notafiscal.aspx?NotaFiscal,INS,097d8964-8a1d-4d60-a459-b5d4a44f1ccc -> 200
+2026-07-30 16:29:36 | INFO     | NF criada. Token: 097d8964-8a1d-4d60-a459-b5d4a44f1ccc
+2026-07-30 16:29:36 | INFO     | Preenchendo capa da NF 25820...
+2026-07-30 16:29:36 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,097d8964-8a1d-4d60-a459-b5d4a44f1ccc&gx-no-cache=1785443376382 -> 440
+2026-07-30 16:29:36 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,097d8964-8a1d-4d60-a459-b5d4a44f1ccc -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,097d8964-8a1d-4d60-a459-b5d4a44f1ccc)
+2026-07-30 16:29:36 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,097d8964-8a1d-4d60-a459-b5d4a44f1ccc&gx-no-cache=1785443376499 -> 440
+2026-07-30 16:29:36 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,097d8964-8a1d-4d60-a459-b5d4a44f1ccc -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,097d8964-8a1d-4d60-a459-b5d4a44f1ccc)
+2026-07-30 16:29:36 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,097d8964-8a1d-4d60-a459-b5d4a44f1ccc&gx-no-cache=1785443376633 -> 440
+2026-07-30 16:29:36 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,097d8964-8a1d-4d60-a459-b5d4a44f1ccc -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,097d8964-8a1d-4d60-a459-b5d4a44f1ccc)
+2026-07-30 16:29:36 | INFO     | Capa preenchida
+2026-07-30 16:29:36 | INFO     | Abrindo aba de Itens...
+2026-07-30 16:29:36 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,097d8964-8a1d-4d60-a459-b5d4a44f1ccc&gx-no-cache=1785443376767 -> 440
+2026-07-30 16:29:36 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,097d8964-8a1d-4d60-a459-b5d4a44f1ccc -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,097d8964-8a1d-4d60-a459-b5d4a44f1ccc)
+2026-07-30 16:29:36 | DEBUG    | GET /wp_nfitemavulso.aspx?NotaFiscal,INS,0,097d8964-8a1d-4d60-a459-b5d4a44f1ccc -> 200
+2026-07-30 16:29:36 | INFO     | Tela de Itens aberta
+2026-07-30 16:29:36 | INFO     | Preenchendo item avulso: MONITORAMENTO DO SISTEMA DE ALARME REF. MAIO/2026...
+2026-07-30 16:29:36 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,097d8964-8a1d-4d60-a459-b5d4a44f1ccc&gx-no-cache=1785443376979 -> 440
+2026-07-30 16:29:37 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,097d8964-8a1d-4d60-a459-b5d4a44f1ccc -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,097d8964-8a1d-4d60-a459-b5d4a44f1ccc)
+2026-07-30 16:29:37 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,097d8964-8a1d-4d60-a459-b5d4a44f1ccc&gx-no-cache=1785443377082 -> 440
+2026-07-30 16:29:37 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,097d8964-8a1d-4d60-a459-b5d4a44f1ccc -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,097d8964-8a1d-4d60-a459-b5d4a44f1ccc)
+2026-07-30 16:29:37 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,097d8964-8a1d-4d60-a459-b5d4a44f1ccc&gx-no-cache=1785443377235 -> 440
+2026-07-30 16:29:37 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,097d8964-8a1d-4d60-a459-b5d4a44f1ccc -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,097d8964-8a1d-4d60-a459-b5d4a44f1ccc)
+2026-07-30 16:29:37 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,097d8964-8a1d-4d60-a459-b5d4a44f1ccc&gx-no-cache=1785443377347 -> 440
+2026-07-30 16:29:37 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,097d8964-8a1d-4d60-a459-b5d4a44f1ccc -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,097d8964-8a1d-4d60-a459-b5d4a44f1ccc)
+2026-07-30 16:29:37 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,097d8964-8a1d-4d60-a459-b5d4a44f1ccc&gx-no-cache=1785443377449 -> 440
+2026-07-30 16:29:37 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,097d8964-8a1d-4d60-a459-b5d4a44f1ccc -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,097d8964-8a1d-4d60-a459-b5d4a44f1ccc)
+2026-07-30 16:29:37 | INFO     | Item avulso preenchido
+2026-07-30 16:29:37 | INFO     | Confirmando item avulso...
+2026-07-30 16:29:37 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,097d8964-8a1d-4d60-a459-b5d4a44f1ccc&gx-no-cache=1785443377585 -> 440
+2026-07-30 16:29:37 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,097d8964-8a1d-4d60-a459-b5d4a44f1ccc -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,097d8964-8a1d-4d60-a459-b5d4a44f1ccc)
+2026-07-30 16:29:37 | DEBUG    | GET /wp_notafiscal.aspx?NotaFiscal,INS,097d8964-8a1d-4d60-a459-b5d4a44f1ccc -> 200
+2026-07-30 16:29:38 | INFO     | Item confirmado
+2026-07-30 16:36:03 | INFO     | Iniciando login no DealerNet via requests
+2026-07-30 16:36:08 | DEBUG    | Login tradicional: status=200, url=https://saldanhamoreira.dealernetworkflow.com.br/Portal/default.html
+2026-07-30 16:36:08 | INFO     | Login OK
+2026-07-30 16:36:08 | INFO     | Abrindo tela NF Entrada Item Avulso...
+2026-07-30 16:36:08 | DEBUG    | GET /Portal/_SERVER/redirect.asp?url=../wp_nfitemavulsoentrada.aspx -> 200
+2026-07-30 16:36:08 | DEBUG    | GET /wp_nfitemavulsoentrada.aspx -> 200
+2026-07-30 16:36:08 | DEBUG    | GET /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200
+2026-07-30 16:36:08 | DEBUG    | POST /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada&gx-no-cache=1785443768417 -> 440
+2026-07-30 16:36:08 | DEBUG    | POST tradicional /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada)
+2026-07-30 16:36:08 | INFO     | Tela de consulta aberta
+2026-07-30 16:36:08 | INFO     | Clicando em Incluir (+)...
+2026-07-30 16:36:08 | DEBUG    | POST /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada&gx-no-cache=1785443768470 -> 440
+2026-07-30 16:36:08 | DEBUG    | POST tradicional /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,8816f29a-6d11-4673-9907-72529c6bed52)
+2026-07-30 16:36:08 | DEBUG    | Token NF: 8816f29a-6d11-4673-9907-72529c6bed52
+2026-07-30 16:36:08 | DEBUG    | GET /wp_nfmanutencao.aspx?1,E,OUT,0,INS -> 200
+2026-07-30 16:36:08 | DEBUG    | GET /wp_notafiscal.aspx?NotaFiscal,INS,8816f29a-6d11-4673-9907-72529c6bed52 -> 200
+2026-07-30 16:36:08 | INFO     | NF criada. Token: 8816f29a-6d11-4673-9907-72529c6bed52
+2026-07-30 16:36:08 | INFO     | Preenchendo capa da NF 25820...
+2026-07-30 16:36:08 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,8816f29a-6d11-4673-9907-72529c6bed52&gx-no-cache=1785443768911 -> 440
+2026-07-30 16:36:09 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,8816f29a-6d11-4673-9907-72529c6bed52 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,8816f29a-6d11-4673-9907-72529c6bed52)
+2026-07-30 16:36:09 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,8816f29a-6d11-4673-9907-72529c6bed52&gx-no-cache=1785443769078 -> 440
+2026-07-30 16:36:09 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,8816f29a-6d11-4673-9907-72529c6bed52 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,8816f29a-6d11-4673-9907-72529c6bed52)
+2026-07-30 16:36:09 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,8816f29a-6d11-4673-9907-72529c6bed52&gx-no-cache=1785443769204 -> 440
+2026-07-30 16:36:09 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,8816f29a-6d11-4673-9907-72529c6bed52 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,8816f29a-6d11-4673-9907-72529c6bed52)
+2026-07-30 16:36:09 | INFO     | Capa preenchida
+2026-07-30 16:36:09 | INFO     | Abrindo aba de Itens...
+2026-07-30 16:36:09 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,8816f29a-6d11-4673-9907-72529c6bed52&gx-no-cache=1785443769387 -> 440
+2026-07-30 16:36:09 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,8816f29a-6d11-4673-9907-72529c6bed52 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,8816f29a-6d11-4673-9907-72529c6bed52)
+2026-07-30 16:36:09 | DEBUG    | GET /wp_nfitemavulso.aspx?NotaFiscal,INS,0,8816f29a-6d11-4673-9907-72529c6bed52 -> 200
+2026-07-30 16:36:09 | INFO     | Tela de Itens aberta
+2026-07-30 16:36:09 | INFO     | Preenchendo item avulso: MONITORAMENTO DO SISTEMA DE ALARME REF. MAIO/2026...
+2026-07-30 16:36:09 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,8816f29a-6d11-4673-9907-72529c6bed52&gx-no-cache=1785443769574 -> 440
+2026-07-30 16:36:09 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,8816f29a-6d11-4673-9907-72529c6bed52 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,8816f29a-6d11-4673-9907-72529c6bed52)
+2026-07-30 16:36:09 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,8816f29a-6d11-4673-9907-72529c6bed52&gx-no-cache=1785443769679 -> 440
+2026-07-30 16:36:09 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,8816f29a-6d11-4673-9907-72529c6bed52 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,8816f29a-6d11-4673-9907-72529c6bed52)
+2026-07-30 16:36:09 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,8816f29a-6d11-4673-9907-72529c6bed52&gx-no-cache=1785443769787 -> 440
+2026-07-30 16:36:09 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,8816f29a-6d11-4673-9907-72529c6bed52 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,8816f29a-6d11-4673-9907-72529c6bed52)
+2026-07-30 16:36:09 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,8816f29a-6d11-4673-9907-72529c6bed52&gx-no-cache=1785443769891 -> 440
+2026-07-30 16:36:09 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,8816f29a-6d11-4673-9907-72529c6bed52 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,8816f29a-6d11-4673-9907-72529c6bed52)
+2026-07-30 16:36:10 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,8816f29a-6d11-4673-9907-72529c6bed52&gx-no-cache=1785443769992 -> 440
+2026-07-30 16:36:10 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,8816f29a-6d11-4673-9907-72529c6bed52 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,8816f29a-6d11-4673-9907-72529c6bed52)
+2026-07-30 16:36:10 | INFO     | Item avulso preenchido
+2026-07-30 16:36:10 | INFO     | Confirmando item avulso...
+2026-07-30 16:36:10 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,8816f29a-6d11-4673-9907-72529c6bed52&gx-no-cache=1785443770125 -> 440
+2026-07-30 16:36:10 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,8816f29a-6d11-4673-9907-72529c6bed52 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,8816f29a-6d11-4673-9907-72529c6bed52)
+2026-07-30 16:36:10 | DEBUG    | GET /wp_notafiscal.aspx?NotaFiscal,INS,8816f29a-6d11-4673-9907-72529c6bed52 -> 200
+2026-07-30 16:36:10 | INFO     | Item confirmado
+2026-07-30 16:36:10 | INFO     | Abrindo popup de Parcelas...
+2026-07-30 16:36:10 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,8816f29a-6d11-4673-9907-72529c6bed52&gx-no-cache=1785443770660 -> 440
+2026-07-30 16:36:10 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,8816f29a-6d11-4673-9907-72529c6bed52 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,8816f29a-6d11-4673-9907-72529c6bed52)
+2026-07-30 16:36:10 | DEBUG    | GET /wp_nfparcelas.aspx?NotaFiscal,INS,52973,8816f29a-6d11-4673-9907-72529c6bed52,gxPopupLevel%3D0%3B -> 200
+2026-07-30 16:36:11 | INFO     | Popup de Parcelas aberto
+2026-07-30 16:43:00 | INFO     | Iniciando login no DealerNet via requests
+2026-07-30 16:43:05 | DEBUG    | Login tradicional: status=200, url=https://saldanhamoreira.dealernetworkflow.com.br/Portal/default.html
+2026-07-30 16:43:05 | INFO     | Login OK
+2026-07-30 16:43:05 | INFO     | Abrindo tela NF Entrada Item Avulso...
+2026-07-30 16:43:05 | DEBUG    | GET /Portal/_SERVER/redirect.asp?url=../wp_nfitemavulsoentrada.aspx -> 200
+2026-07-30 16:43:05 | DEBUG    | GET /wp_nfitemavulsoentrada.aspx -> 200
+2026-07-30 16:43:05 | DEBUG    | GET /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200
+2026-07-30 16:43:05 | DEBUG    | POST /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada&gx-no-cache=1785444185869 -> 440
+2026-07-30 16:43:05 | DEBUG    | POST tradicional /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada)
+2026-07-30 16:43:05 | INFO     | Tela de consulta aberta
+2026-07-30 16:43:05 | INFO     | Clicando em Incluir (+)...
+2026-07-30 16:43:05 | DEBUG    | POST /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada&gx-no-cache=1785444185912 -> 440
+2026-07-30 16:43:05 | DEBUG    | POST tradicional /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,2837c67e-a847-485c-b4c2-881d08c7ae5f)
+2026-07-30 16:43:06 | DEBUG    | Token NF: 2837c67e-a847-485c-b4c2-881d08c7ae5f
+2026-07-30 16:43:06 | DEBUG    | GET /wp_nfmanutencao.aspx?1,E,OUT,0,INS -> 200
+2026-07-30 16:43:06 | DEBUG    | GET /wp_notafiscal.aspx?NotaFiscal,INS,2837c67e-a847-485c-b4c2-881d08c7ae5f -> 200
+2026-07-30 16:43:06 | INFO     | NF criada. Token: 2837c67e-a847-485c-b4c2-881d08c7ae5f
+2026-07-30 16:43:06 | INFO     | Preenchendo capa da NF 25820...
+2026-07-30 16:43:06 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,2837c67e-a847-485c-b4c2-881d08c7ae5f&gx-no-cache=1785444186250 -> 440
+2026-07-30 16:43:06 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,2837c67e-a847-485c-b4c2-881d08c7ae5f -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,2837c67e-a847-485c-b4c2-881d08c7ae5f)
+2026-07-30 16:43:06 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,2837c67e-a847-485c-b4c2-881d08c7ae5f&gx-no-cache=1785444186378 -> 440
+2026-07-30 16:43:06 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,2837c67e-a847-485c-b4c2-881d08c7ae5f -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,2837c67e-a847-485c-b4c2-881d08c7ae5f)
+2026-07-30 16:43:06 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,2837c67e-a847-485c-b4c2-881d08c7ae5f&gx-no-cache=1785444186506 -> 440
+2026-07-30 16:43:06 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,2837c67e-a847-485c-b4c2-881d08c7ae5f -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,2837c67e-a847-485c-b4c2-881d08c7ae5f)
+2026-07-30 16:43:06 | INFO     | Capa preenchida
+2026-07-30 16:43:06 | INFO     | Abrindo aba de Itens...
+2026-07-30 16:43:06 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,2837c67e-a847-485c-b4c2-881d08c7ae5f&gx-no-cache=1785444186618 -> 440
+2026-07-30 16:43:06 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,2837c67e-a847-485c-b4c2-881d08c7ae5f -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,2837c67e-a847-485c-b4c2-881d08c7ae5f)
+2026-07-30 16:43:06 | DEBUG    | GET /wp_nfitemavulso.aspx?NotaFiscal,INS,0,2837c67e-a847-485c-b4c2-881d08c7ae5f -> 200
+2026-07-30 16:43:06 | INFO     | Tela de Itens aberta
+2026-07-30 16:43:06 | INFO     | Preenchendo item avulso: MONITORAMENTO DO SISTEMA DE ALARME REF. MAIO/2026...
+2026-07-30 16:43:06 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,2837c67e-a847-485c-b4c2-881d08c7ae5f&gx-no-cache=1785444186828 -> 440
+2026-07-30 16:43:06 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,2837c67e-a847-485c-b4c2-881d08c7ae5f -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,2837c67e-a847-485c-b4c2-881d08c7ae5f)
+2026-07-30 16:43:06 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,2837c67e-a847-485c-b4c2-881d08c7ae5f&gx-no-cache=1785444186941 -> 440
+2026-07-30 16:43:07 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,2837c67e-a847-485c-b4c2-881d08c7ae5f -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,2837c67e-a847-485c-b4c2-881d08c7ae5f)
+2026-07-30 16:43:07 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,2837c67e-a847-485c-b4c2-881d08c7ae5f&gx-no-cache=1785444187043 -> 440
+2026-07-30 16:43:07 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,2837c67e-a847-485c-b4c2-881d08c7ae5f -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,2837c67e-a847-485c-b4c2-881d08c7ae5f)
+2026-07-30 16:43:07 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,2837c67e-a847-485c-b4c2-881d08c7ae5f&gx-no-cache=1785444187149 -> 440
+2026-07-30 16:43:07 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,2837c67e-a847-485c-b4c2-881d08c7ae5f -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,2837c67e-a847-485c-b4c2-881d08c7ae5f)
+2026-07-30 16:43:07 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,2837c67e-a847-485c-b4c2-881d08c7ae5f&gx-no-cache=1785444187249 -> 440
+2026-07-30 16:43:07 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,2837c67e-a847-485c-b4c2-881d08c7ae5f -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,2837c67e-a847-485c-b4c2-881d08c7ae5f)
+2026-07-30 16:43:07 | INFO     | Item avulso preenchido
+2026-07-30 16:43:07 | INFO     | Confirmando item avulso...
+2026-07-30 16:43:07 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,2837c67e-a847-485c-b4c2-881d08c7ae5f&gx-no-cache=1785444187352 -> 440
+2026-07-30 16:43:07 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,2837c67e-a847-485c-b4c2-881d08c7ae5f -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,2837c67e-a847-485c-b4c2-881d08c7ae5f)
+2026-07-30 16:43:07 | DEBUG    | GET /wp_notafiscal.aspx?NotaFiscal,INS,2837c67e-a847-485c-b4c2-881d08c7ae5f -> 200
+2026-07-30 16:43:08 | INFO     | Item confirmado
+2026-07-30 16:43:08 | INFO     | Abrindo popup de Parcelas...
+2026-07-30 16:43:08 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,2837c67e-a847-485c-b4c2-881d08c7ae5f&gx-no-cache=1785444188012 -> 440
+2026-07-30 16:43:08 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,2837c67e-a847-485c-b4c2-881d08c7ae5f -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,2837c67e-a847-485c-b4c2-881d08c7ae5f)
+2026-07-30 16:43:08 | DEBUG    | GET /wp_nfparcelas.aspx?NotaFiscal,INS,52973,2837c67e-a847-485c-b4c2-881d08c7ae5f,gxPopupLevel%3D0%3B -> 200
+2026-07-30 16:43:08 | INFO     | Popup de Parcelas aberto
+2026-07-30 16:43:08 | INFO     | Preenchendo 1 parcela(s)...
+2026-07-30 16:43:09 | INFO     | 1 parcela(s) preenchida(s)
+2026-07-30 16:43:09 | INFO     | Confirmando parcelas...
+2026-07-30 16:43:09 | DEBUG    | POST /wp_nfparcelas.aspx?NotaFiscal,INS,52973,2837c67e-a847-485c-b4c2-881d08c7ae5f,gxPopupLevel%3D0%3B&gx-no-cache=1785444189144 -> 440
+2026-07-30 16:43:09 | DEBUG    | POST tradicional /wp_nfparcelas.aspx?NotaFiscal,INS,52973,2837c67e-a847-485c-b4c2-881d08c7ae5f,gxPopupLevel%3D0%3B -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfparcelas.aspx?NotaFiscal,INS,52973,2837c67e-a847-485c-b4c2-881d08c7ae5f,gxPopupLevel%3D0%3B)
+2026-07-30 16:43:09 | DEBUG    | GET /wp_notafiscal.aspx?NotaFiscal,INS,2837c67e-a847-485c-b4c2-881d08c7ae5f -> 200
+2026-07-30 16:43:09 | INFO     | Parcelas confirmadas
+2026-07-30 16:57:06 | INFO     | Iniciando login no DealerNet via requests
+2026-07-30 16:57:11 | DEBUG    | Login tradicional: status=200, url=https://saldanhamoreira.dealernetworkflow.com.br/Portal/default.html
+2026-07-30 16:57:11 | INFO     | Login OK
+2026-07-30 16:57:11 | INFO     | Abrindo tela NF Entrada Item Avulso...
+2026-07-30 16:57:11 | DEBUG    | GET /Portal/_SERVER/redirect.asp?url=../wp_nfitemavulsoentrada.aspx -> 200
+2026-07-30 16:57:11 | DEBUG    | GET /wp_nfitemavulsoentrada.aspx -> 200
+2026-07-30 16:57:11 | DEBUG    | GET /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200
+2026-07-30 16:57:11 | DEBUG    | POST /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada&gx-no-cache=1785445031386 -> 440
+2026-07-30 16:57:11 | DEBUG    | POST tradicional /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada)
+2026-07-30 16:57:11 | INFO     | Tela de consulta aberta
+2026-07-30 16:57:11 | INFO     | Clicando em Incluir (+)...
+2026-07-30 16:57:11 | DEBUG    | POST /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada&gx-no-cache=1785445031436 -> 440
+2026-07-30 16:57:11 | DEBUG    | POST tradicional /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,89a013eb-9517-44ca-8344-6618b21cf59a)
+2026-07-30 16:57:11 | DEBUG    | Token NF: 89a013eb-9517-44ca-8344-6618b21cf59a
+2026-07-30 16:57:11 | DEBUG    | GET /wp_nfmanutencao.aspx?1,E,OUT,0,INS -> 200
+2026-07-30 16:57:11 | DEBUG    | GET /wp_notafiscal.aspx?NotaFiscal,INS,89a013eb-9517-44ca-8344-6618b21cf59a -> 200
+2026-07-30 16:57:11 | INFO     | NF criada. Token: 89a013eb-9517-44ca-8344-6618b21cf59a
+2026-07-30 16:57:11 | INFO     | Preenchendo capa da NF 25820...
+2026-07-30 16:57:11 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,89a013eb-9517-44ca-8344-6618b21cf59a&gx-no-cache=1785445031773 -> 440
+2026-07-30 16:57:11 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,89a013eb-9517-44ca-8344-6618b21cf59a -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,89a013eb-9517-44ca-8344-6618b21cf59a)
+2026-07-30 16:57:11 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,89a013eb-9517-44ca-8344-6618b21cf59a&gx-no-cache=1785445031911 -> 440
+2026-07-30 16:57:11 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,89a013eb-9517-44ca-8344-6618b21cf59a -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,89a013eb-9517-44ca-8344-6618b21cf59a)
+2026-07-30 16:57:12 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,89a013eb-9517-44ca-8344-6618b21cf59a&gx-no-cache=1785445032006 -> 440
+2026-07-30 16:57:12 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,89a013eb-9517-44ca-8344-6618b21cf59a -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,89a013eb-9517-44ca-8344-6618b21cf59a)
+2026-07-30 16:57:12 | INFO     | Capa preenchida
+2026-07-30 16:57:12 | INFO     | Abrindo aba de Itens...
+2026-07-30 16:57:12 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,89a013eb-9517-44ca-8344-6618b21cf59a&gx-no-cache=1785445032125 -> 440
+2026-07-30 16:57:12 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,89a013eb-9517-44ca-8344-6618b21cf59a -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,89a013eb-9517-44ca-8344-6618b21cf59a)
+2026-07-30 16:57:12 | DEBUG    | GET /wp_nfitemavulso.aspx?NotaFiscal,INS,0,89a013eb-9517-44ca-8344-6618b21cf59a -> 200
+2026-07-30 16:57:12 | INFO     | Tela de Itens aberta
+2026-07-30 16:57:12 | INFO     | Preenchendo item avulso: MONITORAMENTO DO SISTEMA DE ALARME REF. MAIO/2026...
+2026-07-30 16:57:12 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,89a013eb-9517-44ca-8344-6618b21cf59a&gx-no-cache=1785445032326 -> 440
+2026-07-30 16:57:12 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,89a013eb-9517-44ca-8344-6618b21cf59a -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,89a013eb-9517-44ca-8344-6618b21cf59a)
+2026-07-30 16:57:12 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,89a013eb-9517-44ca-8344-6618b21cf59a&gx-no-cache=1785445032438 -> 440
+2026-07-30 16:57:12 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,89a013eb-9517-44ca-8344-6618b21cf59a -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,89a013eb-9517-44ca-8344-6618b21cf59a)
+2026-07-30 16:57:12 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,89a013eb-9517-44ca-8344-6618b21cf59a&gx-no-cache=1785445032543 -> 440
+2026-07-30 16:57:12 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,89a013eb-9517-44ca-8344-6618b21cf59a -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,89a013eb-9517-44ca-8344-6618b21cf59a)
+2026-07-30 16:57:12 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,89a013eb-9517-44ca-8344-6618b21cf59a&gx-no-cache=1785445032675 -> 440
+2026-07-30 16:57:12 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,89a013eb-9517-44ca-8344-6618b21cf59a -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,89a013eb-9517-44ca-8344-6618b21cf59a)
+2026-07-30 16:57:12 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,89a013eb-9517-44ca-8344-6618b21cf59a&gx-no-cache=1785445032788 -> 440
+2026-07-30 16:57:12 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,89a013eb-9517-44ca-8344-6618b21cf59a -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,89a013eb-9517-44ca-8344-6618b21cf59a)
+2026-07-30 16:57:12 | INFO     | Item avulso preenchido
+2026-07-30 16:57:12 | INFO     | Confirmando item avulso...
+2026-07-30 16:57:12 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,89a013eb-9517-44ca-8344-6618b21cf59a&gx-no-cache=1785445032929 -> 440
+2026-07-30 16:57:13 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,89a013eb-9517-44ca-8344-6618b21cf59a -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,89a013eb-9517-44ca-8344-6618b21cf59a)
+2026-07-30 16:57:13 | DEBUG    | GET /wp_notafiscal.aspx?NotaFiscal,INS,89a013eb-9517-44ca-8344-6618b21cf59a -> 200
+2026-07-30 16:57:13 | INFO     | Item confirmado
+2026-07-30 16:57:13 | INFO     | Abrindo popup de Parcelas...
+2026-07-30 16:57:13 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,89a013eb-9517-44ca-8344-6618b21cf59a&gx-no-cache=1785445033394 -> 440
+2026-07-30 16:57:13 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,89a013eb-9517-44ca-8344-6618b21cf59a -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,89a013eb-9517-44ca-8344-6618b21cf59a)
+2026-07-30 16:57:13 | DEBUG    | GET /wp_nfparcelas.aspx?NotaFiscal,INS,52973,89a013eb-9517-44ca-8344-6618b21cf59a,gxPopupLevel%3D0%3B -> 200
+2026-07-30 16:57:13 | INFO     | Popup de Parcelas aberto
+2026-07-30 16:57:13 | INFO     | Preenchendo 1 parcela(s)...
+2026-07-30 16:57:13 | INFO     | 1 parcela(s) preenchida(s)
+2026-07-30 16:57:13 | INFO     | Confirmando parcelas...
+2026-07-30 16:57:13 | DEBUG    | POST /wp_nfparcelas.aspx?NotaFiscal,INS,52973,89a013eb-9517-44ca-8344-6618b21cf59a,gxPopupLevel%3D0%3B&gx-no-cache=1785445033680 -> 440
+2026-07-30 16:57:13 | DEBUG    | POST tradicional /wp_nfparcelas.aspx?NotaFiscal,INS,52973,89a013eb-9517-44ca-8344-6618b21cf59a,gxPopupLevel%3D0%3B -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfparcelas.aspx?NotaFiscal,INS,52973,89a013eb-9517-44ca-8344-6618b21cf59a,gxPopupLevel%3D0%3B)
+2026-07-30 16:57:13 | DEBUG    | GET /wp_notafiscal.aspx?NotaFiscal,INS,89a013eb-9517-44ca-8344-6618b21cf59a -> 200
+2026-07-30 16:57:13 | INFO     | Parcelas confirmadas
+2026-07-30 16:59:31 | INFO     | Iniciando login no DealerNet via requests
+2026-07-30 16:59:36 | DEBUG    | Login tradicional: status=200, url=https://saldanhamoreira.dealernetworkflow.com.br/Portal/default.html
+2026-07-30 16:59:36 | INFO     | Login OK
+2026-07-30 16:59:36 | INFO     | Abrindo tela NF Entrada Item Avulso...
+2026-07-30 16:59:36 | DEBUG    | GET /Portal/_SERVER/redirect.asp?url=../wp_nfitemavulsoentrada.aspx -> 200
+2026-07-30 16:59:36 | DEBUG    | GET /wp_nfitemavulsoentrada.aspx -> 200
+2026-07-30 16:59:36 | DEBUG    | GET /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200
+2026-07-30 16:59:36 | DEBUG    | POST /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada&gx-no-cache=1785445176740 -> 440
+2026-07-30 16:59:36 | DEBUG    | POST tradicional /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada)
+2026-07-30 16:59:36 | INFO     | Tela de consulta aberta
+2026-07-30 16:59:36 | INFO     | Clicando em Incluir (+)...
+2026-07-30 16:59:36 | DEBUG    | POST /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada&gx-no-cache=1785445176795 -> 440
+2026-07-30 16:59:36 | DEBUG    | POST tradicional /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,af9cd597-cd8d-4479-a292-b6f6e2c22c95)
+2026-07-30 16:59:36 | DEBUG    | Token NF: af9cd597-cd8d-4479-a292-b6f6e2c22c95
+2026-07-30 16:59:36 | DEBUG    | GET /wp_nfmanutencao.aspx?1,E,OUT,0,INS -> 200
+2026-07-30 16:59:36 | DEBUG    | GET /wp_notafiscal.aspx?NotaFiscal,INS,af9cd597-cd8d-4479-a292-b6f6e2c22c95 -> 200
+2026-07-30 16:59:37 | INFO     | NF criada. Token: af9cd597-cd8d-4479-a292-b6f6e2c22c95
+2026-07-30 16:59:37 | INFO     | Preenchendo capa da NF 25820...
+2026-07-30 16:59:37 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,af9cd597-cd8d-4479-a292-b6f6e2c22c95&gx-no-cache=1785445177037 -> 440
+2026-07-30 16:59:37 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,af9cd597-cd8d-4479-a292-b6f6e2c22c95 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,af9cd597-cd8d-4479-a292-b6f6e2c22c95)
+2026-07-30 16:59:37 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,af9cd597-cd8d-4479-a292-b6f6e2c22c95&gx-no-cache=1785445177207 -> 440
+2026-07-30 16:59:37 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,af9cd597-cd8d-4479-a292-b6f6e2c22c95 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,af9cd597-cd8d-4479-a292-b6f6e2c22c95)
+2026-07-30 16:59:37 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,af9cd597-cd8d-4479-a292-b6f6e2c22c95&gx-no-cache=1785445177333 -> 440
+2026-07-30 16:59:37 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,af9cd597-cd8d-4479-a292-b6f6e2c22c95 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,af9cd597-cd8d-4479-a292-b6f6e2c22c95)
+2026-07-30 16:59:37 | INFO     | Capa preenchida
+2026-07-30 16:59:37 | INFO     | Abrindo aba de Itens...
+2026-07-30 16:59:37 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,af9cd597-cd8d-4479-a292-b6f6e2c22c95&gx-no-cache=1785445177448 -> 440
+2026-07-30 16:59:37 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,af9cd597-cd8d-4479-a292-b6f6e2c22c95 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,af9cd597-cd8d-4479-a292-b6f6e2c22c95)
+2026-07-30 16:59:37 | DEBUG    | GET /wp_nfitemavulso.aspx?NotaFiscal,INS,0,af9cd597-cd8d-4479-a292-b6f6e2c22c95 -> 200
+2026-07-30 16:59:37 | INFO     | Tela de Itens aberta
+2026-07-30 16:59:37 | INFO     | Preenchendo item avulso: MONITORAMENTO DO SISTEMA DE ALARME REF. MAIO/2026...
+2026-07-30 16:59:37 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,af9cd597-cd8d-4479-a292-b6f6e2c22c95&gx-no-cache=1785445177671 -> 440
+2026-07-30 16:59:37 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,af9cd597-cd8d-4479-a292-b6f6e2c22c95 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,af9cd597-cd8d-4479-a292-b6f6e2c22c95)
+2026-07-30 16:59:37 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,af9cd597-cd8d-4479-a292-b6f6e2c22c95&gx-no-cache=1785445177784 -> 440
+2026-07-30 16:59:37 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,af9cd597-cd8d-4479-a292-b6f6e2c22c95 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,af9cd597-cd8d-4479-a292-b6f6e2c22c95)
+2026-07-30 16:59:37 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,af9cd597-cd8d-4479-a292-b6f6e2c22c95&gx-no-cache=1785445177893 -> 440
+2026-07-30 16:59:37 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,af9cd597-cd8d-4479-a292-b6f6e2c22c95 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,af9cd597-cd8d-4479-a292-b6f6e2c22c95)
+2026-07-30 16:59:37 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,af9cd597-cd8d-4479-a292-b6f6e2c22c95&gx-no-cache=1785445177989 -> 440
+2026-07-30 16:59:38 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,af9cd597-cd8d-4479-a292-b6f6e2c22c95 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,af9cd597-cd8d-4479-a292-b6f6e2c22c95)
+2026-07-30 16:59:38 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,af9cd597-cd8d-4479-a292-b6f6e2c22c95&gx-no-cache=1785445178087 -> 440
+2026-07-30 16:59:38 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,af9cd597-cd8d-4479-a292-b6f6e2c22c95 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,af9cd597-cd8d-4479-a292-b6f6e2c22c95)
+2026-07-30 16:59:38 | INFO     | Item avulso preenchido
+2026-07-30 16:59:38 | INFO     | Confirmando item avulso...
+2026-07-30 16:59:38 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,af9cd597-cd8d-4479-a292-b6f6e2c22c95&gx-no-cache=1785445178184 -> 440
+2026-07-30 16:59:38 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,af9cd597-cd8d-4479-a292-b6f6e2c22c95 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,af9cd597-cd8d-4479-a292-b6f6e2c22c95)
+2026-07-30 16:59:38 | DEBUG    | GET /wp_notafiscal.aspx?NotaFiscal,INS,af9cd597-cd8d-4479-a292-b6f6e2c22c95 -> 200
+2026-07-30 16:59:38 | INFO     | Item confirmado
+2026-07-30 16:59:38 | INFO     | Abrindo popup de Parcelas...
+2026-07-30 16:59:38 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,af9cd597-cd8d-4479-a292-b6f6e2c22c95&gx-no-cache=1785445178678 -> 440
+2026-07-30 16:59:38 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,af9cd597-cd8d-4479-a292-b6f6e2c22c95 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,af9cd597-cd8d-4479-a292-b6f6e2c22c95)
+2026-07-30 16:59:38 | DEBUG    | GET /wp_nfparcelas.aspx?NotaFiscal,INS,52973,af9cd597-cd8d-4479-a292-b6f6e2c22c95,gxPopupLevel%3D0%3B -> 200
+2026-07-30 16:59:38 | INFO     | Popup de Parcelas aberto
+2026-07-30 16:59:38 | INFO     | Preenchendo 1 parcela(s)...
+2026-07-30 16:59:39 | INFO     | 1 parcela(s) preenchida(s)
+2026-07-30 16:59:39 | INFO     | Confirmando parcelas...
+2026-07-30 16:59:39 | DEBUG    | POST /wp_nfparcelas.aspx?NotaFiscal,INS,52973,af9cd597-cd8d-4479-a292-b6f6e2c22c95,gxPopupLevel%3D0%3B&gx-no-cache=1785445179023 -> 440
+2026-07-30 16:59:39 | DEBUG    | POST tradicional /wp_nfparcelas.aspx?NotaFiscal,INS,52973,af9cd597-cd8d-4479-a292-b6f6e2c22c95,gxPopupLevel%3D0%3B -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfparcelas.aspx?NotaFiscal,INS,52973,af9cd597-cd8d-4479-a292-b6f6e2c22c95,gxPopupLevel%3D0%3B)
+2026-07-30 16:59:39 | DEBUG    | GET /wp_notafiscal.aspx?NotaFiscal,INS,af9cd597-cd8d-4479-a292-b6f6e2c22c95 -> 200
+2026-07-30 16:59:39 | INFO     | Parcelas confirmadas
+2026-07-30 16:59:39 | INFO     | Abrindo rateio por departamento...
+2026-07-30 16:59:39 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,af9cd597-cd8d-4479-a292-b6f6e2c22c95&gx-no-cache=1785445179426 -> 440
+2026-07-30 16:59:39 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,af9cd597-cd8d-4479-a292-b6f6e2c22c95 -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscalrateiodep.aspx?NotaFiscal,INS,af9cd597-cd8d-4479-a292-b6f6e2c22c95)
+2026-07-30 16:59:39 | DEBUG    | GET /wp_notafiscalrateiodep.aspx?NotaFiscal,INS,af9cd597-cd8d-4479-a292-b6f6e2c22c95 -> 200
+2026-07-30 16:59:39 | INFO     | Tela de rateio aberta

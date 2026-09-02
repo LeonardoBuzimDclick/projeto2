@@ -1,0 +1,82 @@
+2026-08-03 08:36:10 | INFO     | Iniciando login no DealerNet via requests
+2026-08-03 08:36:14 | DEBUG    | Login tradicional: status=200, url=https://saldanhamoreira.dealernetworkflow.com.br/Portal/default.html
+2026-08-03 08:36:14 | INFO     | Login OK
+2026-08-03 08:36:14 | INFO     | Abrindo tela NF Entrada Item Avulso...
+2026-08-03 08:36:14 | DEBUG    | GET /Portal/_SERVER/redirect.asp?url=../wp_nfitemavulsoentrada.aspx -> 200
+2026-08-03 08:36:14 | DEBUG    | GET /wp_nfitemavulsoentrada.aspx -> 200
+2026-08-03 08:36:14 | DEBUG    | GET /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200
+2026-08-03 08:36:14 | DEBUG    | POST /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada&gx-no-cache=1785760574968 -> 440
+2026-08-03 08:36:15 | DEBUG    | POST tradicional /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada)
+2026-08-03 08:36:15 | INFO     | Tela de consulta aberta
+2026-08-03 08:45:04 | INFO     | Iniciando login no Pegasus...
+2026-08-03 08:45:08 | DEBUG    | Pagina de login carregada - PHPSESSID obtido
+2026-08-03 08:45:08 | DEBUG    | Resposta login: 2362<<=>>02199684000128<<=>>DOURAMOTORS VEICULOS LTDA<<=>>DOURAMOTORS  <<=>>N<<=>>2363<<=>>02199684000209<<=>>DOURAMOTORS VEICULOS LTDA<<=>>TRES LAGOAS<<=>>N<<=>>2364<<=>>02199684000390<<=>>DOURAMOTOR
+2026-08-03 08:45:08 | INFO     | Login no Pegasus realizado com sucesso
+2026-08-03 08:45:08 | INFO     | Selecionando empresa CNPJ 02199684000390 no Pegasus...
+2026-08-03 08:45:08 | INFO     | Empresa 02199684000390 selecionada com sucesso
+2026-08-03 08:45:08 | INFO     | Consultando XML da NF 746 no Pegasus (emissao: 2026-05-06)...
+2026-08-03 08:45:08 | DEBUG    | Filtro: {"nr_documen": "NS", "nr_operaca": "0", "ds_manifes": "0", "ds_statnfe": "0", "nr_cnpjdes": "0", "nr_cnpjemi": "0", "dt_dataini": "2026-05-06", "dt_datafin": "2026-05-06", "dt_receini": "1900-02-01T03:44:20.000Z", "dt_recefin": "2099-02-01T04:00:00.000Z", "xml_ds_pesquis": "746", "xml_id_docpega": null, "ds_devol": "NAO DEVOLVIDA", "ds_stdemo": "0"}
+2026-08-03 08:45:09 | DEBUG    | Encontrados 4 dataSource(s) na resposta (63966 chars)
+2026-08-03 08:45:09 | DEBUG    |   dataSource #4: apos unescape 285 chars, start: '[{"status": "NORMAL"                                     },                                     {"st'
+2026-08-03 08:45:09 | DEBUG    |   dataSource #4: 3 itens extraidos
+2026-08-03 08:45:09 | DEBUG    |   dataSource #3: apos unescape 495 chars, start: '[{"status": "Pendente"                                     },                                     {"'
+2026-08-03 08:45:09 | DEBUG    |   dataSource #3: 5 itens extraidos
+2026-08-03 08:45:09 | DEBUG    |   dataSource #2: apos unescape 507 chars, start: '[{"status": "Ciencia"                                     },                                     {"s'
+2026-08-03 08:45:09 | DEBUG    |   dataSource #2: 5 itens extraidos
+2026-08-03 08:45:09 | DEBUG    |   dataSource #1: apos unescape 706 chars, start: '[{"status": "Autorizada"                                     },                                     '
+2026-08-03 08:45:09 | DEBUG    |   dataSource #1: 7 itens extraidos
+2026-08-03 08:45:09 | DEBUG    | Total combinado: 23 itens
+2026-08-03 08:45:09 | INFO     | Empresa DealerNet configurada: codigo 1
+2026-08-03 08:45:09 | INFO     | Iniciando login no DealerNet via requests
+2026-08-03 08:45:13 | DEBUG    | Login tradicional: status=200, url=https://saldanhamoreira.dealernetworkflow.com.br/Portal/default.html
+2026-08-03 08:45:13 | INFO     | Login OK
+2026-08-03 08:45:13 | INFO     | Abrindo tela NF Entrada Item Avulso...
+2026-08-03 08:45:13 | DEBUG    | GET /Portal/_SERVER/redirect.asp?url=../wp_nfitemavulsoentrada.aspx -> 200
+2026-08-03 08:45:13 | DEBUG    | GET /wp_nfitemavulsoentrada.aspx -> 200
+2026-08-03 08:45:14 | DEBUG    | GET /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200
+2026-08-03 08:45:14 | DEBUG    | POST /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada&gx-no-cache=1785761114012 -> 440
+2026-08-03 08:45:14 | DEBUG    | POST tradicional /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada)
+2026-08-03 08:45:14 | INFO     | Tela de consulta aberta
+2026-08-03 08:45:14 | INFO     | Clicando em Incluir (+)...
+2026-08-03 08:45:14 | DEBUG    | POST /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada&gx-no-cache=1785761114059 -> 440
+2026-08-03 08:45:14 | DEBUG    | POST tradicional /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,cde380c3-871a-431d-bdd9-1c03dc70eca2)
+2026-08-03 08:45:14 | DEBUG    | Token NF: cde380c3-871a-431d-bdd9-1c03dc70eca2
+2026-08-03 08:45:14 | DEBUG    | GET /wp_nfmanutencao.aspx?1,E,OUT,0,INS -> 200
+2026-08-03 08:45:14 | DEBUG    | GET /wp_notafiscal.aspx?NotaFiscal,INS,cde380c3-871a-431d-bdd9-1c03dc70eca2 -> 200
+2026-08-03 08:45:14 | INFO     | NF criada. Token: cde380c3-871a-431d-bdd9-1c03dc70eca2
+2026-08-03 09:17:29 | INFO     | Iniciando login no Pegasus...
+2026-08-03 09:17:30 | DEBUG    | Pagina de login carregada - PHPSESSID obtido
+2026-08-03 09:17:30 | DEBUG    | Resposta login: 2362<<=>>02199684000128<<=>>DOURAMOTORS VEICULOS LTDA<<=>>DOURAMOTORS  <<=>>N<<=>>2363<<=>>02199684000209<<=>>DOURAMOTORS VEICULOS LTDA<<=>>TRES LAGOAS<<=>>N<<=>>2364<<=>>02199684000390<<=>>DOURAMOTOR
+2026-08-03 09:17:30 | INFO     | Login no Pegasus realizado com sucesso
+2026-08-03 09:17:30 | INFO     | Selecionando empresa CNPJ 02199684000390 no Pegasus...
+2026-08-03 09:17:31 | INFO     | Empresa 02199684000390 selecionada com sucesso
+2026-08-03 09:17:31 | INFO     | Consultando XML da NF 746 no Pegasus (emissao: 2026-05-06)...
+2026-08-03 09:17:31 | DEBUG    | Filtro: {"nr_documen": "NS", "nr_operaca": "0", "ds_manifes": "0", "ds_statnfe": "0", "nr_cnpjdes": "0", "nr_cnpjemi": "0", "dt_dataini": "2026-05-06", "dt_datafin": "2026-05-06", "dt_receini": "1900-02-01T03:44:20.000Z", "dt_recefin": "2099-02-01T04:00:00.000Z", "xml_ds_pesquis": "746", "xml_id_docpega": null, "ds_devol": "NAO DEVOLVIDA", "ds_stdemo": "0"}
+2026-08-03 09:17:31 | DEBUG    | Encontrados 4 dataSource(s) na resposta (63966 chars)
+2026-08-03 09:17:31 | DEBUG    |   dataSource #4: apos unescape 285 chars, start: '[{"status": "NORMAL"                                     },                                     {"st'
+2026-08-03 09:17:31 | DEBUG    |   dataSource #4: 3 itens extraidos
+2026-08-03 09:17:31 | DEBUG    |   dataSource #3: apos unescape 495 chars, start: '[{"status": "Pendente"                                     },                                     {"'
+2026-08-03 09:17:31 | DEBUG    |   dataSource #3: 5 itens extraidos
+2026-08-03 09:17:31 | DEBUG    |   dataSource #2: apos unescape 507 chars, start: '[{"status": "Ciencia"                                     },                                     {"s'
+2026-08-03 09:17:31 | DEBUG    |   dataSource #2: 5 itens extraidos
+2026-08-03 09:17:31 | DEBUG    |   dataSource #1: apos unescape 706 chars, start: '[{"status": "Autorizada"                                     },                                     '
+2026-08-03 09:17:31 | DEBUG    |   dataSource #1: 7 itens extraidos
+2026-08-03 09:17:31 | DEBUG    | Total combinado: 23 itens
+2026-08-03 09:17:31 | INFO     | Empresa DealerNet configurada: codigo 1
+2026-08-03 09:17:31 | INFO     | Iniciando login no DealerNet via requests
+2026-08-03 09:17:36 | DEBUG    | Login tradicional: status=200, url=https://saldanhamoreira.dealernetworkflow.com.br/Portal/default.html
+2026-08-03 09:17:36 | INFO     | Login OK
+2026-08-03 09:17:36 | INFO     | Abrindo tela NF Entrada Item Avulso...
+2026-08-03 09:17:36 | DEBUG    | GET /Portal/_SERVER/redirect.asp?url=../wp_nfitemavulsoentrada.aspx -> 200
+2026-08-03 09:17:36 | DEBUG    | GET /wp_nfitemavulsoentrada.aspx -> 200
+2026-08-03 09:17:36 | DEBUG    | GET /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200
+2026-08-03 09:17:36 | DEBUG    | POST /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada&gx-no-cache=1785763056546 -> 440
+2026-08-03 09:17:36 | DEBUG    | POST tradicional /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada)
+2026-08-03 09:17:36 | INFO     | Tela de consulta aberta
+2026-08-03 09:17:36 | INFO     | Clicando em Incluir (+)...
+2026-08-03 09:17:36 | DEBUG    | POST /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada&gx-no-cache=1785763056604 -> 440
+2026-08-03 09:17:36 | DEBUG    | POST tradicional /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,4123a4ff-495c-437e-af8a-8b88db82e1c9)
+2026-08-03 09:17:36 | DEBUG    | Token NF: 4123a4ff-495c-437e-af8a-8b88db82e1c9
+2026-08-03 09:17:36 | DEBUG    | GET /wp_nfmanutencao.aspx?1,E,OUT,0,INS -> 200
+2026-08-03 09:17:36 | DEBUG    | GET /wp_notafiscal.aspx?NotaFiscal,INS,4123a4ff-495c-437e-af8a-8b88db82e1c9 -> 200
+2026-08-03 09:17:36 | INFO     | NF criada. Token: 4123a4ff-495c-437e-af8a-8b88db82e1c9

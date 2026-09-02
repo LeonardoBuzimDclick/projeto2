@@ -1,0 +1,306 @@
+2026-08-31 09:53:12 | INFO     | Iniciando login no Pegasus...
+2026-08-31 09:53:14 | DEBUG    | Pagina de login carregada - PHPSESSID obtido
+2026-08-31 09:53:14 | DEBUG    | Resposta login: 2362<<=>>02199684000128<<=>>DOURAMOTORS VEICULOS LTDA<<=>>DOURAMOTORS  <<=>>N<<=>>2363<<=>>02199684000209<<=>>DOURAMOTORS VEICULOS LTDA<<=>>TRES LAGOAS<<=>>N<<=>>2364<<=>>02199684000390<<=>>DOURAMOTOR
+2026-08-31 09:53:14 | INFO     | Login no Pegasus realizado com sucesso
+2026-08-31 09:53:14 | INFO     | Selecionando empresa CNPJ 22761584001637 no Pegasus...
+2026-08-31 09:53:15 | INFO     | Empresa 22761584001637 selecionada com sucesso
+2026-08-31 09:53:15 | INFO     | Consultando XML da NF 111563 no Pegasus (emissao: 2026-08-28)...
+2026-08-31 09:53:15 | DEBUG    | Filtro: {"nr_documen": "55", "nr_operaca": "0", "ds_manifes": "0", "ds_statnfe": "0", "nr_cnpjdes": "0", "nr_cnpjemi": "0", "dt_dataini": "2026-08-28", "dt_datafin": "2026-08-28", "dt_receini": "1900-02-01T03:44:20.000Z", "dt_recefin": "2099-02-01T04:00:00.000Z", "xml_ds_pesquis": "111563", "xml_id_docpega": null, "ds_devol": "NAO DEVOLVIDA", "ds_stdemo": "0"}
+2026-08-31 09:53:15 | DEBUG    | Encontrados 4 dataSource(s) na resposta (66820 chars)
+2026-08-31 09:53:15 | DEBUG    |   dataSource #4: apos unescape 285 chars, start: '[{"status": "NORMAL"                                     },                                     {"st'
+2026-08-31 09:53:15 | DEBUG    |   dataSource #4: 3 itens extraidos
+2026-08-31 09:53:15 | DEBUG    |   dataSource #3: apos unescape 495 chars, start: '[{"status": "Pendente"                                     },                                     {"'
+2026-08-31 09:53:15 | DEBUG    |   dataSource #3: 5 itens extraidos
+2026-08-31 09:53:15 | DEBUG    |   dataSource #2: apos unescape 507 chars, start: '[{"status": "Ciencia"                                     },                                     {"s'
+2026-08-31 09:53:15 | DEBUG    |   dataSource #2: 5 itens extraidos
+2026-08-31 09:53:15 | DEBUG    |   dataSource #1: apos unescape 706 chars, start: '[{"status": "Autorizada"                                     },                                     '
+2026-08-31 09:53:15 | DEBUG    |   dataSource #1: 7 itens extraidos
+2026-08-31 09:53:15 | DEBUG    | Total combinado: 21 itens
+2026-08-31 09:53:15 | INFO     | Empresa DealerNet configurada: codigo 1
+2026-08-31 09:53:15 | INFO     | Iniciando login no DealerNet via requests
+2026-08-31 09:53:20 | DEBUG    | Login tradicional: status=200, url=https://saldanhamoreira.dealernetworkflow.com.br/Portal/default.html
+2026-08-31 09:53:20 | INFO     | Login OK
+2026-08-31 09:53:20 | INFO     | Abrindo tela NF Entrada Item Avulso...
+2026-08-31 09:53:20 | DEBUG    | GET /Portal/_SERVER/redirect.asp?url=../wp_nfitemavulsoentrada.aspx -> 200
+2026-08-31 09:53:20 | DEBUG    | GET /wp_nfitemavulsoentrada.aspx -> 200
+2026-08-31 09:53:20 | DEBUG    | GET /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200
+2026-08-31 09:53:20 | DEBUG    | POST /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada&gx-no-cache=1788184400659 -> 440
+2026-08-31 09:53:20 | DEBUG    | POST tradicional /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada)
+2026-08-31 09:53:20 | INFO     | Tela de consulta aberta
+2026-08-31 09:53:20 | INFO     | Clicando em Incluir (+)...
+2026-08-31 09:53:20 | DEBUG    | POST /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada&gx-no-cache=1788184400699 -> 440
+2026-08-31 09:53:20 | DEBUG    | POST tradicional /wp_notafiscalconsulta.aspx?1,E,OUT,WP_NFItemAvulsoEntrada -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f)
+2026-08-31 09:53:20 | DEBUG    | Token NF: c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f
+2026-08-31 09:53:20 | DEBUG    | GET /wp_nfmanutencao.aspx?1,E,OUT,0,INS -> 200
+2026-08-31 09:53:20 | DEBUG    | GET /wp_notafiscal.aspx?NotaFiscal,INS,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f -> 200
+2026-08-31 09:53:20 | INFO     | NF criada. Token: c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f
+2026-08-31 09:53:20 | INFO     | Preenchendo capa da NF 111563...
+2026-08-31 09:53:20 | INFO     | Selecionando pessoa com CNPJ: 22761584001637
+2026-08-31 09:53:20 | DEBUG    | GET /sel_pessoa.aspx?,,gxPopupLevel%3D0%3B -> 200
+2026-08-31 09:53:20 | DEBUG    | POST /sel_pessoa.aspx?,,gxPopupLevel%3D0%3B&gx-no-cache=1788184400929 -> 440
+2026-08-31 09:53:20 | DEBUG    | POST tradicional /sel_pessoa.aspx?,,gxPopupLevel%3D0%3B -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/sel_pessoa.aspx?,,gxPopupLevel%3D0%3B)
+2026-08-31 09:53:20 | INFO     | Pessoa encontrada. Codigo: 16106
+2026-08-31 09:53:20 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f&gx-no-cache=1788184400971 -> 440
+2026-08-31 09:53:21 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f)
+2026-08-31 09:53:21 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f&gx-no-cache=1788184401093 -> 440
+2026-08-31 09:53:21 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f)
+2026-08-31 09:53:21 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f&gx-no-cache=1788184401196 -> 440
+2026-08-31 09:53:21 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f)
+2026-08-31 09:53:21 | INFO     | Capa preenchida
+2026-08-31 09:53:21 | INFO     | Abrindo aba de Itens...
+2026-08-31 09:53:21 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f&gx-no-cache=1788184401310 -> 440
+2026-08-31 09:53:21 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f)
+2026-08-31 09:53:21 | DEBUG    | GET /wp_nfitemavulso.aspx?NotaFiscal,INS,0,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f -> 200
+2026-08-31 09:53:21 | INFO     | Tela de Itens aberta
+2026-08-31 09:53:21 | INFO     | Preenchendo item avulso: VENDA A PRAZO C/SUBSTIT TRIBUTARIA...
+2026-08-31 09:53:21 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f&gx-no-cache=1788184401515 -> 440
+2026-08-31 09:53:21 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f)
+2026-08-31 09:53:21 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f&gx-no-cache=1788184401616 -> 440
+2026-08-31 09:53:21 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f)
+2026-08-31 09:53:21 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f&gx-no-cache=1788184401719 -> 440
+2026-08-31 09:53:21 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f)
+2026-08-31 09:53:21 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f&gx-no-cache=1788184401819 -> 440
+2026-08-31 09:53:21 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f)
+2026-08-31 09:53:21 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f&gx-no-cache=1788184401921 -> 440
+2026-08-31 09:53:22 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfitemavulso.aspx?NotaFiscal,INS,0,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f)
+2026-08-31 09:53:22 | INFO     | Item avulso preenchido
+2026-08-31 09:53:22 | INFO     | Confirmando item avulso...
+2026-08-31 09:53:22 | DEBUG    | POST /wp_nfitemavulso.aspx?NotaFiscal,INS,0,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f&gx-no-cache=1788184402029 -> 440
+2026-08-31 09:53:22 | DEBUG    | POST tradicional /wp_nfitemavulso.aspx?NotaFiscal,INS,0,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f)
+2026-08-31 09:53:22 | DEBUG    | GET /wp_notafiscal.aspx?NotaFiscal,INS,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f -> 200
+2026-08-31 09:53:22 | INFO     | Item confirmado
+2026-08-31 09:53:22 | INFO     | Abrindo popup de Parcelas...
+2026-08-31 09:53:22 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f&gx-no-cache=1788184402579 -> 440
+2026-08-31 09:53:22 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f)
+2026-08-31 09:53:22 | DEBUG    | GET /wp_nfparcelas.aspx?NotaFiscal,INS,16106,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f,gxPopupLevel%3D0%3B -> 200
+2026-08-31 09:53:22 | INFO     | Popup de Parcelas aberto
+2026-08-31 09:53:22 | INFO     | Preenchendo 2 parcela(s)...
+2026-08-31 09:53:22 | DEBUG    | POST /wp_nfparcelas.aspx?NotaFiscal,INS,16106,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f,gxPopupLevel%3D0%3B&gx-no-cache=1788184402846 -> 440
+2026-08-31 09:53:22 | DEBUG    | POST tradicional /wp_nfparcelas.aspx?NotaFiscal,INS,16106,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f,gxPopupLevel%3D0%3B -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfparcelas.aspx?NotaFiscal,INS,16106,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f,gxPopupLevel%3D0%3B)
+2026-08-31 09:53:22 | INFO     | 2 parcela(s) preenchida(s)
+2026-08-31 09:53:22 | INFO     | Confirmando parcelas...
+2026-08-31 09:53:22 | DEBUG    | POST /wp_nfparcelas.aspx?NotaFiscal,INS,16106,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f,gxPopupLevel%3D0%3B&gx-no-cache=1788184402951 -> 440
+2026-08-31 09:53:23 | DEBUG    | POST tradicional /wp_nfparcelas.aspx?NotaFiscal,INS,16106,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f,gxPopupLevel%3D0%3B -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_nfparcelas.aspx?NotaFiscal,INS,16106,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f,gxPopupLevel%3D0%3B)
+2026-08-31 09:53:23 | DEBUG    | GET /wp_notafiscal.aspx?NotaFiscal,INS,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f -> 200
+2026-08-31 09:53:23 | INFO     | Parcelas confirmadas
+2026-08-31 09:53:23 | INFO     | Abrindo rateio por departamento...
+2026-08-31 09:53:23 | DEBUG    | POST /wp_notafiscal.aspx?NotaFiscal,INS,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f&gx-no-cache=1788184403296 -> 440
+2026-08-31 09:53:23 | DEBUG    | POST tradicional /wp_notafiscal.aspx?NotaFiscal,INS,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f -> 200 (https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscalrateiodep.aspx?NotaFiscal,INS,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f)
+2026-08-31 09:53:23 | DEBUG    | GET /wp_notafiscalrateiodep.aspx?NotaFiscal,INS,c7d0e822-ead8-4dad-aaf7-7f9bc9b1f95f -> 200
+2026-08-31 09:53:23 | INFO     | Tela de rateio aberta
+2026-08-31 10:03:48 | INFO     | Iniciando RPA - Lancamento NFS - Saldanha Moreira - VALIDACAO SEM GRAVAR - somente requests
+2026-08-31 10:03:48 | DEBUG    | Consultando tarefa Holmes: 6a8dea6daacd87edbaaadeca
+2026-08-31 10:03:49 | DEBUG    | Consultando processo Holmes: 6a8c8bd33b37ead482d4219e
+2026-08-31 10:03:50 | DEBUG    | Consultando detalhes do processo Holmes: 6a8c8bd33b37ead482d4219e
+2026-08-31 10:03:51 | INFO     | Holmes retornou 25 campo(s): CNPJ, Custo - Veículos Novos Ponta Pora, Data da Solicitação, Descrição, Descrição de Serviço(os), Email, Forma de Pagamento, Gestor Aprovador, Grupo Responsável, Nome, Nome Fantasia, Nome da Empresa, Nome do Colaborador, Nome do Fornecedor, Nº da Nota Fiscal, Observações, Ponto de Venda, Protocolo, Quantidade Parcelas, Quantidades, Responsável pela Assinatura (Departamento), Setores Envolvidos (Rateio), Tipo de Despesa, Tipo de Solicitação, Vencimento da 1ª parcela
+2026-08-31 10:03:51 | INFO     | Processando NF 28268 - CNPJ nao informado
+2026-08-31 10:03:51 | INFO     | Iniciando login no Pegasus...
+2026-08-31 10:03:53 | DEBUG    | Pagina de login carregada - PHPSESSID obtido
+2026-08-31 10:03:53 | DEBUG    | Resposta login: 2362<<=>>02199684000128<<=>>DOURAMOTORS VEICULOS LTDA<<=>>DOURAMOTORS  <<=>>N<<=>>2363<<=>>02199684000209<<=>>DOURAMOTORS VEICULOS LTDA<<=>>TRES LAGOAS<<=>>N<<=>>2364<<=>>02199684000390<<=>>DOURAMOTOR
+2026-08-31 10:03:53 | INFO     | Login no Pegasus realizado com sucesso
+2026-08-31 10:03:53 | INFO     | Selecionando empresa CNPJ 02199684000128 no Pegasus...
+2026-08-31 10:03:54 | INFO     | Empresa 02199684000128 selecionada com sucesso
+2026-08-31 10:03:54 | INFO     | Consultando XML da NF 28268 no Pegasus (emissao: )...
+2026-08-31 10:03:54 | DEBUG    | Filtro: {"nr_documen": "55", "nr_operaca": "0", "ds_manifes": "0", "ds_statnfe": "0", "nr_cnpjdes": "0", "nr_cnpjemi": "0", "dt_dataini": "2026-08-31", "dt_datafin": "2026-08-31", "dt_receini": "1900-02-01T03:44:20.000Z", "dt_recefin": "2099-02-01T04:00:00.000Z", "xml_ds_pesquis": "28268", "xml_id_docpega": null, "ds_devol": "NAO DEVOLVIDA", "ds_stdemo": "0"}
+2026-08-31 10:03:54 | DEBUG    | Encontrados 4 dataSource(s) na resposta (65762 chars)
+2026-08-31 10:03:54 | DEBUG    |   dataSource #4: apos unescape 285 chars, start: '[{"status": "NORMAL"                                     },                                     {"st'
+2026-08-31 10:03:54 | DEBUG    |   dataSource #4: 3 itens extraidos
+2026-08-31 10:03:54 | DEBUG    |   dataSource #3: apos unescape 495 chars, start: '[{"status": "Pendente"                                     },                                     {"'
+2026-08-31 10:03:54 | DEBUG    |   dataSource #3: 5 itens extraidos
+2026-08-31 10:03:54 | DEBUG    |   dataSource #2: apos unescape 507 chars, start: '[{"status": "Ciencia"                                     },                                     {"s'
+2026-08-31 10:03:54 | DEBUG    |   dataSource #2: 5 itens extraidos
+2026-08-31 10:03:54 | DEBUG    |   dataSource #1: apos unescape 706 chars, start: '[{"status": "Autorizada"                                     },                                     '
+2026-08-31 10:03:54 | DEBUG    |   dataSource #1: 7 itens extraidos
+2026-08-31 10:03:54 | DEBUG    | Total combinado: 20 itens
+2026-08-31 10:03:54 | ERROR    | Falha na tarefa 6a8dea6daacd87edbaaadeca: TE01: TE01: TE01: NF 28268 nao encontrada no Pegasus
+2026-08-31 10:03:54 | INFO     | Relatório salvo: C:\Users\User\Documents\lancamento-notas-servicos\relatorios\relatorio_20260831_100354.xlsx
+2026-08-31 10:03:54 | INFO     | RPA - Lancamento NFS - Saldanha Moreira finalizado
+2026-08-31 10:11:33 | INFO     | Iniciando RPA - Lancamento NFS - Saldanha Moreira - VALIDACAO SEM GRAVAR - somente requests
+2026-08-31 10:11:33 | DEBUG    | Consultando tarefa Holmes: 6a8dea6daacd87edbaaadeca
+2026-08-31 10:11:35 | DEBUG    | Consultando processo Holmes: 6a8c8bd33b37ead482d4219e
+2026-08-31 10:11:35 | DEBUG    | Consultando detalhes do processo Holmes: 6a8c8bd33b37ead482d4219e
+2026-08-31 10:11:35 | INFO     | Holmes retornou 25 campo(s): CNPJ, Custo - Veículos Novos Ponta Pora, Data da Solicitação, Descrição, Descrição de Serviço(os), Email, Forma de Pagamento, Gestor Aprovador, Grupo Responsável, Nome, Nome Fantasia, Nome da Empresa, Nome do Colaborador, Nome do Fornecedor, Nº da Nota Fiscal, Observações, Ponto de Venda, Protocolo, Quantidade Parcelas, Quantidades, Responsável pela Assinatura (Departamento), Setores Envolvidos (Rateio), Tipo de Despesa, Tipo de Solicitação, Vencimento da 1ª parcela
+2026-08-31 10:11:35 | INFO     | Processando NF 28268 - CNPJ nao informado
+2026-08-31 10:11:35 | INFO     | Iniciando login no Pegasus...
+2026-08-31 10:11:37 | DEBUG    | Pagina de login carregada - PHPSESSID obtido
+2026-08-31 10:11:38 | DEBUG    | Resposta login: 2362<<=>>02199684000128<<=>>DOURAMOTORS VEICULOS LTDA<<=>>DOURAMOTORS  <<=>>N<<=>>2363<<=>>02199684000209<<=>>DOURAMOTORS VEICULOS LTDA<<=>>TRES LAGOAS<<=>>N<<=>>2364<<=>>02199684000390<<=>>DOURAMOTOR
+2026-08-31 10:11:38 | INFO     | Login no Pegasus realizado com sucesso
+2026-08-31 10:11:38 | INFO     | Selecionando empresa CNPJ 02199684000128 no Pegasus...
+2026-08-31 10:11:38 | INFO     | Empresa 02199684000128 selecionada com sucesso
+2026-08-31 10:11:38 | INFO     | Consultando XML da NF 28268 no Pegasus (emissao: )...
+2026-08-31 10:11:38 | DEBUG    | Filtro: {"nr_documen": "55", "nr_operaca": "0", "ds_manifes": "0", "ds_statnfe": "0", "nr_cnpjdes": "0", "nr_cnpjemi": "0", "dt_dataini": "2026-08-31", "dt_datafin": "2026-08-31", "dt_receini": "1900-02-01T03:44:20.000Z", "dt_recefin": "2099-02-01T04:00:00.000Z", "xml_ds_pesquis": "28268", "xml_id_docpega": null, "ds_devol": "NAO DEVOLVIDA", "ds_stdemo": "0"}
+2026-08-31 10:11:39 | DEBUG    | Encontrados 4 dataSource(s) na resposta (65762 chars)
+2026-08-31 10:11:39 | DEBUG    |   dataSource #4: apos unescape 285 chars, start: '[{"status": "NORMAL"                                     },                                     {"st'
+2026-08-31 10:11:39 | DEBUG    |   dataSource #4: 3 itens extraidos
+2026-08-31 10:11:39 | DEBUG    |   dataSource #3: apos unescape 495 chars, start: '[{"status": "Pendente"                                     },                                     {"'
+2026-08-31 10:11:39 | DEBUG    |   dataSource #3: 5 itens extraidos
+2026-08-31 10:11:39 | DEBUG    |   dataSource #2: apos unescape 507 chars, start: '[{"status": "Ciencia"                                     },                                     {"s'
+2026-08-31 10:11:39 | DEBUG    |   dataSource #2: 5 itens extraidos
+2026-08-31 10:11:39 | DEBUG    |   dataSource #1: apos unescape 706 chars, start: '[{"status": "Autorizada"                                     },                                     '
+2026-08-31 10:11:39 | DEBUG    |   dataSource #1: 7 itens extraidos
+2026-08-31 10:11:39 | DEBUG    | Total combinado: 20 itens
+2026-08-31 10:11:39 | ERROR    | Falha na tarefa 6a8dea6daacd87edbaaadeca: TE01: TE01: TE01: NF 28268 nao encontrada no Pegasus
+2026-08-31 10:11:39 | INFO     | Relatório salvo: C:\Users\User\Documents\lancamento-notas-servicos\relatorios\relatorio_20260831_101139.xlsx
+2026-08-31 10:11:39 | INFO     | RPA - Lancamento NFS - Saldanha Moreira finalizado
+2026-08-31 10:15:04 | INFO     | Iniciando RPA - Lancamento NFS - Saldanha Moreira - VALIDACAO SEM GRAVAR - somente requests
+2026-08-31 10:15:04 | DEBUG    | Consultando tarefa Holmes: 6a8dea6daacd87edbaaadeca
+2026-08-31 10:15:05 | DEBUG    | Consultando processo Holmes: 6a8c8bd33b37ead482d4219e
+2026-08-31 10:15:05 | DEBUG    | Consultando detalhes do processo Holmes: 6a8c8bd33b37ead482d4219e
+2026-08-31 10:15:05 | INFO     | Holmes retornou 25 campo(s): CNPJ, Custo - Veículos Novos Ponta Pora, Data da Solicitação, Descrição, Descrição de Serviço(os), Email, Forma de Pagamento, Gestor Aprovador, Grupo Responsável, Nome, Nome Fantasia, Nome da Empresa, Nome do Colaborador, Nome do Fornecedor, Nº da Nota Fiscal, Observações, Ponto de Venda, Protocolo, Quantidade Parcelas, Quantidades, Responsável pela Assinatura (Departamento), Setores Envolvidos (Rateio), Tipo de Despesa, Tipo de Solicitação, Vencimento da 1ª parcela
+2026-08-31 10:15:05 | INFO     | Processando NF 28268 - CNPJ nao informado
+2026-08-31 10:15:05 | INFO     | Iniciando login no Pegasus...
+2026-08-31 10:15:07 | DEBUG    | Pagina de login carregada - PHPSESSID obtido
+2026-08-31 10:15:07 | DEBUG    | Resposta login: 2362<<=>>02199684000128<<=>>DOURAMOTORS VEICULOS LTDA<<=>>DOURAMOTORS  <<=>>N<<=>>2363<<=>>02199684000209<<=>>DOURAMOTORS VEICULOS LTDA<<=>>TRES LAGOAS<<=>>N<<=>>2364<<=>>02199684000390<<=>>DOURAMOTOR
+2026-08-31 10:15:07 | INFO     | Login no Pegasus realizado com sucesso
+2026-08-31 10:15:07 | INFO     | Selecionando empresa CNPJ 02199684000128 no Pegasus...
+2026-08-31 10:15:08 | INFO     | Empresa 02199684000128 selecionada com sucesso
+2026-08-31 10:15:08 | INFO     | Consultando XML da NF 28268 no Pegasus (emissao: )...
+2026-08-31 10:15:08 | DEBUG    | Filtro: {"nr_documen": "55", "nr_operaca": "0", "ds_manifes": "0", "ds_statnfe": "0", "nr_cnpjdes": "0", "nr_cnpjemi": "0", "dt_dataini": "2026-08-31", "dt_datafin": "2026-08-31", "dt_receini": "1900-02-01T03:44:20.000Z", "dt_recefin": "2099-02-01T04:00:00.000Z", "xml_ds_pesquis": "28268", "xml_id_docpega": null, "ds_devol": "NAO DEVOLVIDA", "ds_stdemo": "0"}
+2026-08-31 10:15:08 | DEBUG    | Encontrados 4 dataSource(s) na resposta (65762 chars)
+2026-08-31 10:15:08 | DEBUG    |   dataSource #4: apos unescape 285 chars, start: '[{"status": "NORMAL"                                     },                                     {"st'
+2026-08-31 10:15:08 | DEBUG    |   dataSource #4: 3 itens extraidos
+2026-08-31 10:15:08 | DEBUG    |   dataSource #3: apos unescape 495 chars, start: '[{"status": "Pendente"                                     },                                     {"'
+2026-08-31 10:15:08 | DEBUG    |   dataSource #3: 5 itens extraidos
+2026-08-31 10:15:08 | DEBUG    |   dataSource #2: apos unescape 507 chars, start: '[{"status": "Ciencia"                                     },                                     {"s'
+2026-08-31 10:15:08 | DEBUG    |   dataSource #2: 5 itens extraidos
+2026-08-31 10:15:08 | DEBUG    |   dataSource #1: apos unescape 706 chars, start: '[{"status": "Autorizada"                                     },                                     '
+2026-08-31 10:15:08 | DEBUG    |   dataSource #1: 7 itens extraidos
+2026-08-31 10:15:08 | DEBUG    | Total combinado: 20 itens
+2026-08-31 10:15:08 | ERROR    | Falha na tarefa 6a8dea6daacd87edbaaadeca: TE01: TE01: TE01: NF 28268 nao encontrada no Pegasus
+2026-08-31 10:15:08 | INFO     | Relatório salvo: C:\Users\User\Documents\lancamento-notas-servicos\relatorios\relatorio_20260831_101508.xlsx
+2026-08-31 10:15:08 | INFO     | RPA - Lancamento NFS - Saldanha Moreira finalizado
+2026-08-31 10:16:07 | INFO     | Iniciando RPA - Lancamento NFS - Saldanha Moreira - VALIDACAO SEM GRAVAR - somente requests
+2026-08-31 10:16:07 | DEBUG    | Consultando tarefa Holmes: 6a8dea6daacd87edbaaadeca
+2026-08-31 10:16:07 | DEBUG    | Consultando processo Holmes: 6a8c8bd33b37ead482d4219e
+2026-08-31 10:16:07 | DEBUG    | Consultando detalhes do processo Holmes: 6a8c8bd33b37ead482d4219e
+2026-08-31 10:16:07 | INFO     | Holmes retornou 25 campo(s): CNPJ, Custo - Veículos Novos Ponta Pora, Data da Solicitação, Descrição, Descrição de Serviço(os), Email, Forma de Pagamento, Gestor Aprovador, Grupo Responsável, Nome, Nome Fantasia, Nome da Empresa, Nome do Colaborador, Nome do Fornecedor, Nº da Nota Fiscal, Observações, Ponto de Venda, Protocolo, Quantidade Parcelas, Quantidades, Responsável pela Assinatura (Departamento), Setores Envolvidos (Rateio), Tipo de Despesa, Tipo de Solicitação, Vencimento da 1ª parcela
+2026-08-31 10:16:07 | INFO     | Processando NF 28268 - CNPJ nao informado
+2026-08-31 10:16:08 | INFO     | Iniciando login no Pegasus...
+2026-08-31 10:16:10 | DEBUG    | Pagina de login carregada - PHPSESSID obtido
+2026-08-31 10:16:10 | DEBUG    | Resposta login: 2362<<=>>02199684000128<<=>>DOURAMOTORS VEICULOS LTDA<<=>>DOURAMOTORS  <<=>>N<<=>>2363<<=>>02199684000209<<=>>DOURAMOTORS VEICULOS LTDA<<=>>TRES LAGOAS<<=>>N<<=>>2364<<=>>02199684000390<<=>>DOURAMOTOR
+2026-08-31 10:16:10 | INFO     | Login no Pegasus realizado com sucesso
+2026-08-31 10:16:10 | INFO     | Selecionando empresa CNPJ 02199684000128 no Pegasus...
+2026-08-31 10:16:10 | INFO     | Empresa 02199684000128 selecionada com sucesso
+2026-08-31 10:16:10 | INFO     | Consultando XML da NF 28268 no Pegasus (emissao: )...
+2026-08-31 10:16:10 | DEBUG    | Filtro: {"nr_documen": "55", "nr_operaca": "0", "ds_manifes": "0", "ds_statnfe": "0", "nr_cnpjdes": "0", "nr_cnpjemi": "0", "dt_dataini": "2026-08-31", "dt_datafin": "2026-08-31", "dt_receini": "1900-02-01T03:44:20.000Z", "dt_recefin": "2099-02-01T04:00:00.000Z", "xml_ds_pesquis": "28268", "xml_id_docpega": null, "ds_devol": "NAO DEVOLVIDA", "ds_stdemo": "0"}
+2026-08-31 10:16:11 | DEBUG    | Encontrados 4 dataSource(s) na resposta (65762 chars)
+2026-08-31 10:16:11 | DEBUG    |   dataSource #4: apos unescape 285 chars, start: '[{"status": "NORMAL"                                     },                                     {"st'
+2026-08-31 10:16:11 | DEBUG    |   dataSource #4: 3 itens extraidos
+2026-08-31 10:16:11 | DEBUG    |   dataSource #3: apos unescape 495 chars, start: '[{"status": "Pendente"                                     },                                     {"'
+2026-08-31 10:16:11 | DEBUG    |   dataSource #3: 5 itens extraidos
+2026-08-31 10:16:11 | DEBUG    |   dataSource #2: apos unescape 507 chars, start: '[{"status": "Ciencia"                                     },                                     {"s'
+2026-08-31 10:16:11 | DEBUG    |   dataSource #2: 5 itens extraidos
+2026-08-31 10:16:11 | DEBUG    |   dataSource #1: apos unescape 706 chars, start: '[{"status": "Autorizada"                                     },                                     '
+2026-08-31 10:16:11 | DEBUG    |   dataSource #1: 7 itens extraidos
+2026-08-31 10:16:11 | DEBUG    | Total combinado: 20 itens
+2026-08-31 10:16:11 | ERROR    | Falha na tarefa 6a8dea6daacd87edbaaadeca: TE01: TE01: TE01: NF 28268 nao encontrada no Pegasus
+2026-08-31 10:16:11 | INFO     | Relatório salvo: C:\Users\User\Documents\lancamento-notas-servicos\relatorios\relatorio_20260831_101611.xlsx
+2026-08-31 10:16:11 | INFO     | RPA - Lancamento NFS - Saldanha Moreira finalizado
+2026-08-31 10:21:41 | INFO     | Iniciando RPA - Lancamento NFS - Saldanha Moreira - VALIDACAO SEM GRAVAR - somente requests
+2026-08-31 10:21:41 | DEBUG    | Consultando tarefa Holmes: 6a8dea6daacd87edbaaadeca
+2026-08-31 10:21:42 | DEBUG    | Consultando processo Holmes: 6a8c8bd33b37ead482d4219e
+2026-08-31 10:21:42 | DEBUG    | Consultando detalhes do processo Holmes: 6a8c8bd33b37ead482d4219e
+2026-08-31 10:21:43 | INFO     | Holmes retornou 25 campo(s): CNPJ, Custo - Veículos Novos Ponta Pora, Data da Solicitação, Descrição, Descrição de Serviço(os), Email, Forma de Pagamento, Gestor Aprovador, Grupo Responsável, Nome, Nome Fantasia, Nome da Empresa, Nome do Colaborador, Nome do Fornecedor, Nº da Nota Fiscal, Observações, Ponto de Venda, Protocolo, Quantidade Parcelas, Quantidades, Responsável pela Assinatura (Departamento), Setores Envolvidos (Rateio), Tipo de Despesa, Tipo de Solicitação, Vencimento da 1ª parcela
+2026-08-31 10:21:43 | INFO     | Processando NF 28268 - CNPJ nao informado
+2026-08-31 10:21:43 | INFO     | Iniciando login no Pegasus...
+2026-08-31 10:21:45 | DEBUG    | Pagina de login carregada - PHPSESSID obtido
+2026-08-31 10:21:45 | DEBUG    | Resposta login: 2362<<=>>02199684000128<<=>>DOURAMOTORS VEICULOS LTDA<<=>>DOURAMOTORS  <<=>>N<<=>>2363<<=>>02199684000209<<=>>DOURAMOTORS VEICULOS LTDA<<=>>TRES LAGOAS<<=>>N<<=>>2364<<=>>02199684000390<<=>>DOURAMOTOR
+2026-08-31 10:21:45 | INFO     | Login no Pegasus realizado com sucesso
+2026-08-31 10:21:45 | INFO     | Selecionando empresa CNPJ 02199684000128 no Pegasus...
+2026-08-31 10:21:46 | INFO     | Empresa 02199684000128 selecionada com sucesso
+2026-08-31 10:21:46 | INFO     | Consultando XML da NF 28268 no Pegasus (emissao: )...
+2026-08-31 10:21:46 | DEBUG    | Filtro: {"nr_documen": "55", "nr_operaca": "0", "ds_manifes": "0", "ds_statnfe": "0", "nr_cnpjdes": "0", "nr_cnpjemi": "0", "dt_dataini": "2026-08-31", "dt_datafin": "2026-08-31", "dt_receini": "1900-02-01T03:44:20.000Z", "dt_recefin": "2099-02-01T04:00:00.000Z", "xml_ds_pesquis": "28268", "xml_id_docpega": null, "ds_devol": "NAO DEVOLVIDA", "ds_stdemo": "0"}
+2026-08-31 10:21:46 | DEBUG    | Encontrados 4 dataSource(s) na resposta (65762 chars)
+2026-08-31 10:21:46 | DEBUG    |   dataSource #4: apos unescape 285 chars, start: '[{"status": "NORMAL"                                     },                                     {"st'
+2026-08-31 10:21:46 | DEBUG    |   dataSource #4: 3 itens extraidos
+2026-08-31 10:21:46 | DEBUG    |   dataSource #3: apos unescape 495 chars, start: '[{"status": "Pendente"                                     },                                     {"'
+2026-08-31 10:21:46 | DEBUG    |   dataSource #3: 5 itens extraidos
+2026-08-31 10:21:46 | DEBUG    |   dataSource #2: apos unescape 507 chars, start: '[{"status": "Ciencia"                                     },                                     {"s'
+2026-08-31 10:21:46 | DEBUG    |   dataSource #2: 5 itens extraidos
+2026-08-31 10:21:46 | DEBUG    |   dataSource #1: apos unescape 706 chars, start: '[{"status": "Autorizada"                                     },                                     '
+2026-08-31 10:21:46 | DEBUG    |   dataSource #1: 7 itens extraidos
+2026-08-31 10:21:46 | DEBUG    | Total combinado: 20 itens
+2026-08-31 10:21:46 | ERROR    | Falha na tarefa 6a8dea6daacd87edbaaadeca: TE01: TE01: TE01: NF 28268 nao encontrada no Pegasus
+2026-08-31 10:21:46 | INFO     | Relatório salvo: C:\Users\User\Documents\lancamento-notas-servicos\relatorios\relatorio_20260831_102146.xlsx
+2026-08-31 10:21:46 | INFO     | RPA - Lancamento NFS - Saldanha Moreira finalizado
+2026-08-31 10:22:26 | INFO     | Iniciando RPA - Lancamento NFS - Saldanha Moreira - VALIDACAO SEM GRAVAR - somente requests
+2026-08-31 10:22:26 | DEBUG    | Consultando tarefa Holmes: 6a8dea6daacd87edbaaadeca
+2026-08-31 10:22:27 | DEBUG    | Consultando processo Holmes: 6a8c8bd33b37ead482d4219e
+2026-08-31 10:22:27 | DEBUG    | Consultando detalhes do processo Holmes: 6a8c8bd33b37ead482d4219e
+2026-08-31 10:22:27 | INFO     | Holmes retornou 25 campo(s): CNPJ, Custo - Veículos Novos Ponta Pora, Data da Solicitação, Descrição, Descrição de Serviço(os), Email, Forma de Pagamento, Gestor Aprovador, Grupo Responsável, Nome, Nome Fantasia, Nome da Empresa, Nome do Colaborador, Nome do Fornecedor, Nº da Nota Fiscal, Observações, Ponto de Venda, Protocolo, Quantidade Parcelas, Quantidades, Responsável pela Assinatura (Departamento), Setores Envolvidos (Rateio), Tipo de Despesa, Tipo de Solicitação, Vencimento da 1ª parcela
+2026-08-31 10:22:27 | INFO     | Processando NF 28268 - CNPJ nao informado
+2026-08-31 10:22:27 | INFO     | Iniciando login no Pegasus...
+2026-08-31 10:22:29 | DEBUG    | Pagina de login carregada - PHPSESSID obtido
+2026-08-31 10:22:29 | DEBUG    | Resposta login: 2362<<=>>02199684000128<<=>>DOURAMOTORS VEICULOS LTDA<<=>>DOURAMOTORS  <<=>>N<<=>>2363<<=>>02199684000209<<=>>DOURAMOTORS VEICULOS LTDA<<=>>TRES LAGOAS<<=>>N<<=>>2364<<=>>02199684000390<<=>>DOURAMOTOR
+2026-08-31 10:22:29 | INFO     | Login no Pegasus realizado com sucesso
+2026-08-31 10:22:29 | INFO     | Selecionando empresa CNPJ 02199684000128 no Pegasus...
+2026-08-31 10:22:30 | INFO     | Empresa 02199684000128 selecionada com sucesso
+2026-08-31 10:22:30 | INFO     | Consultando XML da NF 28268 no Pegasus (emissao: )...
+2026-08-31 10:22:30 | DEBUG    | Filtro: {"nr_documen": "55", "nr_operaca": "0", "ds_manifes": "0", "ds_statnfe": "0", "nr_cnpjdes": "0", "nr_cnpjemi": "0", "dt_dataini": "2026-08-31", "dt_datafin": "2026-08-31", "dt_receini": "1900-02-01T03:44:20.000Z", "dt_recefin": "2099-02-01T04:00:00.000Z", "xml_ds_pesquis": "28268", "xml_id_docpega": null, "ds_devol": "NAO DEVOLVIDA", "ds_stdemo": "0"}
+2026-08-31 10:22:30 | DEBUG    | Encontrados 4 dataSource(s) na resposta (65762 chars)
+2026-08-31 10:22:30 | DEBUG    |   dataSource #4: apos unescape 285 chars, start: '[{"status": "NORMAL"                                     },                                     {"st'
+2026-08-31 10:22:30 | DEBUG    |   dataSource #4: 3 itens extraidos
+2026-08-31 10:22:30 | DEBUG    |   dataSource #3: apos unescape 495 chars, start: '[{"status": "Pendente"                                     },                                     {"'
+2026-08-31 10:22:30 | DEBUG    |   dataSource #3: 5 itens extraidos
+2026-08-31 10:22:30 | DEBUG    |   dataSource #2: apos unescape 507 chars, start: '[{"status": "Ciencia"                                     },                                     {"s'
+2026-08-31 10:22:30 | DEBUG    |   dataSource #2: 5 itens extraidos
+2026-08-31 10:22:30 | DEBUG    |   dataSource #1: apos unescape 706 chars, start: '[{"status": "Autorizada"                                     },                                     '
+2026-08-31 10:22:30 | DEBUG    |   dataSource #1: 7 itens extraidos
+2026-08-31 10:22:30 | DEBUG    | Total combinado: 20 itens
+2026-08-31 10:22:30 | ERROR    | Falha na tarefa 6a8dea6daacd87edbaaadeca: TE01: TE01: TE01: NF 28268 nao encontrada no Pegasus
+2026-08-31 10:22:30 | INFO     | Relatório salvo: C:\Users\User\Documents\lancamento-notas-servicos\relatorios\relatorio_20260831_102230.xlsx
+2026-08-31 10:22:30 | INFO     | RPA - Lancamento NFS - Saldanha Moreira finalizado
+2026-08-31 10:29:39 | INFO     | Iniciando RPA - Lancamento NFS - Saldanha Moreira - VALIDACAO SEM GRAVAR - somente requests
+2026-08-31 10:29:39 | DEBUG    | Consultando tarefa Holmes: 6a958942f585e458a52a0133
+2026-08-31 10:29:40 | DEBUG    | Consultando processo Holmes: 6a909118241f3640b3c054b9
+2026-08-31 10:29:40 | DEBUG    | Consultando detalhes do processo Holmes: 6a909118241f3640b3c054b9
+2026-08-31 10:29:40 | INFO     | Holmes retornou 21 campo(s): CNPJ, Custo - Assistência Técnica ADM, Data da Solicitação, Descrição, Descrição de Produto(os), Forma de Pagamento, Grupo Responsável, Nome Fantasia, Nome da Empresa, Nome do Colaborador, Nome do Fornecedor, Nº da Nota Fiscal, Observações, Protocolo, Quantidade Parcelas, Quantidades, Responsável pela Assinatura (Departamento), Setores Envolvidos (Rateio), Tipo de Despesa, Tipo de Solicitação, Vencimento da 1ª parcela
+2026-08-31 10:29:40 | INFO     | Processando NF 0000 - CNPJ nao informado
+2026-08-31 10:29:41 | INFO     | Iniciando login no Pegasus...
+2026-08-31 10:29:43 | DEBUG    | Pagina de login carregada - PHPSESSID obtido
+2026-08-31 10:29:43 | DEBUG    | Resposta login: 2362<<=>>02199684000128<<=>>DOURAMOTORS VEICULOS LTDA<<=>>DOURAMOTORS  <<=>>N<<=>>2363<<=>>02199684000209<<=>>DOURAMOTORS VEICULOS LTDA<<=>>TRES LAGOAS<<=>>N<<=>>2364<<=>>02199684000390<<=>>DOURAMOTOR
+2026-08-31 10:29:43 | INFO     | Login no Pegasus realizado com sucesso
+2026-08-31 10:29:43 | INFO     | Selecionando empresa CNPJ 02199684000128 no Pegasus...
+2026-08-31 10:29:44 | INFO     | Empresa 02199684000128 selecionada com sucesso
+2026-08-31 10:29:44 | INFO     | Consultando XML da NF 0000 no Pegasus (emissao: )...
+2026-08-31 10:29:44 | DEBUG    | Filtro: {"nr_documen": "55", "nr_operaca": "0", "ds_manifes": "0", "ds_statnfe": "0", "nr_cnpjdes": "0", "nr_cnpjemi": "0", "dt_dataini": "2026-08-31", "dt_datafin": "2026-08-31", "dt_receini": "1900-02-01T03:44:20.000Z", "dt_recefin": "2099-02-01T04:00:00.000Z", "xml_ds_pesquis": "0000", "xml_id_docpega": null, "ds_devol": "NAO DEVOLVIDA", "ds_stdemo": "0"}
+2026-08-31 10:29:44 | DEBUG    | Encontrados 4 dataSource(s) na resposta (66829 chars)
+2026-08-31 10:29:44 | DEBUG    |   dataSource #4: apos unescape 285 chars, start: '[{"status": "NORMAL"                                     },                                     {"st'
+2026-08-31 10:29:44 | DEBUG    |   dataSource #4: 3 itens extraidos
+2026-08-31 10:29:44 | DEBUG    |   dataSource #3: apos unescape 495 chars, start: '[{"status": "Pendente"                                     },                                     {"'
+2026-08-31 10:29:44 | DEBUG    |   dataSource #3: 5 itens extraidos
+2026-08-31 10:29:44 | DEBUG    |   dataSource #2: apos unescape 507 chars, start: '[{"status": "Ciencia"                                     },                                     {"s'
+2026-08-31 10:29:44 | DEBUG    |   dataSource #2: 5 itens extraidos
+2026-08-31 10:29:44 | DEBUG    |   dataSource #1: apos unescape 706 chars, start: '[{"status": "Autorizada"                                     },                                     '
+2026-08-31 10:29:44 | DEBUG    |   dataSource #1: 7 itens extraidos
+2026-08-31 10:29:44 | DEBUG    | Total combinado: 21 itens
+2026-08-31 10:29:44 | ERROR    | Falha na tarefa 6a958942f585e458a52a0133: TE01: TE01: TE01: NF 0000 nao encontrada no Pegasus
+2026-08-31 10:29:44 | INFO     | Relatório salvo: C:\Users\User\Documents\lancamento-notas-servicos\relatorios\relatorio_20260831_102944.xlsx
+2026-08-31 10:29:44 | INFO     | RPA - Lancamento NFS - Saldanha Moreira finalizado
+2026-08-31 10:32:46 | INFO     | Iniciando RPA - Lancamento NFS - Saldanha Moreira - VALIDACAO SEM GRAVAR - somente requests
+2026-08-31 10:32:46 | DEBUG    | Consultando tarefa Holmes: 6a957c53ee749dcc9595d4dd
+2026-08-31 10:32:48 | DEBUG    | Consultando processo Holmes: 6a8c8b12ec6b7aa9c9a97ddc
+2026-08-31 10:32:48 | DEBUG    | Consultando detalhes do processo Holmes: 6a8c8b12ec6b7aa9c9a97ddc
+2026-08-31 10:32:48 | INFO     | Holmes retornou 28 campo(s): CNPJ, Custo - ADM, Custo - Assistência Técnica, Custo - Peças e Acessórios, Custo - Veículos Novos, Data da Solicitação, Descrição, Descrição de Serviço(os), Email, Forma de Pagamento, Gestor Aprovador, Grupo Responsável, Motivo Pendência - Financeiro, Nome, Nome Fantasia, Nome da Empresa, Nome do Colaborador, Nome do Fornecedor, Nº da Nota Fiscal, Observações, Protocolo, Quantidade Parcelas, Quantidades, Responsável pela Assinatura (Departamento), Setores Envolvidos (Rateio), Tipo de Despesa, Tipo de Solicitação, Vencimento da 1ª parcela
+2026-08-31 10:32:48 | INFO     | Processando NF 1046977 - CNPJ nao informado
+2026-08-31 10:32:48 | INFO     | Iniciando login no Pegasus...
+2026-08-31 10:32:50 | DEBUG    | Pagina de login carregada - PHPSESSID obtido
+2026-08-31 10:32:50 | DEBUG    | Resposta login: 2362<<=>>02199684000128<<=>>DOURAMOTORS VEICULOS LTDA<<=>>DOURAMOTORS  <<=>>N<<=>>2363<<=>>02199684000209<<=>>DOURAMOTORS VEICULOS LTDA<<=>>TRES LAGOAS<<=>>N<<=>>2364<<=>>02199684000390<<=>>DOURAMOTOR
+2026-08-31 10:32:50 | INFO     | Login no Pegasus realizado com sucesso
+2026-08-31 10:32:50 | INFO     | Selecionando empresa CNPJ 02199684000128 no Pegasus...
+2026-08-31 10:32:51 | INFO     | Empresa 02199684000128 selecionada com sucesso
+2026-08-31 10:32:51 | INFO     | Consultando XML da NF 1046977 no Pegasus (emissao: )...
+2026-08-31 10:32:51 | DEBUG    | Filtro: {"nr_documen": "55", "nr_operaca": "0", "ds_manifes": "0", "ds_statnfe": "0", "nr_cnpjdes": "0", "nr_cnpjemi": "0", "dt_dataini": "2026-08-31", "dt_datafin": "2026-08-31", "dt_receini": "1900-02-01T03:44:20.000Z", "dt_recefin": "2099-02-01T04:00:00.000Z", "xml_ds_pesquis": "1046977", "xml_id_docpega": null, "ds_devol": "NAO DEVOLVIDA", "ds_stdemo": "0"}
+2026-08-31 10:32:51 | DEBUG    | Encontrados 4 dataSource(s) na resposta (65762 chars)
+2026-08-31 10:32:51 | DEBUG    |   dataSource #4: apos unescape 285 chars, start: '[{"status": "NORMAL"                                     },                                     {"st'
+2026-08-31 10:32:51 | DEBUG    |   dataSource #4: 3 itens extraidos
+2026-08-31 10:32:51 | DEBUG    |   dataSource #3: apos unescape 495 chars, start: '[{"status": "Pendente"                                     },                                     {"'
+2026-08-31 10:32:51 | DEBUG    |   dataSource #3: 5 itens extraidos
+2026-08-31 10:32:51 | DEBUG    |   dataSource #2: apos unescape 507 chars, start: '[{"status": "Ciencia"                                     },                                     {"s'
+2026-08-31 10:32:51 | DEBUG    |   dataSource #2: 5 itens extraidos
+2026-08-31 10:32:51 | DEBUG    |   dataSource #1: apos unescape 706 chars, start: '[{"status": "Autorizada"                                     },                                     '
+2026-08-31 10:32:51 | DEBUG    |   dataSource #1: 7 itens extraidos
+2026-08-31 10:32:51 | DEBUG    | Total combinado: 20 itens
+2026-08-31 10:32:51 | ERROR    | Falha na tarefa 6a957c53ee749dcc9595d4dd: TE01: TE01: TE01: NF 1046977 nao encontrada no Pegasus
+2026-08-31 10:32:52 | INFO     | Relatório salvo: C:\Users\User\Documents\lancamento-notas-servicos\relatorios\relatorio_20260831_103251.xlsx
+2026-08-31 10:32:52 | INFO     | RPA - Lancamento NFS - Saldanha Moreira finalizado
