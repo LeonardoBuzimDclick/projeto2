@@ -19,6 +19,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from src.config import obter
+from src.central_processamento import CentralProcessamento, TIPO_PADRAO
 from src.database import (
     STATUS_ERRO,
     STATUS_PENDENCIA_CADASTRAL,
@@ -51,6 +52,54 @@ from src.relatorio import (
 )
 
 NOME_BOT = "RPA - Lancamento NFS - Saldanha Moreira"
+
+
+def _objetos_central(valor: Any):
+    """Percorre os formatos de payload aceitos pelo webhook do Holmes."""
+    if isinstance(valor, dict):
+        yield valor
+        for chave in ("data", "payload", "properties", "property_values"):
+            if chave in valor:
+                yield from _objetos_central(valor[chave])
+    elif isinstance(valor, list):
+        for item in valor:
+            yield from _objetos_central(item)
+
+
+def _extrair_contexto_central(item: dict[str, Any]) -> tuple[str, str]:
+    aliases_tarefa = {
+        "idtarefaholmes",
+        "holmestaskid",
+        "tarefaholmesid",
+        "taskidholmes",
+        "taskid",
+        "idtarefa",
+    }
+    aliases_processo = {
+        "idprocessoholmes",
+        "holmesprocessid",
+        "processoholmesid",
+        "processidholmes",
+        "processid",
+        "idprocesso",
+    }
+    tarefa_id = ""
+    processo_id = ""
+    for objeto in _objetos_central(item):
+        nome = objeto.get("name") or objeto.get("property_name")
+        if nome and "value" in objeto:
+            chave = _chave_normalizada(nome)
+            if chave in aliases_tarefa and not tarefa_id:
+                tarefa_id = str(objeto.get("value") or "").strip()
+            if chave in aliases_processo and not processo_id:
+                processo_id = str(objeto.get("value") or "").strip()
+        for nome, valor in objeto.items():
+            chave = _chave_normalizada(nome)
+            if chave in aliases_tarefa and not tarefa_id:
+                tarefa_id = str(valor or "").strip()
+            if chave in aliases_processo and not processo_id:
+                processo_id = str(valor or "").strip()
+    return tarefa_id, processo_id
 
 
 def _chave_normalizada(valor: str) -> str:
@@ -531,7 +580,11 @@ def _processar_tarefa(
                     status="Duplicado",
                     motivo=mensagem,
                 )
-                return
+                return {
+                    "ok": True,
+                    "status": "duplicado",
+                    "mensagem": mensagem,
+                }
 
         observacao = (
             dados["observacao"] or xml.observacao or xml.natureza_operacao
@@ -584,7 +637,11 @@ def _processar_tarefa(
                 "NF temporaria validada via requests",
                 gravar=False,
             )
-            return
+            return {
+                "ok": True,
+                "status": "validado",
+                "mensagem": "NF temporaria validada via requests",
+            }
         if not resultado.gravado:
             raise RuntimeError(
                 "TE03: DealerNet nao confirmou a gravacao definitiva"
@@ -630,6 +687,16 @@ def _processar_tarefa(
             "Sucesso",
             gravar=True,
         )
+        return {
+            "ok": True,
+            "status": "concluido",
+            "mensagem": (
+                f"NF {resultado.codigo_nf} lancada; "
+                f"titulo {resultado.numero_titulo}"
+            ),
+            "codigo_nf": resultado.codigo_nf,
+            "numero_titulo": resultado.numero_titulo,
+        }
     except Exception as exc:
         codigo, _, mensagem = tratar_excecao(exc, tarefa.id)
         log_erro(f"Falha na tarefa {tarefa.id}: {mensagem}")
@@ -655,6 +722,12 @@ def _processar_tarefa(
             mensagem,
             gravar=gravar,
         )
+        return {
+            "ok": False,
+            "status": "erro",
+            "codigo": codigo.value,
+            "mensagem": mensagem,
+        }
 
 
 def _processar_batch(
@@ -690,16 +763,147 @@ def _processar_batch(
         )
 
 
+def _processar_fila_central(
+    args: argparse.Namespace,
+    dealernet: DealerNetRequests,
+    relatorio: Relatorio,
+) -> dict[str, int]:
+    """Consome as solicitacoes do tipo cadastrado na Central do Runner."""
+    central = CentralProcessamento()
+    resumo = {
+        "encontradas": 0,
+        "concluidas": 0,
+        "erros": 0,
+        "ignoradas": 0,
+    }
+    try:
+        itens = central.listar_abertas()
+        limite = min(args.limite or 1, len(itens))
+        itens = itens[:limite]
+        resumo["encontradas"] = len(itens)
+        informar(
+            f"Central de Processamento: {len(itens)} "
+            "solicitacao(oes) disponivel(is)"
+        )
+
+        for indice, item in enumerate(itens, start=1):
+            request_id = str(item.get("id") or "").strip()
+            if not request_id:
+                resumo["ignoradas"] += 1
+                log_erro("Solicitacao da Central sem ID; ignorada")
+                continue
+
+            tarefa_id, processo_id = _extrair_contexto_central(item)
+            if not tarefa_id and processo_id:
+                tarefas_processo = consultar_tarefas_processo(
+                    processo_id,
+                    status="opened",
+                )
+                if tarefas_processo:
+                    tarefa_id = str(
+                        tarefas_processo[0].get("id")
+                        or tarefas_processo[0].get("task_id")
+                        or ""
+                    ).strip()
+
+            if not tarefa_id:
+                mensagem = (
+                    "Payload da Central sem ID_TAREFA_HOLMES e sem uma "
+                    "tarefa aberta resolvivel por ID_PROCESSO_HOLMES"
+                )
+                resumo["erros"] += 1
+                log_erro(f"[{indice}/{len(itens)}] {mensagem}")
+                if args.gravar:
+                    central.alterar_status(request_id, "erro", mensagem)
+                continue
+
+            if args.gravar:
+                try:
+                    central.alterar_status(
+                        request_id,
+                        "pendente",
+                        "Solicitacao assumida pelo RPA Saldanha Moreira",
+                    )
+                except Exception as exc:
+                    resumo["ignoradas"] += 1
+                    log_erro(
+                        f"Solicitacao {request_id} nao foi assumida: {exc}"
+                    )
+                    continue
+
+            try:
+                if args.gravar:
+                    try:
+                        assumir_tarefa(tarefa_id)
+                    except Exception as exc:
+                        debug(f"Nao foi possivel assumir tarefa Holmes: {exc}")
+
+                resultado = _processar_tarefa(
+                    _carregar_tarefa_com_processo(tarefa_id, processo_id),
+                    dealernet,
+                    relatorio,
+                    gravar=args.gravar,
+                )
+                if not resultado.get("ok", False):
+                    raise RuntimeError(
+                        str(
+                            resultado.get("mensagem")
+                            or "Falha no processamento"
+                        )
+                    )
+
+                mensagem = str(
+                    resultado.get("mensagem")
+                    or "Lancamento processado com sucesso"
+                )
+                if args.gravar:
+                    central.alterar_status(
+                        request_id,
+                        "concluida",
+                        mensagem,
+                    )
+                resumo["concluidas"] += 1
+                estado = "concluida" if args.gravar else "validada sem gravar"
+                informar(
+                    f"[{indice}/{len(itens)}] Solicitacao "
+                    f"{request_id} {estado}"
+                )
+            except Exception as exc:
+                resumo["erros"] += 1
+                mensagem = str(exc)[:1500]
+                log_erro(f"[{indice}/{len(itens)}] {mensagem}")
+                if args.gravar:
+                    try:
+                        central.alterar_status(request_id, "erro", mensagem)
+                    except Exception as erro_status:
+                        log_erro(
+                            "Falha adicional ao atualizar a Central: "
+                            f"{erro_status}"
+                        )
+    finally:
+        central.fechar()
+
+    return resumo
+
+
 def executar(args: argparse.Namespace) -> int:
     modo = "PRODUCAO/GRAVACAO" if args.gravar else "VALIDACAO SEM GRAVAR"
     informar(f"Iniciando {NOME_BOT} - {modo} - somente requests")
     relatorio = Relatorio(NOME_BOT)
     dealernet = DealerNetRequests()
     erro_critico: Exception | None = None
+    erros_central = 0
     try:
         if args.gravar:
             criar_tabela()
-        if args.tarefa_id:
+        if args.central:
+            resumo_central = _processar_fila_central(
+                args,
+                dealernet,
+                relatorio,
+            )
+            erros_central = resumo_central["erros"]
+        elif args.tarefa_id:
             if args.gravar:
                 try:
                     assumir_tarefa(args.tarefa_id)
@@ -711,8 +915,10 @@ def executar(args: argparse.Namespace) -> int:
                 relatorio,
                 gravar=args.gravar,
             )
-        else:
+        elif args.processo_id:
             _processar_batch(args, dealernet, relatorio)
+        else:
+            raise RuntimeError("Origem de processamento nao informada")
     except Exception as exc:
         erro_critico = exc
         log_erro(f"Erro critico: {exc}")
@@ -739,6 +945,8 @@ def executar(args: argparse.Namespace) -> int:
     informar(f"{NOME_BOT} finalizado")
     if erro_critico:
         return 1
+    if erros_central:
+        return 2
     if not args.gravar and relatorio.total_excecoes:
         return 3
     return 0
@@ -752,6 +960,14 @@ def _argumentos() -> argparse.Namespace:
         )
     )
     alvo = parser.add_mutually_exclusive_group()
+    alvo.add_argument(
+        "--central",
+        action="store_true",
+        help=(
+            "consome a fila do Runner para o tipo "
+            f"{TIPO_PADRAO} (modo padrao)"
+        ),
+    )
     alvo.add_argument(
         "--tarefa-id",
         help="processa uma tarefa especifica do Holmes",
@@ -777,11 +993,8 @@ def _argumentos() -> argparse.Namespace:
         help="envia relatorio mesmo no modo de validacao",
     )
     args = parser.parse_args()
-    if not args.gravar and not args.tarefa_id and args.limite is None:
-        parser.error(
-            "no modo de validacao informe --tarefa-id ou --limite; "
-            "o lote completo exige --gravar"
-        )
+    if not args.central and not args.tarefa_id and not args.processo_id:
+        args.central = True
     if args.limite is not None and args.limite <= 0:
         parser.error("--limite deve ser maior que zero")
     if args.processo_id and not re.fullmatch(r"[0-9a-fA-F]{24}", args.processo_id):

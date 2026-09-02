@@ -42,6 +42,101 @@ class RelatorioFalso:
 
 
 class FluxoRequestsTests(unittest.TestCase):
+    def test_extrai_ids_do_payload_da_central(self):
+        tarefa_id, processo_id = main._extrair_contexto_central(
+            {
+                "data": {
+                    "properties": [
+                        {
+                            "name": "ID_TAREFA_HOLMES",
+                            "value": "tarefa-123",
+                        },
+                        {
+                            "name": "ID_PROCESSO_HOLMES",
+                            "value": "processo-456",
+                        },
+                    ]
+                }
+            }
+        )
+
+        self.assertEqual(tarefa_id, "tarefa-123")
+        self.assertEqual(processo_id, "processo-456")
+
+    @patch("main._processar_tarefa")
+    @patch("main._carregar_tarefa_com_processo")
+    @patch("main.CentralProcessamento")
+    def test_central_processa_tarefa_sem_alterar_status_no_dry_run(
+        self,
+        central_classe,
+        carregar_tarefa,
+        processar_tarefa,
+    ):
+        central = central_classe.return_value
+        central.listar_abertas.return_value = [
+            {
+                "id": "request-1",
+                "status": "nova",
+                "data": {"taskId": "tarefa-1", "processId": "processo-1"},
+            }
+        ]
+        carregar_tarefa.return_value = tarefa_teste()
+        processar_tarefa.return_value = {
+            "ok": True,
+            "mensagem": "NF temporaria validada",
+        }
+        args = Mock(limite=1, gravar=False)
+
+        resumo = main._processar_fila_central(
+            args,
+            Mock(),
+            RelatorioFalso(),
+        )
+
+        self.assertEqual(resumo["concluidas"], 1)
+        carregar_tarefa.assert_called_once_with("tarefa-1", "processo-1")
+        central.alterar_status.assert_not_called()
+        central.fechar.assert_called_once()
+
+    @patch("main.assumir_tarefa")
+    @patch("main._processar_tarefa")
+    @patch("main._carregar_tarefa_com_processo")
+    @patch("main.CentralProcessamento")
+    def test_central_atualiza_status_no_modo_gravacao(
+        self,
+        central_classe,
+        carregar_tarefa,
+        processar_tarefa,
+        assumir_tarefa,
+    ):
+        central = central_classe.return_value
+        central.listar_abertas.return_value = [
+            {
+                "id": "request-1",
+                "status": "nova",
+                "data": {"ID_TAREFA_HOLMES": "tarefa-1"},
+            }
+        ]
+        carregar_tarefa.return_value = tarefa_teste()
+        processar_tarefa.return_value = {
+            "ok": True,
+            "mensagem": "NF lancada",
+        }
+        args = Mock(limite=1, gravar=True)
+
+        resumo = main._processar_fila_central(
+            args,
+            Mock(),
+            RelatorioFalso(),
+        )
+
+        self.assertEqual(resumo["concluidas"], 1)
+        assumir_tarefa.assert_called_once_with("tarefa-1")
+        self.assertEqual(
+            [chamada.args[1] for chamada in central.alterar_status.call_args_list],
+            ["pendente", "concluida"],
+        )
+
     def test_mescla_propriedades_do_processo_com_a_tarefa(self):
         tarefa = tarefa_teste()
         tarefa.propriedades = {"Departamento": "VEÍCULOS NOVOS"}
@@ -150,6 +245,7 @@ class FluxoRequestsTests(unittest.TestCase):
 
         dealer = object.__new__(DealerNetRequests)
         dealer.logado = True
+        dealer.configurar_empresa = Mock()
         dealer._abrir_tela_nf_consulta = Mock()
         dealer._clicar_incluir = Mock()
         dealer._preencher_capa = Mock()
@@ -173,6 +269,7 @@ class FluxoRequestsTests(unittest.TestCase):
             valor_total="200,00",
             parcelas=[{"Vencimento": "02/07/2026", "Valor": "200,00"}],
             gravar=False,
+            empresa_dealernet="Douramotors - Ponta Porã",
         )
 
         self.assertTrue(resultado.sucesso)
