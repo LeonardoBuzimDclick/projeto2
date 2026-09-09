@@ -1093,6 +1093,19 @@ class DealerNetRequests:
         """
         informar(f"Preenchendo capa da NF {numero_nf}...")
 
+        #--------------------
+        if conta_gerencial and conta_gerencial != "0":
+            # Se tiver letras ou espaços, extrai só os números
+            identificador_limpo = re.sub(r"\D", "", str(conta_gerencial))
+            if identificador_limpo and len(identificador_limpo) >= 3:  # identificador tem 5 digitos
+                try:
+                    conta_gerencial = self._selecionar_conta_gerencial(identificador_limpo)
+                except Exception as e:
+                    log_erro(f"Erro ao buscar conta gerencial: {e}")
+                    # Se falhar, mantém o valor original (pode ser que já seja o código)
+                    pass
+        #--------------------
+
         nf_path = f"/wp_notafiscal.aspx?NotaFiscal,INS,{self._nf_token}"
         referer = f"{self.base_url}{nf_path}"
 
@@ -1951,7 +1964,126 @@ class DealerNetRequests:
             )
         informar("Evento de inclusao manual de rateio enviado")
         return [str(resposta_path)]
+    
+    '''def _preencher_rateios(
+        self,
+        rateios: list[dict],
+        valor_total: str,
+        empresa: str | None = None,
+    ):
+        """Inclui e confirma rateios apenas no estado temporario da NF."""
+        if not rateios:
+            raise ValueError("A lista de rateios nao pode ser vazia")
 
+        total = Decimal(
+            _formatar_valor_dealernet(valor_total).replace(".", "").replace(",", ".")
+        )
+        normalizados: list[dict[str, str]] = []
+        soma = Decimal("0")
+        
+        for indice, rateio in enumerate(rateios, start=1):
+            # Pega o departamento (pode ser nome ou código)
+            departamento_raw = str(rateio.get("Departamento", "")).strip()
+            
+            # Se for nome (ex: "Informática"), busca o código
+            if not departamento_raw.isdigit():
+                try:
+                    departamento_codigo = self._selecionar_departamento(departamento_raw)
+                except Exception as e:
+                    raise ValueError(
+                        f"Departamento nao encontrado no rateio {indice}: {departamento_raw}. Erro: {e}"
+                    )
+            else:
+                departamento_codigo = departamento_raw
+                
+            valor = _formatar_valor_dealernet(
+                str(rateio.get("Rateio_Departamento") or rateio.get("Valor") or "")
+            )
+            
+            valor_decimal = Decimal(valor.replace(".", "").replace(",", "."))
+            if valor_decimal <= 0:
+                raise ValueError(f"Valor invalido no rateio {indice}: {valor}")
+            soma += valor_decimal
+            
+            normalizados.append({
+                "DepartamentoCodigo": departamento_codigo,
+                "Valor": valor,
+                "ValorDecimal": str(valor_decimal),
+            })
+            
+        if soma != total:
+            raise ValueError(
+                "A soma dos rateios deve coincidir com o valor total da NF: "
+                f"rateios={_formatar_valor_dealernet(str(soma))}, "
+                f"NF={_formatar_valor_dealernet(str(total))}"
+            )
+
+        informar(f"Preenchendo {len(normalizados)} rateio(s)...")
+        pasta_debug = Path(__file__).resolve().parent.parent / "debug_dealernet_requests"
+        pasta_debug.mkdir(exist_ok=True)
+        acumulado = Decimal("0")
+
+        for indice, rateio in enumerate(normalizados, start=1):
+            if indice > 1:
+                self._iniciar_rateio_manual()
+            if not self._rateio_item_path or not self._rateio_item_form:
+                raise RuntimeError("Inicie a inclusao manual antes do rateio")
+
+            valor_decimal = Decimal(rateio["ValorDecimal"])
+            percentual = (valor_decimal / total * Decimal("100")).quantize(
+                Decimal("0.000001")
+            )
+            percentual_br = f"{percentual:.6f}".replace(".", ",")
+            acumulado += valor_decimal
+            saldo = total - acumulado
+            
+            form = dict(self._rateio_item_form)
+            form.update({
+                "vEMPRESA_CODIGO_MPAGE": "0",
+                "vNOTAFISCALRATEIODEP_DEPARTAMENTOCOD": rateio["DepartamentoCodigo"],
+                "vNOTAFISCALRATEIODEP_PERCENTUAL": percentual_br,
+                "vNOTAFISCALRATEIODEP_PERCENTUALOLD": percentual_br,
+                "vSALDORATEIO": _formatar_valor_dealernet(str(saldo)),
+                # OBRIGATÓRIOS - não remova estes
+                "vNOTAFISCALRATEIODEP_VALOR": rateio["Valor"],
+                "vNOTAFISCALRATEIODEP_VALOROLD": rateio["Valor"],
+            })
+            
+            resposta = self._ajax_post(
+                self._rateio_item_path,
+                form_data=form,
+                state_overrides=form,
+                event_name="E'DOCONFIRMAR'.",
+                referer=f"{self.base_url}{self._rateio_item_path}",
+            )
+            (pasta_debug / f"rateio_confirmar_{indice}.txt").write_text(
+                resposta, encoding="utf-8"
+            )
+
+            pagina_pai = self._get_page(
+                self._rateio_path,
+                referer=f"{self.base_url}{self._rateio_item_path}",
+            )
+            (pasta_debug / f"rateio_grade_{indice}.html").write_text(
+                pagina_pai, encoding="utf-8"
+            )
+            self.state.extrair_da_pagina(pagina_pai)
+            self._rateio_form = _extrair_campos_formulario(pagina_pai)
+            self._rateio_item_path = ""
+            self._rateio_item_form = {}
+
+            rateios_sdt = self.state.gx_state.get("vSDT_NOTAFISCAL", {}).get(
+                "Rateio", []
+            )
+            if len(rateios_sdt) < indice:
+                raise RuntimeError(
+                    f"O rateio {indice} nao apareceu na grade temporaria. "
+                    "Consulte debug_dealernet_requests/rateio_*"
+                )
+
+        self._rateios_esperados = normalizados
+        informar(f"{len(normalizados)} rateio(s) confirmado(s)")'''
+    
     def _preencher_rateios(
         self,
         rateios: list[dict],
@@ -1974,32 +2106,32 @@ class DealerNetRequests:
             valor = _formatar_valor_dealernet(
                 str(rateio.get("Rateio_Departamento") or rateio.get("Valor") or "")
             )
-            empresa_item = str(
-                rateio.get("Empresa") or empresa or self._empresa_codigo
-            ).strip()
+            # empresa_item = str(
+            #     rateio.get("Empresa") or empresa or self._empresa_codigo
+            # ).strip()
             conta_item = str(
                 rateio.get("ContaGerencial")
                 or rateio.get("Conta_Gerencial")
                 or conta_gerencial
             ).strip()
-            if not departamento.isdigit() or int(departamento) <= 0:
-                raise ValueError(
-                    f"Departamento invalido no rateio {indice}: {departamento}"
-                )
-            chave = (empresa_item, departamento)
-            if chave in departamentos:
-                raise ValueError(
-                    f"Departamento repetido no rateio: empresa {empresa_item}, "
-                    f"departamento {departamento}"
-                )
-            departamentos.add(chave)
+            # if not departamento.isdigit() or int(departamento) <= 0:
+            #     raise ValueError(
+            #         f"Departamento invalido no rateio {indice}: {departamento}"
+            #     )
+            # chave = (empresa_item, departamento)
+            # if chave in departamentos:
+            #     raise ValueError(
+            #         f"Departamento repetido no rateio: empresa {empresa_item}, "
+            #         f"departamento {departamento}"
+            #     )
+            # departamentos.add(chave)
             valor_decimal = Decimal(valor.replace(".", "").replace(",", "."))
             if valor_decimal <= 0:
                 raise ValueError(f"Valor invalido no rateio {indice}: {valor}")
             soma += valor_decimal
             normalizados.append(
                 {
-                    "Empresa": empresa_item,
+                    # "Empresa": empresa_item,
                     "Departamento": departamento,
                     "ContaGerencial": conta_item,
                     "Valor": valor,
@@ -2037,12 +2169,12 @@ class DealerNetRequests:
             form.update(
                 {
                     "vEMPRESA_CODIGO_MPAGE": "0",
-                    "vNOTAFISCALRATEIODEP_EMPRESACOD": rateio["Empresa"],
+                    # "vNOTAFISCALRATEIODEP_EMPRESACOD": rateio["Empresa"],
                     "vNOTAFISCALRATEIODEP_DEPARTAMENTOCOD": rateio["Departamento"],
-                    "vCONTAGERENCIAL_CODIGO": rateio["ContaGerencial"],
+                    "vCONTAGERENCIAL_CODIGO": conta_gerencial,
                     "vNOTAFISCALRATEIODEP_PERCENTUAL": percentual_br,
-                    "vNOTAFISCALRATEIODEP_VALOR": rateio["Valor"],
-                    "vNOTAFISCALRATEIODEP_VALOROLD": rateio["Valor"],
+                    # "vNOTAFISCALRATEIODEP_VALOR": rateio["Valor"],
+                    # "vNOTAFISCALRATEIODEP_VALOROLD": rateio["Valor"],
                     "vNOTAFISCALRATEIODEP_PERCENTUALOLD": percentual_br,
                     "vSALDORATEIO": _formatar_valor_dealernet(str(saldo)),
                 }
@@ -2437,7 +2569,7 @@ class DealerNetRequests:
                 self._preencher_rateios(
                     rateios=rateios,
                     valor_total=valor_total,
-                    conta_gerencial=conta_gerencial,
+                    # conta_gerencial=conta_gerencial,
                 )
 
             if not gravar:
@@ -2481,3 +2613,63 @@ if __name__ == "__main__":
         informar("LOGIN OK!")
     else:
         log_erro("LOGIN FALHOU!")
+
+
+
+
+    def _selecionar_conta_gerencial(self, identificador: str) -> str:
+        """
+        Busca a conta gerencial pelo identificador numerico (ex: '25034')
+        e devolve o codigo interno do DealerNet (ex: '180').
+        """
+        identificador = str(identificador).strip()
+        # Remove qualquer coisa que não seja número
+        identificador = re.sub(r"\D", "", identificador)
+        informar(f"Buscando conta gerencial: {identificador}")
+        
+        # 1. Abrir popup
+        popup_path = "/sel_contagerencial.aspx?,,gxPopupLevel%3D0%3B"
+        nf_path = f"/wp_notafiscal.aspx?NotaFiscal,INS,{self._nf_token}"
+        referer = f"{self.base_url}{nf_path}"
+        
+        pagina = self._get_page(popup_path, referer=referer)
+        self.state.extrair_da_pagina(pagina)
+        
+        # 2. Buscar pelo identificador
+        sCallerURL = f"{self.base_url}/wp_notafiscal.aspx?NotaFiscal,INS,{self._nf_token}"
+        
+        resp = self._ajax_post(
+            popup_path,
+            form_data={
+                "vCONTAGERENCIAL_IDENTIFICADOR": identificador,
+                "vCONTAGERENCIAL_DESCRICAO": "",
+                "vCONTAGERENCIAL_TIPO": "",
+            },
+            event_name="EENTER.0001",
+            state_overrides={
+                "vCONTAGERENCIAL_CODIGO": "0",
+                "vPGMNAME": "SEL_ContaGerencial",
+                "sCallerURL": sCallerURL,
+                "A1984ContaGerencial_Ativo": "true",
+            },
+            referer=f"{self.base_url}{popup_path}",
+        )
+        
+        # 3. Extrair codigo da conta gerencial da resposta
+        # Primeiro tenta o padrão que vimos no JSON
+        match = re.search(r'"CONTAGERENCIAL_CODIGO_0001"\s*,\s*"\s*(\d+)"', resp)
+        if not match:
+            match = re.search(r'"CONTAGERENCIAL_CODIGO_0001"\s*:\s*"(\d+)"', resp)
+        
+        if not match:
+            pasta_debug = Path(__file__).resolve().parent.parent / "debug_dealernet_requests"
+            pasta_debug.mkdir(exist_ok=True)
+            (pasta_debug / "sel_contagerencial_resposta.txt").write_text(resp, encoding="utf-8")
+            raise RuntimeError(
+                f"Conta gerencial nao encontrada no DealerNet: '{identificador}'. "
+                f"Resposta salva em debug_dealernet_requests/sel_contagerencial_resposta.txt"
+            )
+        
+        codigo = match.group(1)
+        informar(f"Conta gerencial encontrada: {codigo} (identificador {identificador})")
+        return codigo

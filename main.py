@@ -325,8 +325,7 @@ def _dados_da_tarefa(tarefa: TarefaHolmes) -> dict[str, Any]:
                 )
             )
         ),
-        "conta_gerencial": traduzir_conta_gerencial(
-            str(
+        "conta_gerencial": str(
                 _propriedade(
                     tarefa,
                     "Conta_Gerencial",
@@ -334,8 +333,7 @@ def _dados_da_tarefa(tarefa: TarefaHolmes) -> dict[str, Any]:
                     "CONTA_GERENCIAL_HOLMES",
                     "CONTA_GERENCIAL_NF_HOLMES",
                 )
-            )
-        ),
+            ),
         "parcelas": parcelas,
         "rateios": rateios,
         "tem_rateio": bool(rateios) or tem_rateio,
