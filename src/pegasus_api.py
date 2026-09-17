@@ -204,7 +204,7 @@ class ClientePegasus:
         data_emissao_pegasus = _formatar_data_filtro(data_emissao_nf)
 
         data_inicial_pegasus = (
-            datetime.strptime(data_emissao_nf, "%Y-%m-%d") - relativedelta(months=1)
+            datetime.strptime(data_emissao_nf, "%Y-%m-%d") - relativedelta(days=3)
         ).strftime("%Y-%m-%d")
         informar(f"Consultando XML da NF {num_nf} no Pegasus (emissao: {data_emissao_pegasus} inicial: {data_inicial_pegasus})...")
 
@@ -283,7 +283,7 @@ class ClientePegasus:
                 erros=[f"TE01: Erro inesperado na API do Pegasus: {str(e)}"],
             )
 
-    def baixar_xml(self, xml_id: str) -> str | None:
+    def baixar_xml_BACKUP(self, xml_id: str) -> str | None:
         """Baixa o XML completo de uma NF pelo ID do documento."""
         try:
             resp = self._cliente.get(
@@ -297,6 +297,47 @@ class ClientePegasus:
             return resp.text if resp.text.strip() else None
         except Exception as e:
             log_erro(f"Erro ao baixar XML ID {xml_id}: {e}")
+            return None
+
+    def baixar_xml(self, chave_nfe: str, caminho_destino: str | Path | None = None) -> str | None:
+        """Baixa o XML completo de uma NF a partir da chave de acesso (44 digitos).
+        Se caminho_destino for informado, salva o arquivo nesse caminho e retorna
+        o proprio caminho como string; caso contrario, retorna o conteudo do XML."""
+        chave = re.sub(r"\D", "", str(chave_nfe or ""))
+        if len(chave) != 44:
+            log_erro(f"Chave de NFe invalida para download: '{chave_nfe}'")
+            return None
+        try:
+            resp = self._cliente.post(
+                f"{self._base_url}/workflow/ajax/peg241.php?acao=printxml",
+                data={"chave": chave},
+                headers={
+                    "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+                    "Referer": f"{self._base_url}/workflow/pages/peg241.php",
+                    "X-Requested-With": "XMLHttpRequest",
+                    "Origin": self._base_url,
+                },
+            )
+            resp.raise_for_status()
+            url_xml = resp.text.strip()
+            if not url_xml.startswith("http"):
+                log_erro(f"Resposta inesperada ao gerar XML: {resp.text[:200]}")
+                return None
+
+            resp_xml = self._cliente.get(url_xml)
+            resp_xml.raise_for_status()
+            if not resp_xml.text.strip():
+                return None
+
+            if caminho_destino:
+                caminho = Path(caminho_destino)
+                caminho.parent.mkdir(parents=True, exist_ok=True)
+                caminho.write_text(resp_xml.text, encoding="utf-8")
+                return str(caminho)
+
+            return resp_xml.text
+        except Exception as e:
+            log_erro(f"Erro ao baixar XML da chave {chave}: {e}")
             return None
 
     def listar_notas(
@@ -458,7 +499,12 @@ class ClientePegasus:
             resultado.fornecedor_nome = str(item.get("nomeemit", item.get("ds_razao_emitente", item.get("ds_razao", ""))))
             resultado.fornecedor_razao_social = resultado.fornecedor_nome
             resultado.destinatario_nome = str(item.get("nomedest", item.get("ds_razao_dest", "")))
-            resultado.chave_nfe = str(item.get("chave", item.get("ds_chave_nfe", "")))
+            
+            chave_bruta = str(item.get("chave", item.get("ds_chave_nfe", "")))
+            # Extrai apenas os 44 dígitos da chave
+            match_chave = re.search(r"\d{44}", chave_bruta) ###
+            resultado.chave_nfe = match_chave.group(0) if match_chave else chave_bruta ###
+            
             resultado.data_emissao = str(item.get("emissao", item.get("dt_emissao", "")))
             resultado.natureza_operacao = str(item.get("natoper", item.get("ds_natureza", "")))
             resultado.valor_total = _parse_decimal(str(item.get("total", item.get("vl_total", "0"))))
@@ -711,3 +757,10 @@ def baixar_documento(caminho, url):
 
 #-------------------------------
 
+
+
+def baixar_xml_nf(chave_nfe: str, caminho_destino: str | Path , nome_empresa: str) -> str | None:
+    """Baixa o XML completo de uma NF pela chave de acesso, reaproveitando
+    a sessao ja autenticada no Pegasus."""
+    cliente = obter_cliente(nome_empresa)
+    return cliente.baixar_xml(chave_nfe, caminho_destino)

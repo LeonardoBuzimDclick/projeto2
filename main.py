@@ -43,7 +43,7 @@ from src.holmes_api import (
     tomar_acao_tarefa,
 )
 from src.logger import aviso, debug, erro as log_erro, informar
-from src.pegasus_api import consultar_xml_nf, recuperar_doc_process
+from src.pegasus_api import consultar_xml_nf, recuperar_doc_process, baixar_xml_nf
 from src.relatorio import (
     Relatorio,
     enviar_email_erro,
@@ -66,7 +66,7 @@ def _objetos_central(valor: Any):
             yield from _objetos_central(item)
 
 
-def _extrair_contexto_central(item: dict[str, Any]) -> tuple[str, str]:
+def _extrair_contexto_central_BACKUP(item: dict[str, Any]) -> tuple[str, str]:
     aliases_tarefa = {
         "idtarefaholmes",
         "holmestaskid",
@@ -76,6 +76,7 @@ def _extrair_contexto_central(item: dict[str, Any]) -> tuple[str, str]:
         "idtarefa",
     }
     aliases_processo = {
+        # "id",
         "idprocessoholmes",
         "holmesprocessid",
         "processoholmesid",
@@ -100,7 +101,37 @@ def _extrair_contexto_central(item: dict[str, Any]) -> tuple[str, str]:
             if chave in aliases_processo and not processo_id:
                 processo_id = str(valor or "").strip()
     return tarefa_id, processo_id
+    
 
+def _extrair_contexto_central(item: dict[str, Any]) -> tuple[str, str]:
+    # informar(item)
+    aliases_tarefa = {
+        "idtarefaholmes", "holmestaskid", "tarefaholmesid",
+        "taskidholmes", "taskid", "idtarefa",
+    }
+    aliases_processo = {
+        "idprocessoholmes", "holmesprocessid", "processoholmesid",
+        "processidholmes", "processid", "idprocesso",
+    }
+    tarefa_id = ""
+    processo_id = ""
+    for objeto in _objetos_central(item):
+        nome = objeto.get("name") or objeto.get("property_name")
+        if nome and "value" in objeto:
+            chave = _chave_normalizada(nome)
+            if chave in aliases_tarefa and not tarefa_id:
+                tarefa_id = str(objeto.get("value") or "").strip()
+            if chave in aliases_processo and not processo_id:
+                processo_id = str(objeto.get("value") or "").strip()
+
+    if not tarefa_id and not processo_id:
+        for objeto in _objetos_central(item):
+            candidato = str(objeto.get("id") or "").strip()
+            if re.fullmatch(r"[0-9a-fA-F]{24}", candidato):
+                processo_id = candidato
+                break
+
+    return tarefa_id, processo_id
 
 def _chave_normalizada(valor: str) -> str:
     sem_acentos = "".join(
@@ -110,6 +141,19 @@ def _chave_normalizada(valor: str) -> str:
     )
     return re.sub(r"[^a-z0-9]", "", sem_acentos.lower())
 
+
+def _texto_propriedade(valor: Any) -> str:
+    """Normaliza propriedades do Holmes que podem vir como texto simples
+    ou como lista de opcoes de um campo 'select':
+    [{'text': ..., 'value': ...}, ...]"""
+    if isinstance(valor, list):
+        textos = [
+            str(item.get("text", "")).strip()
+            for item in valor
+            if isinstance(item, dict) and item.get("text")
+        ]
+        return ", ".join(t for t in textos if t)
+    return str(valor or "").strip()
 
 def _propriedade(tarefa: TarefaHolmes, *nomes: str, padrao: Any = "") -> Any:
     normalizadas = {
@@ -131,6 +175,38 @@ def _decimal(valor: Any) -> Decimal:
         return Decimal(texto)
     except InvalidOperation:
         return Decimal("0")
+
+
+def _departamento_do_rateio(rateios: list[dict], tarefa: TarefaHolmes) -> str:
+    """
+    Define o departamento da capa seguindo a regra do Rateio Padrao:
+      - Se 'Administrativo' estiver entre os departamentos do rateio, usa ele.
+      - Caso contrario, usa o primeiro departamento do rateio.
+      - Se nao houver rateio, cai no comportamento antigo (campo do Holmes).
+    """
+    CODIGO_ADMINISTRATIVO = "1"
+
+    if rateios:
+        for rateio in rateios:
+            depto = str(rateio.get("Departamento", "")).strip()
+            if depto == CODIGO_ADMINISTRATIVO:
+                return CODIGO_ADMINISTRATIVO
+        # Nenhum administrativo encontrado -> usa o primeiro
+        primeiro = str(rateios[0].get("Departamento", "")).strip()
+        if primeiro:
+            return primeiro
+
+    # Sem rateio: mantem o comportamento antigo
+    return traduzir_departamento(
+        _texto_propriedade(
+            _propriedade(
+                tarefa,
+                "Departamento",
+                "Departamento_holmes",
+                "Responsavel pela Assinatura (Departamento)",
+            )
+        )
+    )
 
 
 def _dados_da_tarefa(tarefa: TarefaHolmes) -> dict[str, Any]:
@@ -264,7 +340,7 @@ def _dados_da_tarefa(tarefa: TarefaHolmes) -> dict[str, Any]:
                 )
             ),
         ),
-        "empresa": str(
+        "empresa": _texto_propriedade(
             _propriedade(
                 tarefa,
                 "Nome da Empresa",
@@ -315,17 +391,18 @@ def _dados_da_tarefa(tarefa: TarefaHolmes) -> dict[str, Any]:
                 "OBSERVACAO_HOLMES",
             )
         ).strip(),
-        "departamento": traduzir_departamento(
-            str(
-                _propriedade(
-                    tarefa,
-                    "Departamento",
-                    "Departamento_holmes",
-                    "Responsavel pela Assinatura (Departamento)",
-                )
-            )
-        ),
-        "conta_gerencial": str(
+        # "departamento": traduzir_departamento(
+        #     _texto_propriedade(
+        #         _propriedade(
+        #             tarefa,
+        #             "Departamento",
+        #             "Departamento_holmes",
+        #             "Responsavel pela Assinatura (Departamento)",
+        #         )
+        #     )
+        # ),
+        "departamento": _departamento_do_rateio(rateios, tarefa),
+        "conta_gerencial": traduzir_conta_gerencial(
                 _propriedade(
                     tarefa,
                     "Conta_Gerencial",
@@ -545,12 +622,35 @@ def _processar_tarefa(
             detalhe = "; ".join(xml.erros) or "NF nao localizada no Pegasus"
             raise RuntimeError(f"TE01: {detalhe}")
 
+        caminho_xml = None
+        if xml.chave_nfe:
+            chave_limpa = re.sub(r"\D", "", str(xml.chave_nfe))
+            if len(chave_limpa) == 44:
+                caminho_xml = baixar_xml_nf(
+                    chave_limpa,
+                    caminho_destino=f"C:/Users/User/Documents/lancamento-notas-servicos/downloads/{xml.numero_nota}.xml",
+                    nome_empresa = dados["empresa"]
+                )
+                if caminho_xml:
+                    informar(f"XML da NF {xml.numero_nota} salvo em: {caminho_xml}")
+                else:
+                    aviso(f"Nao foi possivel baixar o XML da NF {xml.numero_nota}")
+            else:
+                aviso(
+                    f"NF {xml.numero_nota}: chave com {len(chave_limpa)} digitos "
+                    f"(esperado 44) - XML nao baixado. Chave bruta: {xml.chave_nfe[:80]}"
+                )
+        else:
+            aviso(f"NF {xml.numero_nota} sem chave de acesso; XML nao baixado")
+        print(f'caminho xml {caminho_xml}')
+
         dados_registro.update(
             {
                 "numero_nota": xml.numero_nota,
                 "cnpj_fornecedor": xml.cnpj_fornecedor,
                 "fornecedor_nome": xml.fornecedor_nome,
                 "valor_total": float(xml.valor_total),
+                "caminho_xml": caminho_xml,
             }
         )
         if dados["valor_holmes"] > 0 and xml.valor_total > 0:
@@ -589,6 +689,8 @@ def _processar_tarefa(
         )
         if not observacao:
             raise ValueError("Observacao/descricao do servico nao informada")
+
+
 
         resultado = dealernet.inserir_nota_fiscal(
             numero_nf=xml.numero_nota,
@@ -792,6 +894,7 @@ def _processar_fila_central(
                 continue
 
             tarefa_id, processo_id = _extrair_contexto_central(item)
+            informar(f'Processo {processo_id} - TAREFA {tarefa_id}')
             if not tarefa_id and processo_id:
                 tarefas_processo = consultar_tarefas_processo(
                     processo_id,
@@ -814,6 +917,13 @@ def _processar_fila_central(
                 if args.gravar:
                     central.alterar_status(request_id, "erro", mensagem)
                 continue
+            
+            #FILTRAT PROCESSO
+            # id_busca = '6aa1c88347d0de99eaf4ac0e'
+            # # informar(f'comparando {processo_id} - {id_busca}')
+            # if processo_id != id_busca: 
+            #     continue
+            # informar('PROCESSO CERTO')
 
             if args.gravar:
                 try:

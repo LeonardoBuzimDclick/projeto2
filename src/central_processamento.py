@@ -9,7 +9,8 @@ from typing import Any
 import requests
 
 from src.config import obter
-
+from src.logger import informar
+import time
 
 TIPO_PADRAO = "saldanha-moreira-lancamento-de-nfs"
 IDENTIFICACAO_PADRAO = "SaldanhaMoreira"
@@ -60,13 +61,49 @@ class CentralProcessamento:
             }
         )
 
-    def _requisicao(self, metodo: str, caminho: str, **kwargs: Any) -> Any:
+    def _requisicao_BACKUP(self, metodo: str, caminho: str, **kwargs: Any) -> Any:
         resposta = self.sessao.request(
             metodo,
             f"{self.base_url}{caminho}",
             timeout=self.timeout,
             **kwargs,
         )
+        if not 200 <= resposta.status_code < 300:
+            corpo = re.sub(
+                r"(?i)(x-api-key|api[_-]?key|token|senha|password)"
+                r"\s*[:=]\s*[^\s,;]+",
+                r"\1=[REDACTED]",
+                str(resposta.text or "")[:1000],
+            )
+            raise RuntimeError(
+                f"Central retornou HTTP {resposta.status_code}: {corpo}"
+            )
+        if resposta.status_code == 204 or not resposta.text.strip():
+            return {}
+        try:
+            return resposta.json()
+        except ValueError as exc:
+            raise RuntimeError("Central retornou JSON invalido") from exc
+
+    def _requisicao(self, metodo: str, caminho: str, **kwargs: Any) -> Any:
+        tentativas = 3
+        for tentativa in range(1, tentativas + 1):
+            resposta = self.sessao.request(
+                metodo,
+                f"{self.base_url}{caminho}",
+                timeout=self.timeout,
+                **kwargs,
+            )
+            if resposta.status_code in (502, 503, 504) and tentativa < tentativas:
+                espera = 2 ** tentativa  # 2s, 4s
+                informar(
+                    f"Central respondeu {resposta.status_code}, "
+                    f"tentando novamente em {espera}s ({tentativa}/{tentativas})..."
+                )
+                time.sleep(espera)
+                continue
+            break
+
         if not 200 <= resposta.status_code < 300:
             corpo = re.sub(
                 r"(?i)(x-api-key|api[_-]?key|token|senha|password)"

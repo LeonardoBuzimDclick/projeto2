@@ -1,0 +1,24 @@
+2026-09-15 12:52:10 | INFO     | Iniciando RPA - Lancamento NFS - Saldanha Moreira - VALIDACAO SEM GRAVAR - somente requests
+2026-09-15 12:52:11 | INFO     | Central de Processamento: 1 solicitacao(oes) disponivel(is)
+2026-09-15 12:52:11 | INFO     | Processo 6aa848c540c2688d9a957193 - TAREFA 
+2026-09-15 12:52:11 | DEBUG    | Consultando tarefas do processo 6aa848c540c2688d9a957193 com status=opened
+2026-09-15 12:52:12 | DEBUG    | Consultando tarefa Holmes: 6aa8652240c2688d9a973973
+2026-09-15 12:52:12 | DEBUG    | Consultando processo Holmes: 6aa848c540c2688d9a957193
+2026-09-15 12:52:12 | DEBUG    | Consultando detalhes do processo Holmes: 6aa848c540c2688d9a957193
+2026-09-15 12:52:13 | INFO     | Holmes retornou 29 campo(s): CNPJ, Conta Gerencial, Custo - ADM, Custo - Assistência Técnica, Custo - Peças e Acessórios, Custo - Veículos Novos, Data da Solicitação, Descrição, Descrição de Serviço(os), Email, Forma de Pagamento, Gestor Aprovador, Grupo Responsável, Nome, Nome Fantasia, Nome da Empresa, Nome do Colaborador, Nome do Fornecedor, Nº da Nota Fiscal, Observações, Ponto de Venda, Protocolo, Quantidade Parcelas, Quantidades, Responsável pela Assinatura (Departamento), Setores Envolvidos (Rateio), Tipo de Despesa, Tipo de Solicitação, Vencimento da 1ª parcela
+2026-09-15 12:52:13 | ERROR    | Falha na tarefa 6aa8652240c2688d9a973973: TE03: Departamento nao mapeado no DealerNet: 'ADM'
+2026-09-15 12:52:13 | ERROR    | [1/1] TE03: Departamento nao mapeado no DealerNet: 'ADM'
+2026-09-15 12:52:13 | INFO     | Relatório salvo: C:\Users\User\Documents\lancamento-notas-servicos\relatorios\relatorio_20260915_125213.xlsx
+2026-09-15 12:52:13 | INFO     | RPA - Lancamento NFS - Saldanha Moreira finalizado
+2026-09-15 12:52:13 | DEBUG    | Relatório antigo removido: relatorio_20260828_102229.xlsx
+2026-09-15 12:52:13 | DEBUG    | Relatório antigo removido: relatorio_20260828_143523.xlsx
+2026-09-15 12:52:13 | DEBUG    | Relatório antigo removido: relatorio_20260828_143630.xlsx
+2026-09-15 12:52:13 | DEBUG    | Relatório antigo removido: relatorio_20260828_143656.xlsx
+2026-09-15 12:52:13 | DEBUG    | Relatório antigo removido: relatorio_20260831_100354.xlsx
+2026-09-15 12:52:13 | DEBUG    | Relatório antigo removido: relatorio_20260831_101139.xlsx
+2026-09-15 12:52:13 | DEBUG    | Relatório antigo removido: relatorio_20260831_101508.xlsx
+2026-09-15 12:52:13 | DEBUG    | Relatório antigo removido: relatorio_20260831_101611.xlsx
+2026-09-15 12:52:13 | DEBUG    | Relatório antigo removido: relatorio_20260831_102146.xlsx
+2026-09-15 12:52:13 | DEBUG    | Relatório antigo removido: relatorio_20260831_102230.xlsx
+2026-09-15 12:52:13 | DEBUG    | Relatório antigo removido: relatorio_20260831_102944.xlsx
+2026-09-15 12:52:13 | DEBUG    | Relatório antigo removido: relatorio_20260831_103251.xlsx
