@@ -219,7 +219,6 @@ def consultar_tarefas_processo(processo_id: str, status: str = "opened") -> list
             )
         resp.raise_for_status()
         resultado = resp.json()
-        print(resultado)
         if not isinstance(resultado, dict):
             return []
         docs = resultado.get("docs", [])
@@ -237,7 +236,6 @@ def consultar_tarefas_processo(processo_id: str, status: str = "opened") -> list
         "process.identifier",
     ):
         tarefas = pesquisar(campo, filtrar_status=False)
-        print(tarefas)
         if tarefas:
             break
 
@@ -274,8 +272,6 @@ def consultar_tarefas_processo(processo_id: str, status: str = "opened") -> list
                 )
             resp.raise_for_status()
             resultado = resp.json()
-            print(resultado)
-
             docs = (
                 resultado.get("docs", [])
                 if isinstance(resultado, dict)
@@ -303,7 +299,6 @@ def consultar_tarefas_processo(processo_id: str, status: str = "opened") -> list
                 if isinstance(processo, dict)
                 else []
             )
-            print(atividades)
             tarefas = [
                 {
                     # current_activities.task_id e o identificador BPMN

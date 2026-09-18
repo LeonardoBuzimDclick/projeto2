@@ -23,6 +23,7 @@ TABELA_CONTA_GERENCIAL: dict[str, str] = {
 TABELA_DEPARTAMENTO: dict[str, str] = {
     "ACESSORIO": "10",
     "ADMINISTRACAO": "1",
+    "ADM": "1",
     "ASSISTENCIA TECNICA": "4",
     "ASSISTENCIA TECNICA ADM": "11",
     "DIRETORIA": "16",

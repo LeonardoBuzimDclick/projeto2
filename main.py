@@ -41,6 +41,7 @@ from src.holmes_api import (
     consultar_tarefas_processo,
     pendenciar_tarefa,
     tomar_acao_tarefa,
+    _get_cliente,
 )
 from src.logger import aviso, debug, erro as log_erro, informar
 from src.pegasus_api import consultar_xml_nf, recuperar_doc_process, baixar_xml_nf
@@ -123,15 +124,47 @@ def _extrair_contexto_central(item: dict[str, Any]) -> tuple[str, str]:
                 tarefa_id = str(objeto.get("value") or "").strip()
             if chave in aliases_processo and not processo_id:
                 processo_id = str(objeto.get("value") or "").strip()
+            print('caminho ')
+            input()
 
     if not tarefa_id and not processo_id:
         for objeto in _objetos_central(item):
             candidato = str(objeto.get("id") or "").strip()
             if re.fullmatch(r"[0-9a-fA-F]{24}", candidato):
                 processo_id = candidato
+                tarefa_id = _tarefa_id_alternativo(processo_id)
+                print(processo_id)
+                input()
                 break
 
     return tarefa_id, processo_id
+
+
+def _tarefa_id_alternativo(process_id):
+    debug(f"Consultando processo Holmes: {process_id}")
+    nome_tarefa = "webhook | RPA"
+    resposta = _get_cliente().get(f"/v1/processes/{process_id}")
+    resposta.raise_for_status()
+    
+    # Converte o conteúdo da resposta para dicionário/JSON
+    processo = resposta.json()
+    
+    print(resposta.text)
+
+    for atividade in processo.get("current_activities", []):
+        if (
+            atividade.get("status") == "opened"
+            and atividade.get("name") == nome_tarefa
+        ):
+            print(atividade["id"])
+            input()
+            return atividade["id"]
+
+    raise RuntimeError(
+        f"Tarefa aberta '{nome_tarefa}' não encontrada no processo "
+        f"{processo.get('id')}."
+    )
+
 
 def _chave_normalizada(valor: str) -> str:
     sem_acentos = "".join(
@@ -402,7 +435,7 @@ def _dados_da_tarefa(tarefa: TarefaHolmes) -> dict[str, Any]:
         #     )
         # ),
         "departamento": _departamento_do_rateio(rateios, tarefa),
-        "conta_gerencial": traduzir_conta_gerencial(
+        "conta_gerencial": str(
                 _propriedade(
                     tarefa,
                     "Conta_Gerencial",
@@ -802,6 +835,10 @@ def _processar_tarefa(
         log_erro(f"Falha na tarefa {tarefa.id}: {mensagem}")
         if gravar:
             try:
+                assumir_tarefa(tarefa_id)
+            except Exception as exc:
+                debug(f"Nao foi possivel assumir tarefa Holmes: {exc}")
+            try:
                 _atualizar_holmes_erro(tarefa.id, codigo, mensagem)
             except Exception as erro_holmes:
                 log_erro(f"Falha ao atualizar Holmes: {erro_holmes}")
@@ -837,7 +874,7 @@ def _processar_batch(
 ):
     processo_id = (
         getattr(args, "processo_id", None)
-        or obter("holmes", "processo_id", "20260601154252")
+        # or obter("holmes", "processo_id", "20260601154252") #Retirado
     )
     informar(f"Consultando processo Holmes pelo ID interno: {processo_id}")
     tarefas = consultar_tarefas_processo(processo_id, status="opened")
@@ -893,6 +930,8 @@ def _processar_fila_central(
                 log_erro("Solicitacao da Central sem ID; ignorada")
                 continue
 
+            print(item)
+            input()
             tarefa_id, processo_id = _extrair_contexto_central(item)
             informar(f'Processo {processo_id} - TAREFA {tarefa_id}')
             if not tarefa_id and processo_id:
@@ -918,8 +957,8 @@ def _processar_fila_central(
                     central.alterar_status(request_id, "erro", mensagem)
                 continue
             
-            #FILTRAT PROCESSO
-            # id_busca = '6aa1c88347d0de99eaf4ac0e'
+            #FILTRAR PROCESSO
+            # id_busca = '6aa9a3f3c6b4889ded0f8d5a'
             # # informar(f'comparando {processo_id} - {id_busca}')
             # if processo_id != id_busca: 
             #     continue

@@ -173,3 +173,126 @@ For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/St
 2026-09-17 15:43:50 | ERROR    | [1/1] TE03: normalize() argument 2 must be str, not list
 2026-09-17 15:43:50 | INFO     | Relatório salvo: C:\Users\User\Documents\lancamento-notas-servicos\relatorios\relatorio_20260917_154350.xlsx
 2026-09-17 15:43:50 | INFO     | RPA - Lancamento NFS - Saldanha Moreira finalizado
+2026-09-17 16:35:29 | INFO     | Iniciando RPA - Lancamento NFS - Saldanha Moreira - VALIDACAO SEM GRAVAR - somente requests
+2026-09-17 16:35:31 | INFO     | Central de Processamento: 1 solicitacao(oes) disponivel(is)
+2026-09-17 16:35:31 | INFO     | Processo 6aa7eca5dc7b90b4c4a0454b - TAREFA 
+2026-09-17 16:35:31 | DEBUG    | Consultando tarefas do processo 6aa7eca5dc7b90b4c4a0454b com status=opened
+2026-09-17 16:35:32 | INFO     | Relatório salvo: C:\Users\User\Documents\lancamento-notas-servicos\relatorios\relatorio_20260917_163532.xlsx
+2026-09-17 16:35:32 | INFO     | RPA - Lancamento NFS - Saldanha Moreira finalizado
+2026-09-17 16:36:29 | INFO     | Iniciando RPA - Lancamento NFS - Saldanha Moreira - VALIDACAO SEM GRAVAR - somente requests
+2026-09-17 16:36:30 | INFO     | Central de Processamento: 1 solicitacao(oes) disponivel(is)
+2026-09-17 16:36:30 | INFO     | Processo 6aa7eca5dc7b90b4c4a0454b - TAREFA 
+2026-09-17 16:36:30 | DEBUG    | Consultando tarefas do processo 6aa7eca5dc7b90b4c4a0454b com status=opened
+2026-09-17 16:36:31 | DEBUG    | Consultando tarefa Holmes: 6aabe5dd9c03995a617c4a63
+2026-09-17 16:36:31 | DEBUG    | Consultando processo Holmes: 6aa7eca5dc7b90b4c4a0454b
+2026-09-17 16:36:32 | DEBUG    | Consultando detalhes do processo Holmes: 6aa7eca5dc7b90b4c4a0454b
+2026-09-17 16:36:32 | INFO     | Holmes retornou 29 campo(s): CNPJ, Conta Gerencial, Custo - ADM, Custo - Assistência Técnica, Custo - Peças e Acessórios, Custo - Veículos Novos, Data da Solicitação, Descrição, Descrição de Serviço(os), Email, Forma de Pagamento, Gestor Aprovador, Grupo Responsável, Nome, Nome Fantasia, Nome da Empresa, Nome do Colaborador, Nome do Fornecedor, Nº da Nota Fiscal, Observações, Ponto de Venda, Protocolo, Quantidade Parcelas, Quantidades, Responsável pela Assinatura (Departamento), Setores Envolvidos (Rateio), Tipo de Despesa, Tipo de Solicitação, Vencimento da 1ª parcela
+2026-09-17 16:36:32 | ERROR    | Falha na tarefa 6aabe5dd9c03995a617c4a63: TE03: Departamento nao mapeado no DealerNet: 'ADM'
+2026-09-17 16:36:32 | ERROR    | [1/1] TE03: Departamento nao mapeado no DealerNet: 'ADM'
+2026-09-17 16:36:32 | INFO     | Relatório salvo: C:\Users\User\Documents\lancamento-notas-servicos\relatorios\relatorio_20260917_163632.xlsx
+2026-09-17 16:36:32 | INFO     | RPA - Lancamento NFS - Saldanha Moreira finalizado
+2026-09-17 16:38:13 | INFO     | Iniciando RPA - Lancamento NFS - Saldanha Moreira - VALIDACAO SEM GRAVAR - somente requests
+2026-09-17 16:38:15 | INFO     | Central de Processamento: 1 solicitacao(oes) disponivel(is)
+2026-09-17 16:38:15 | INFO     | Processo 6aa7eca5dc7b90b4c4a0454b - TAREFA 
+2026-09-17 16:38:15 | DEBUG    | Consultando tarefas do processo 6aa7eca5dc7b90b4c4a0454b com status=opened
+2026-09-17 16:38:16 | DEBUG    | Consultando tarefa Holmes: 6aabe5dd9c03995a617c4a63
+2026-09-17 16:38:16 | DEBUG    | Consultando processo Holmes: 6aa7eca5dc7b90b4c4a0454b
+2026-09-17 16:38:16 | DEBUG    | Consultando detalhes do processo Holmes: 6aa7eca5dc7b90b4c4a0454b
+2026-09-17 16:38:16 | INFO     | Holmes retornou 29 campo(s): CNPJ, Conta Gerencial, Custo - ADM, Custo - Assistência Técnica, Custo - Peças e Acessórios, Custo - Veículos Novos, Data da Solicitação, Descrição, Descrição de Serviço(os), Email, Forma de Pagamento, Gestor Aprovador, Grupo Responsável, Nome, Nome Fantasia, Nome da Empresa, Nome do Colaborador, Nome do Fornecedor, Nº da Nota Fiscal, Observações, Ponto de Venda, Protocolo, Quantidade Parcelas, Quantidades, Responsável pela Assinatura (Departamento), Setores Envolvidos (Rateio), Tipo de Despesa, Tipo de Solicitação, Vencimento da 1ª parcela
+2026-09-17 16:38:16 | ERROR    | Falha na tarefa 6aabe5dd9c03995a617c4a63: TE03: Departamento nao mapeado no DealerNet: 'ADM'
+2026-09-17 16:38:16 | ERROR    | [1/1] TE03: Departamento nao mapeado no DealerNet: 'ADM'
+2026-09-17 16:38:16 | INFO     | Relatório salvo: C:\Users\User\Documents\lancamento-notas-servicos\relatorios\relatorio_20260917_163816.xlsx
+2026-09-17 16:38:16 | INFO     | RPA - Lancamento NFS - Saldanha Moreira finalizado
+2026-09-17 16:41:27 | INFO     | Iniciando RPA - Lancamento NFS - Saldanha Moreira - VALIDACAO SEM GRAVAR - somente requests
+2026-09-17 16:41:29 | INFO     | Central de Processamento: 1 solicitacao(oes) disponivel(is)
+2026-09-17 16:41:29 | INFO     | Processo 6aa7eca5dc7b90b4c4a0454b - TAREFA 
+2026-09-17 16:41:29 | DEBUG    | Consultando tarefas do processo 6aa7eca5dc7b90b4c4a0454b com status=opened
+2026-09-17 16:41:30 | DEBUG    | Consultando tarefa Holmes: 6aabe5dd9c03995a617c4a63
+2026-09-17 16:41:30 | DEBUG    | Consultando processo Holmes: 6aa7eca5dc7b90b4c4a0454b
+2026-09-17 16:41:30 | DEBUG    | Consultando detalhes do processo Holmes: 6aa7eca5dc7b90b4c4a0454b
+2026-09-17 16:41:30 | INFO     | Holmes retornou 29 campo(s): CNPJ, Conta Gerencial, Custo - ADM, Custo - Assistência Técnica, Custo - Peças e Acessórios, Custo - Veículos Novos, Data da Solicitação, Descrição, Descrição de Serviço(os), Email, Forma de Pagamento, Gestor Aprovador, Grupo Responsável, Nome, Nome Fantasia, Nome da Empresa, Nome do Colaborador, Nome do Fornecedor, Nº da Nota Fiscal, Observações, Ponto de Venda, Protocolo, Quantidade Parcelas, Quantidades, Responsável pela Assinatura (Departamento), Setores Envolvidos (Rateio), Tipo de Despesa, Tipo de Solicitação, Vencimento da 1ª parcela
+2026-09-17 16:41:30 | ERROR    | Falha na tarefa 6aabe5dd9c03995a617c4a63: TE03: normalize() argument 2 must be str, not list
+2026-09-17 16:41:30 | ERROR    | [1/1] TE03: normalize() argument 2 must be str, not list
+2026-09-17 16:41:30 | INFO     | Relatório salvo: C:\Users\User\Documents\lancamento-notas-servicos\relatorios\relatorio_20260917_164130.xlsx
+2026-09-17 16:41:30 | INFO     | RPA - Lancamento NFS - Saldanha Moreira finalizado
+2026-09-17 16:42:36 | INFO     | Iniciando RPA - Lancamento NFS - Saldanha Moreira - VALIDACAO SEM GRAVAR - somente requests
+2026-09-17 16:42:38 | INFO     | Central de Processamento: 1 solicitacao(oes) disponivel(is)
+2026-09-17 16:42:38 | INFO     | Processo 6aa7eca5dc7b90b4c4a0454b - TAREFA 
+2026-09-17 16:42:38 | DEBUG    | Consultando tarefas do processo 6aa7eca5dc7b90b4c4a0454b com status=opened
+2026-09-17 16:42:39 | DEBUG    | Consultando tarefa Holmes: 6aabe5dd9c03995a617c4a63
+2026-09-17 16:42:39 | DEBUG    | Consultando processo Holmes: 6aa7eca5dc7b90b4c4a0454b
+2026-09-17 16:42:39 | DEBUG    | Consultando detalhes do processo Holmes: 6aa7eca5dc7b90b4c4a0454b
+2026-09-17 16:42:39 | INFO     | Holmes retornou 29 campo(s): CNPJ, Conta Gerencial, Custo - ADM, Custo - Assistência Técnica, Custo - Peças e Acessórios, Custo - Veículos Novos, Data da Solicitação, Descrição, Descrição de Serviço(os), Email, Forma de Pagamento, Gestor Aprovador, Grupo Responsável, Nome, Nome Fantasia, Nome da Empresa, Nome do Colaborador, Nome do Fornecedor, Nº da Nota Fiscal, Observações, Ponto de Venda, Protocolo, Quantidade Parcelas, Quantidades, Responsável pela Assinatura (Departamento), Setores Envolvidos (Rateio), Tipo de Despesa, Tipo de Solicitação, Vencimento da 1ª parcela
+2026-09-17 16:42:39 | INFO     | Processando NF 2518 - CNPJ nao informado
+2026-09-17 16:42:39 | INFO     | Iniciando login no Pegasus...
+2026-09-17 16:42:42 | DEBUG    | Pagina de login carregada - PHPSESSID obtido
+2026-09-17 16:42:42 | DEBUG    | Resposta login: 2367<<=>>03621547000364<<=>>GOLDEN MOTORS VEICULOS LTDA<<=>>DOURADOS<<=>>N<<=>>2368<<=>>03621547000445<<=>>GOLDEN MOTORS VEICULOS LTDA<<=>>TRES LAGOAS<<=>>N<<=>>2369<<=>>03621547000526<<=>>GOLDEN MOTO
+2026-09-17 16:42:42 | INFO     | Login no Pegasus realizado com sucesso
+2026-09-17 16:42:42 | INFO     | Selecionando empresa CNPJ 03621547/0007-98 no Pegasus...
+2026-09-17 16:42:42 | INFO     | Empresa 03621547/0007-98 selecionada com sucesso
+2026-09-17 16:42:42 | INFO     | Consultando XML da NF 2518 no Pegasus (emissao: 2026-09-17 inicial: 2026-09-14)...
+2026-09-17 16:42:42 | DEBUG    | Filtro: {"nr_documen": "NS", "nr_operaca": "0", "ds_manifes": "0", "ds_statnfe": "0", "nr_cnpjdes": "0", "nr_cnpjemi": "0", "dt_dataini": "2026-09-14", "dt_datafin": "2026-09-17", "dt_receini": "1900-02-01T03:44:20.000Z", "dt_recefin": "2099-02-01T04:00:00.000Z", "xml_ds_pesquis": "2518", "xml_id_docpega": null, "ds_devol": "NAO DEVOLVIDA", "ds_stdemo": "0"}
+2026-09-17 16:42:42 | DEBUG    | Encontrados 4 dataSource(s) na resposta (65762 chars)
+2026-09-17 16:42:42 | DEBUG    |   dataSource #4: apos unescape 285 chars, start: '[{"status": "NORMAL"                                     },                                     {"st'
+2026-09-17 16:42:42 | DEBUG    |   dataSource #4: 3 itens extraidos
+2026-09-17 16:42:42 | DEBUG    |   dataSource #3: apos unescape 495 chars, start: '[{"status": "Pendente"                                     },                                     {"'
+2026-09-17 16:42:42 | DEBUG    |   dataSource #3: 5 itens extraidos
+2026-09-17 16:42:42 | DEBUG    |   dataSource #2: apos unescape 507 chars, start: '[{"status": "Ciencia"                                     },                                     {"s'
+2026-09-17 16:42:42 | DEBUG    |   dataSource #2: 5 itens extraidos
+2026-09-17 16:42:42 | DEBUG    |   dataSource #1: apos unescape 706 chars, start: '[{"status": "Autorizada"                                     },                                     '
+2026-09-17 16:42:42 | DEBUG    |   dataSource #1: 7 itens extraidos
+2026-09-17 16:42:42 | DEBUG    | Total combinado: 20 itens
+2026-09-17 16:42:42 | ERROR    | Falha na tarefa 6aabe5dd9c03995a617c4a63: TE01: TE01: TE01: NF 2518 nao encontrada no Pegasus
+2026-09-17 16:42:42 | ERROR    | [1/1] TE01: TE01: TE01: NF 2518 nao encontrada no Pegasus
+2026-09-17 16:42:43 | INFO     | Relatório salvo: C:\Users\User\Documents\lancamento-notas-servicos\relatorios\relatorio_20260917_164242.xlsx
+2026-09-17 16:42:43 | INFO     | RPA - Lancamento NFS - Saldanha Moreira finalizado
+2026-09-17 16:44:57 | INFO     | Iniciando RPA - Lancamento NFS - Saldanha Moreira - VALIDACAO SEM GRAVAR - somente requests
+2026-09-17 16:44:58 | INFO     | Central de Processamento: 1 solicitacao(oes) disponivel(is)
+2026-09-17 16:44:58 | INFO     | Processo 6aa7eca5dc7b90b4c4a0454b - TAREFA 
+2026-09-17 16:44:58 | DEBUG    | Consultando tarefas do processo 6aa7eca5dc7b90b4c4a0454b com status=opened
+2026-09-17 16:44:59 | INFO     | Relatório salvo: C:\Users\User\Documents\lancamento-notas-servicos\relatorios\relatorio_20260917_164459.xlsx
+2026-09-17 16:44:59 | INFO     | RPA - Lancamento NFS - Saldanha Moreira finalizado
+2026-09-17 16:47:17 | INFO     | Iniciando RPA - Lancamento NFS - Saldanha Moreira - PRODUCAO/GRAVACAO - somente requests
+2026-09-17 16:47:19 | INFO     | Central de Processamento: 1 solicitacao(oes) disponivel(is)
+2026-09-17 16:47:19 | INFO     | Processo 6aa7eca5dc7b90b4c4a0454b - TAREFA 
+2026-09-17 16:47:19 | DEBUG    | Consultando tarefas do processo 6aa7eca5dc7b90b4c4a0454b com status=opened
+2026-09-17 16:47:20 | INFO     | Relatório salvo: C:\Users\User\Documents\lancamento-notas-servicos\relatorios\relatorio_20260917_164720.xlsx
+2026-09-17 16:47:20 | INFO     | Configuracoes de e-mail ausentes, pulando envio
+2026-09-17 16:47:20 | INFO     | RPA - Lancamento NFS - Saldanha Moreira finalizado
+2026-09-17 16:47:56 | INFO     | Iniciando RPA - Lancamento NFS - Saldanha Moreira - PRODUCAO/GRAVACAO - somente requests
+2026-09-17 16:47:57 | INFO     | Central de Processamento: 1 solicitacao(oes) disponivel(is)
+2026-09-17 16:47:57 | INFO     | Processo 6aa7eca5dc7b90b4c4a0454b - TAREFA 
+2026-09-17 16:47:57 | DEBUG    | Consultando tarefas do processo 6aa7eca5dc7b90b4c4a0454b com status=opened
+2026-09-17 16:47:59 | DEBUG    | Assumindo tarefa 6aabe5dd9c03995a617c4a63
+2026-09-17 16:47:59 | DEBUG    | Nao foi possivel assumir tarefa Holmes: Client error '404 Not Found' for url 'https://app-api.holmesdoc.io/v1/tasks/6aabe5dd9c03995a617c4a63/assign'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2026-09-17 16:47:59 | DEBUG    | Consultando tarefa Holmes: 6aabe5dd9c03995a617c4a63
+2026-09-17 16:47:59 | DEBUG    | Consultando processo Holmes: 6aa7eca5dc7b90b4c4a0454b
+2026-09-17 16:47:59 | DEBUG    | Consultando detalhes do processo Holmes: 6aa7eca5dc7b90b4c4a0454b
+2026-09-17 16:47:59 | INFO     | Holmes retornou 29 campo(s): CNPJ, Conta Gerencial, Custo - ADM, Custo - Assistência Técnica, Custo - Peças e Acessórios, Custo - Veículos Novos, Data da Solicitação, Descrição, Descrição de Serviço(os), Email, Forma de Pagamento, Gestor Aprovador, Grupo Responsável, Nome, Nome Fantasia, Nome da Empresa, Nome do Colaborador, Nome do Fornecedor, Nº da Nota Fiscal, Observações, Ponto de Venda, Protocolo, Quantidade Parcelas, Quantidades, Responsável pela Assinatura (Departamento), Setores Envolvidos (Rateio), Tipo de Despesa, Tipo de Solicitação, Vencimento da 1ª parcela
+2026-09-17 16:47:59 | INFO     | Processando NF 2518 - CNPJ nao informado
+2026-09-17 16:47:59 | INFO     | Iniciando login no Pegasus...
+2026-09-17 16:48:02 | DEBUG    | Pagina de login carregada - PHPSESSID obtido
+2026-09-17 16:48:02 | DEBUG    | Resposta login: 2367<<=>>03621547000364<<=>>GOLDEN MOTORS VEICULOS LTDA<<=>>DOURADOS<<=>>N<<=>>2368<<=>>03621547000445<<=>>GOLDEN MOTORS VEICULOS LTDA<<=>>TRES LAGOAS<<=>>N<<=>>2369<<=>>03621547000526<<=>>GOLDEN MOTO
+2026-09-17 16:48:02 | INFO     | Login no Pegasus realizado com sucesso
+2026-09-17 16:48:02 | INFO     | Selecionando empresa CNPJ 03621547/0007-98 no Pegasus...
+2026-09-17 16:48:02 | INFO     | Empresa 03621547/0007-98 selecionada com sucesso
+2026-09-17 16:48:02 | INFO     | Consultando XML da NF 2518 no Pegasus (emissao: 2026-09-17 inicial: 2026-09-14)...
+2026-09-17 16:48:02 | DEBUG    | Filtro: {"nr_documen": "NS", "nr_operaca": "0", "ds_manifes": "0", "ds_statnfe": "0", "nr_cnpjdes": "0", "nr_cnpjemi": "0", "dt_dataini": "2026-09-14", "dt_datafin": "2026-09-17", "dt_receini": "1900-02-01T03:44:20.000Z", "dt_recefin": "2099-02-01T04:00:00.000Z", "xml_ds_pesquis": "2518", "xml_id_docpega": null, "ds_devol": "NAO DEVOLVIDA", "ds_stdemo": "0"}
+2026-09-17 16:48:02 | DEBUG    | Encontrados 4 dataSource(s) na resposta (65762 chars)
+2026-09-17 16:48:02 | DEBUG    |   dataSource #4: apos unescape 285 chars, start: '[{"status": "NORMAL"                                     },                                     {"st'
+2026-09-17 16:48:02 | DEBUG    |   dataSource #4: 3 itens extraidos
+2026-09-17 16:48:02 | DEBUG    |   dataSource #3: apos unescape 495 chars, start: '[{"status": "Pendente"                                     },                                     {"'
+2026-09-17 16:48:02 | DEBUG    |   dataSource #3: 5 itens extraidos
+2026-09-17 16:48:02 | DEBUG    |   dataSource #2: apos unescape 507 chars, start: '[{"status": "Ciencia"                                     },                                     {"s'
+2026-09-17 16:48:02 | DEBUG    |   dataSource #2: 5 itens extraidos
+2026-09-17 16:48:02 | DEBUG    |   dataSource #1: apos unescape 706 chars, start: '[{"status": "Autorizada"                                     },                                     '
+2026-09-17 16:48:02 | DEBUG    |   dataSource #1: 7 itens extraidos
+2026-09-17 16:48:02 | DEBUG    | Total combinado: 20 itens
+2026-09-17 16:48:02 | ERROR    | Falha na tarefa 6aabe5dd9c03995a617c4a63: TE01: TE01: TE01: NF 2518 nao encontrada no Pegasus
+2026-09-17 16:48:02 | ERROR    | Falha ao atualizar Holmes: 'Opcao [holmes]/id_campo_motivo_erro nao encontrada no .ini'
+2026-09-17 16:48:02 | ERROR    | [1/1] TE01: TE01: TE01: NF 2518 nao encontrada no Pegasus
+2026-09-17 16:48:03 | INFO     | Relatório salvo: C:\Users\User\Documents\lancamento-notas-servicos\relatorios\relatorio_20260917_164803.xlsx
+2026-09-17 16:48:03 | INFO     | Configuracoes de e-mail ausentes, pulando envio
+2026-09-17 16:48:03 | INFO     | Configuracoes do e-mail de inconsistencias ausentes; pulando envio
+2026-09-17 16:48:03 | INFO     | RPA - Lancamento NFS - Saldanha Moreira finalizado

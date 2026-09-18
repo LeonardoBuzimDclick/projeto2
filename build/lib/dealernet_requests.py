@@ -368,6 +368,7 @@ class DealerNetRequests:
         self._rateio_item_path = ""
         self._rateio_item_form: dict[str, str] = {}
         self._rateios_esperados: list[dict[str, str]] = []
+        self._contas_gerenciais_cache: dict[tuple[str, str], str] = {}
         self._empresa_codigo = "1"
         self._atualizar_caminho_consulta()
 
@@ -1093,18 +1094,15 @@ class DealerNetRequests:
         """
         informar(f"Preenchendo capa da NF {numero_nf}...")
 
-        #--------------------
         if conta_gerencial and conta_gerencial != "0":
-            # Se tiver letras ou espaços, extrai só os números
-            identificador_limpo = re.sub(r"\D", "", str(conta_gerencial))
-            if identificador_limpo and len(identificador_limpo) >= 3:  # identificador tem 5 digitos
-                try:
-                    conta_gerencial = self._selecionar_conta_gerencial(identificador_limpo)
-                except Exception as e:
-                    log_erro(f"Erro ao buscar conta gerencial: {e}")
-                    # Se falhar, mantém o valor original (pode ser que já seja o código)
-                    pass
-        #--------------------
+            texto_conta = str(conta_gerencial).strip()
+            match_identificador = re.match(r"^(\d+)", texto_conta)
+            if match_identificador:
+                identificador = match_identificador.group(1)
+                if "-" in texto_conta or len(identificador) >= 5:
+                    conta_gerencial = self._selecionar_conta_gerencial(
+                        texto_conta
+                    )
 
         nf_path = f"/wp_notafiscal.aspx?NotaFiscal,INS,{self._nf_token}"
         referer = f"{self.base_url}{nf_path}"
@@ -2594,6 +2592,129 @@ class DealerNetRequests:
             log_erro(f"Erro ao inserir NF: {e}")
             return ResultadoLancamentoNF(sucesso=False, motivo_erro=str(e))
 
+    def _selecionar_conta_gerencial(self, valor: str) -> str:
+        """Retorna o codigo interno de uma conta a partir do identificador."""
+        match_identificador = re.match(r"\s*(\d+)", str(valor or ""))
+        if not match_identificador:
+            raise RuntimeError(
+                f"Identificador da conta gerencial invalido: {valor}"
+            )
+
+        identificador = match_identificador.group(1)
+        chave_cache = (self._empresa_codigo, identificador)
+        codigo_cache = self._contas_gerenciais_cache.get(chave_cache)
+        if codigo_cache:
+            return codigo_cache
+
+        informar(f"Buscando conta gerencial: {identificador}")
+
+        popup_path = "/sel_contagerencial.aspx?,,gxPopupLevel%3D0%3B"
+        nf_path = f"/wp_notafiscal.aspx?NotaFiscal,INS,{self._nf_token}"
+        referer = f"{self.base_url}{nf_path}"
+
+        pagina = self._get_page(popup_path, referer=referer)
+        self.state.extrair_da_pagina(pagina)
+
+        resposta = self._ajax_post(
+            popup_path,
+            form_data={
+                "vCONTAGERENCIAL_IDENTIFICADOR": identificador,
+                "vCONTAGERENCIAL_DESCRICAO": "",
+                "vCONTAGERENCIAL_TIPO": "",
+            },
+            event_name="EENTER.0001",
+            state_overrides={
+                "GXH_vCONTAGERENCIAL_IDENTIFICADOR": identificador,
+                "GXH_vCONTAGERENCIAL_DESCRICAO": "",
+                "GXH_vCONTAGERENCIAL_TIPO": "",
+                "vCONTAGERENCIAL_CODIGO": "0",
+                "vPGMNAME": "SEL_ContaGerencial",
+                "sCallerURL": f"{self.base_url}{nf_path}",
+                "A1984ContaGerencial_Ativo": "true",
+            },
+            referer=f"{self.base_url}{popup_path}",
+        )
+
+        estado = {
+            str(chave).upper(): str(conteudo or "").strip()
+            for chave, conteudo in self.state.gx_state.items()
+        }
+        sufixos = {
+            match.group(1)
+            for chave in estado
+            if (
+                match := re.fullmatch(
+                    r"CONTAGERENCIAL_IDENTIFICADOR_(\d{4})",
+                    chave,
+                )
+            )
+        }
+
+        resposta_normalizada = resposta.replace(r'\"', '"')
+        sufixos.update(
+            re.findall(
+                r'"CONTAGERENCIAL_IDENTIFICADOR_(\d{4})"',
+                resposta_normalizada,
+                flags=re.IGNORECASE,
+            )
+        )
+
+        def valor_da_resposta(nome: str) -> str:
+            for padrao in (
+                rf'"{re.escape(nome)}"\s*:\s*"([^\"]*)"',
+                rf'"{re.escape(nome)}"\s*,\s*"([^\"]*)"',
+            ):
+                encontrado = re.search(
+                    padrao,
+                    resposta_normalizada,
+                    flags=re.IGNORECASE,
+                )
+                if encontrado:
+                    return encontrado.group(1).strip()
+            return ""
+
+        for sufixo in sorted(sufixos):
+            nome_identificador = (
+                f"CONTAGERENCIAL_IDENTIFICADOR_{sufixo}"
+            )
+            identificador_encontrado = estado.get(
+                nome_identificador,
+                "",
+            ) or valor_da_resposta(nome_identificador)
+            if identificador_encontrado != identificador:
+                continue
+
+            nome_codigo = f"CONTAGERENCIAL_CODIGO_{sufixo}"
+            codigo = estado.get(nome_codigo, "") or valor_da_resposta(
+                nome_codigo
+            )
+            if not codigo:
+                continue
+
+            nome_descricao = f"CONTAGERENCIAL_DESCRICAO_{sufixo}"
+            descricao = estado.get(
+                nome_descricao,
+                "",
+            ) or valor_da_resposta(nome_descricao)
+            self._contas_gerenciais_cache[chave_cache] = codigo
+            informar(
+                "Conta gerencial encontrada: "
+                f"{identificador} -> {codigo} ({descricao})"
+            )
+            return codigo
+
+        pasta_debug = (
+            Path(__file__).resolve().parent.parent
+            / "debug_dealernet_requests"
+        )
+        pasta_debug.mkdir(exist_ok=True)
+        evidencia = pasta_debug / "sel_contagerencial_resposta.txt"
+        evidencia.write_text(resposta, encoding="utf-8")
+        raise RuntimeError(
+            f"Conta gerencial nao encontrada no DealerNet: "
+            f"'{identificador}'. Resposta salva em {evidencia}"
+        )
+
     def fechar(self):
         """Fecha a sessao HTTP local sem executar qualquer acao remota."""
         try:
@@ -2613,63 +2734,3 @@ if __name__ == "__main__":
         informar("LOGIN OK!")
     else:
         log_erro("LOGIN FALHOU!")
-
-
-
-
-    def _selecionar_conta_gerencial(self, identificador: str) -> str:
-        """
-        Busca a conta gerencial pelo identificador numerico (ex: '25034')
-        e devolve o codigo interno do DealerNet (ex: '180').
-        """
-        identificador = str(identificador).strip()
-        # Remove qualquer coisa que não seja número
-        identificador = re.sub(r"\D", "", identificador)
-        informar(f"Buscando conta gerencial: {identificador}")
-        
-        # 1. Abrir popup
-        popup_path = "/sel_contagerencial.aspx?,,gxPopupLevel%3D0%3B"
-        nf_path = f"/wp_notafiscal.aspx?NotaFiscal,INS,{self._nf_token}"
-        referer = f"{self.base_url}{nf_path}"
-        
-        pagina = self._get_page(popup_path, referer=referer)
-        self.state.extrair_da_pagina(pagina)
-        
-        # 2. Buscar pelo identificador
-        sCallerURL = f"{self.base_url}/wp_notafiscal.aspx?NotaFiscal,INS,{self._nf_token}"
-        
-        resp = self._ajax_post(
-            popup_path,
-            form_data={
-                "vCONTAGERENCIAL_IDENTIFICADOR": identificador,
-                "vCONTAGERENCIAL_DESCRICAO": "",
-                "vCONTAGERENCIAL_TIPO": "",
-            },
-            event_name="EENTER.0001",
-            state_overrides={
-                "vCONTAGERENCIAL_CODIGO": "0",
-                "vPGMNAME": "SEL_ContaGerencial",
-                "sCallerURL": sCallerURL,
-                "A1984ContaGerencial_Ativo": "true",
-            },
-            referer=f"{self.base_url}{popup_path}",
-        )
-        
-        # 3. Extrair codigo da conta gerencial da resposta
-        # Primeiro tenta o padrão que vimos no JSON
-        match = re.search(r'"CONTAGERENCIAL_CODIGO_0001"\s*,\s*"\s*(\d+)"', resp)
-        if not match:
-            match = re.search(r'"CONTAGERENCIAL_CODIGO_0001"\s*:\s*"(\d+)"', resp)
-        
-        if not match:
-            pasta_debug = Path(__file__).resolve().parent.parent / "debug_dealernet_requests"
-            pasta_debug.mkdir(exist_ok=True)
-            (pasta_debug / "sel_contagerencial_resposta.txt").write_text(resp, encoding="utf-8")
-            raise RuntimeError(
-                f"Conta gerencial nao encontrada no DealerNet: '{identificador}'. "
-                f"Resposta salva em debug_dealernet_requests/sel_contagerencial_resposta.txt"
-            )
-        
-        codigo = match.group(1)
-        informar(f"Conta gerencial encontrada: {codigo} (identificador {identificador})")
-        return codigo
