@@ -18,7 +18,8 @@ try {
     # python -m pip install httpx requests curl_cffi openpyxl python-dotenv python-dateutil configparser 2>&1
 
     Write-Output "### Iniciando execucao produtiva da fila da Central ###"
-    python main.py --central --gravar @args
+    # python main.py --central --gravar @args
+    python main.py --central @args
 
     Write-Output "### Execucao finalizada com codigo '$codigoSaida' ###"
     if ($codigoSaida -ne 0) {

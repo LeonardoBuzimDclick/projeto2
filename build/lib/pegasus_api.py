@@ -299,14 +299,12 @@ class ClientePegasus:
             log_erro(f"Erro ao baixar XML ID {xml_id}: {e}")
             return None
 
-    def baixar_xml(self, chave_nfe: str, caminho_destino: str | Path | None = None) -> str | None:
-        """Baixa o XML completo de uma NF a partir da chave de acesso (44 digitos).
-        Se caminho_destino for informado, salva o arquivo nesse caminho e retorna
-        o proprio caminho como string; caso contrario, retorna o conteudo do XML."""
+    def baixar_xml(self, chave_nfe, caminho_destino=None):
         chave = re.sub(r"\D", "", str(chave_nfe or ""))
-        if len(chave) != 44:
+        if len(chave) not in (44, 50):
             log_erro(f"Chave de NFe invalida para download: '{chave_nfe}'")
             return None
+
         try:
             resp = self._cliente.post(
                 f"{self._base_url}/workflow/ajax/peg241.php?acao=printxml",
@@ -319,12 +317,50 @@ class ClientePegasus:
                 },
             )
             resp.raise_for_status()
+
+            # DEBUG: ver o que vem de volta
+            debug(f"printxml status={resp.status_code}")
+            debug(f"printxml url_final={resp.url}")
+            debug(f"printxml headers={dict(resp.headers)}")
+            debug(f"printxml corpo={resp.text[:500]!r}")
+
+            # CASO 1: o corpo eh uma URL direta (comportamento antigo)
             url_xml = resp.text.strip()
-            if not url_xml.startswith("http"):
-                log_erro(f"Resposta inesperada ao gerar XML: {resp.text[:200]}")
+            if url_xml.startswith("http"):
+                pass  # segue o fluxo normal
+
+            # CASO 2: o corpo eh HTML com um redirect/iframe/link pro XML
+            elif "<" in resp.text:
+                # Tenta achar uma URL de XML dentro do HTML
+                match = re.search(
+                    r'(https?://[^\s"\'<>]+\.xml[^\s"\'<>]*)',
+                    resp.text,
+                )
+                if match:
+                    url_xml = match.group(1)
+                else:
+                    # Tenta achar um meta-refresh ou iframe
+                    match = re.search(
+                        r'(?:url=|src=["\'])([^\s"\']+\.xml[^\s"\']*)',
+                        resp.text,
+                        re.IGNORECASE,
+                    )
+                    if match:
+                        url_xml = urljoin(self._base_url, match.group(1))
+                    else:
+                        log_erro(
+                            f"Nao foi possivel extrair URL do XML da resposta: "
+                            f"{resp.text[:500]}"
+                        )
+                        return None
+            else:
+                log_erro(f"Resposta inesperada do printxml: {resp.text[:300]}")
                 return None
 
+            # Baixa o XML de fato
             resp_xml = self._cliente.get(url_xml)
+            debug(f"download xml status={resp_xml.status_code}")
+            debug(f"download xml url={resp_xml.url}")
             resp_xml.raise_for_status()
             if not resp_xml.text.strip():
                 return None
@@ -480,6 +516,9 @@ class ClientePegasus:
         """Extrai dados do grid do Pegasus mapeando os campos reais da resposta."""
         resultado = DadosXML()
 
+        print('extrair dados grid')
+        input()
+
         for item in dados:
             if not isinstance(item, dict):
                 continue
@@ -502,8 +541,9 @@ class ClientePegasus:
             
             chave_bruta = str(item.get("chave", item.get("ds_chave_nfe", "")))
             # Extrai apenas os 44 dígitos da chave
-            match_chave = re.search(r"\d{44}", chave_bruta) ###
-            resultado.chave_nfe = match_chave.group(0) if match_chave else chave_bruta ###
+            # match_chave = re.search(r"\d{44}", chave_bruta) ###
+            # resultado.chave_nfe = match_chave.group(0) if match_chave else chave_bruta ###
+            resultado.chave_nfe = re.sub(r"\D", "", chave_bruta)
             
             resultado.data_emissao = str(item.get("emissao", item.get("dt_emissao", "")))
             resultado.natureza_operacao = str(item.get("natoper", item.get("ds_natureza", "")))
@@ -511,6 +551,7 @@ class ClientePegasus:
             resultado.base_iss = _parse_decimal(str(item.get("valoservicos", item.get("base_iss", "0"))))
             resultado.valor_iss = _parse_decimal(str(item.get("valoiss", item.get("valor_iss", "0"))))
 
+            debug(f"Item completo do Pegasus: {json.dumps(item, ensure_ascii=False, default=str)}")
             break
 
         if not resultado.numero_nota:

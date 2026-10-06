@@ -1,0 +1,36 @@
+<html lang="pt" style="height:auto;">
+<head>
+<meta name="generator" content="GeneXus C# 10_2_5-80183">
+<meta name="description" content="Tipo Documento da Nota Fiscal">
+<meta http-equiv="page-enter" content="blendTrans(Duration=0.1)">
+<meta name="fragment" content="!">
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<title>Tipo Documento da Nota Fiscal</title>
+<link id="gxtheme_css_reference" rel="stylesheet" type="text/css" href="Resources/Portuguese/WorkWithPlusTheme.css?121526" >
+<script type="text/javascript" src="Resources/javascript.js?20267292310910"></script>
+<link rel="stylesheet" type="text/css" href="SmoothNavMenu/resources/ddsmoothmenu.css?2312540" >
+<link rel="stylesheet" type="text/css" href="SmoothNavMenu/resources/ddsmoothmenu-v.css?2312540" >
+<script type="text/javascript" src="gxtimezone.js?80183"></script>
+<script type="text/javascript" src="gxgral.js?80183"></script>
+<script type="text/javascript" src="gxcfg.js?20267292310889"></script>
+<link rel="stylesheet" href="Resources/FontAwesome/css/font-awesome.min.css" /><link rel="stylesheet" href="Resources/style.css" /><script>let Auxhref = top.location.href;
+if (Auxhref.toLowerCase() != "https://saldanhamoreira.dealernetworkflow.com.br/portal/default.html") 
+window.location.reload(); 
+</script></head>
+<body class="Form"  style="-moz-opacity:0;opacity:0;background-color:#FFFFFF;" onkeyup="gx.evt.onkeyup(event)" onkeypress="gx.evt.onkeypress(event,false,false)" onkeydown="gx.evt.onkeypress(null,false,false)">
+<form id="MAINFORM" onsubmit="try{return gx.csv.validForm()}catch(e){return true;}" name="MAINFORM" method="post" class="Form" action="wp_nftipodoc.aspx?1,COM,J,A,0">
+<div><span class=" gx_ev ErrorViewerBullet"  id="gxErrorViewer"></span></div><table id="TABLEMAIN" class="Table"  cellpadding="1" cellspacing="2"><tbody><tr style="vertical-align:top"><td class="DataContentCell" ><select size=10 id="vNOTAFISCAL_TIPODOCUMENTOCOD" name="vNOTAFISCAL_TIPODOCUMENTOCOD" class="Attribute"  style=";width: 4chr"   onfocus="gx.evt.onfocus(this, 5,'',false,'',0)" onchange="gx.evt.onchange(this)"  onblur=";gx.evt.onblur(5);">
+</select>
+<script type="text/javascript">gx.dom.setAttribute("vNOTAFISCAL_TIPODOCUMENTOCOD","gxoch0","if(!(gx.evt.jsEvent(this))) return false;");</script></td></tr><tr><td align="right" ><table id="TABLEACTIONS" class="Table"  cellpadding="1" cellspacing="2"><tbody><tr><td><input type="image" src="Resources/Portuguese/Btnconfirmar.png" name="CONFIRMAR" onclick="if( gx.evt.jsEvent(this)) {gx.evt.execEvt('E\'DOCONFIRMA\'.',this);return false;} else return false;" id="CONFIRMAR" title="Confirmar" class="PagingButtons"   onfocus="gx.evt.onfocus(this, 11,'',false,'',0)"></td><td><input type="image" src="Resources/Portuguese/btnfechar.png" name="TRN_CANCEL" onclick="if( gx.evt.jsEvent(this)) {gx.evt.execEvt('E\'DOFECHAR\'.',this);return false;} else return false;" id="TRN_CANCEL" title="Fechar" class="PagingButtons"   onfocus="gx.evt.onfocus(this, 13,'',false,'',0)"></td></tr></tbody></table><table id="TABLEESCONDE" class="Table"  cellpadding="1" cellspacing="2" style="display:none;" ><tbody><tr><td><textarea  cols="80"  rows="4"  name="vTOKEN" id="vTOKEN"   onfocus="gx.evt.onfocus(this, 17,'',false,'',0)" onchange="gx.evt.onchange(this)"  onblur=";gx.evt.onblur(17);" class="Attribute"  onKeyDown="return gx.evt.checkMaxLength(this,255,event);"  onKeyUp="return gx.evt.checkMaxLength(this,255,event);" >
+ae8dc7bf-7799-4354-bdcc-49590e100d39</textarea>
+<script type="text/javascript">gx.dom.setAttribute("vTOKEN","maxlength","255");</script><div class="TextBlock"  style=";display:inline;"  id="JS" > <script>parent.location.replace(parent.location.href); </script></div><script type="text/javascript">gx.dom.setAttribute("JS","gxformat","1");</script><input type="text" id="vNATUREZAOPERACAO_CODIGO" name="vNATUREZAOPERACAO_CODIGO" value="0" size="4" maxlength="4" class="Attribute"  style=";height: 1row;text-align:right"   onfocus="gx.evt.onfocus(this, 19,'',false,'',0)" onchange="gx.evt.onchange(this)"  onblur="gx.num.valid_integer( this,'.');;gx.evt.onblur(19);"></td></tr></tbody></table></td></tr></tbody></table>
+<div><input type="hidden" name="GXState" value='{"_EventName":"","_EventGridId":"","_EventRowId":"","vSMOOTHNAVMENUDATA_MPAGE":[],"vSMOOTHNAVMENUSELECTEDITEM_MPAGE":{"Id":"","Title":"","Description":"","Link":"","LinkTarget":""},"SMOOTHNAVMENU1_MPAGE_Width":"600","SMOOTHNAVMENU1_MPAGE_Height":"30","SMOOTHNAVMENU1_MPAGE_Orientation":"h","SMOOTHNAVMENU1_MPAGE_Normalbackground":"1858176","SMOOTHNAVMENU1_MPAGE_Hoverbackground":"12045540","vEMPRESA_CODIGO":"1","vGRUPOMOVIMENTO":"COM","vTIPOPESSOA":"J","vTIPOITEM":"A","vNOTAFISCAL_PESSOACOD":"0","GX_FocusControl":"vNOTAFISCAL_TIPODOCUMENTOCOD","GX_AJAX_KEY":"C2E6979EA5A331BD1612584ED19EC18C","AJAX_SECURITY_TOKEN":"1C38183084BD35A231E59493475E7AC2C40AB443B0CE7A3E600FCF32A9943E2F","GX_CMP_OBJS":{},"sCallerURL":"https://saldanhamoreira.dealernetworkflow.com.br/wp_notafiscal.aspx?NotaFiscal,INS,ae8dc7bf-7799-4354-bdcc-49590e100d39","GX_CLI_NAV":"true","GX_RES_PROVIDER":"GXResourceProvider.aspx","GX_THEME":"WorkWithPlusTheme"}'></div>
+</form>
+<script type="text/javascript" src="messages.por.js?80183"></script>
+<script type="text/javascript" src="wp_nftipodoc.js?20267292310910"></script>
+<script type="text/javascript" src="Shared/jquery/jquery-1.4.2.min.js"></script>
+<script type="text/javascript" src="SmoothNavMenu/resources/ddsmoothmenu.js"></script>
+<script type="text/javascript" src="SmoothNavMenu/resources/SmoothNavMenuRender.js"></script>
+<script type="text/javascript" src="portalmasterpage.js?20269411522490"></script>
+</body>
+</html>

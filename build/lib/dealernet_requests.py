@@ -2373,7 +2373,27 @@ class DealerNetRequests:
             "vSESSIONTOKEN": f"NotaFiscal{self._nf_token}",
             "vNOTAFISCAL_STATUS": "PRC",
             "vDATE": time.strftime("%d/%m/%y"),
+            "vNOTAFISCAL_VALORTOTALDIGITADO": _formatar_valor_dealernet(valor_total),
+            "vNOTAFISCAL_VALORBRUTO": _formatar_valor_dealernet(valor_total),
         })
+
+        self._ajax_post(
+            nf_path,
+            form_data={
+                **form,
+                "vNOTAFISCAL_VALORTOTALDIGITADO": _formatar_valor_dealernet(valor_total),
+                "vNOTAFISCAL_VALORTOTAL": valor_total,
+                "vNOTAFISCAL_VALORBRUTO": _formatar_valor_dealernet(valor_total),
+            },
+            state_overrides={
+                **form,
+                "vNOTAFISCAL_VALORTOTALDIGITADO": _formatar_valor_dealernet(valor_total),
+                "vNOTAFISCAL_VALORTOTAL": valor_total,
+                "vNOTAFISCAL_VALORBRUTO": _formatar_valor_dealernet(valor_total),
+            },
+            event_name="EVNOTAFISCAL_VALORTOTALDIGITADO.ISVALID.",
+            referer=referer,
+        )
 
         pasta_debug = (
             Path(__file__).resolve().parent.parent

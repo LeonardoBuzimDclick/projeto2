@@ -7,6 +7,7 @@ from datetime import datetime, timedelta
 from dateutil.relativedelta import relativedelta
 from decimal import Decimal
 from pathlib import Path
+from urllib.parse import urljoin
 
 import httpx
 
@@ -15,6 +16,8 @@ from .logger import informar, debug, erro as log_erro
 
 from localizar_nf_pegasus import encontrar_baixar_xml
 import requests
+from src.extrator_xml import LerXML
+from decimal import Decimal, InvalidOperation
 
 
 _TIMEOUT_PADRAO = 120
@@ -67,11 +70,11 @@ class ClientePegasus:
 
     def login(self, nome_empresa) -> bool:
         usuario, senha = obter_obrigatorias("pegasus", "usuario", "senha")
-        
-        if 'douramotors' in nome_empresa.lower(): 
+
+        if 'douramotors' in nome_empresa.lower():
             contrato = obter("pegasus", "contrato", "434")
             print(f'1 contrato: {contrato}')
-        if 'golden' in nome_empresa.lower(): 
+        if 'golden' in nome_empresa.lower():
             contrato = obter("pegasus", "contrato2", "435")
             print(f'2 contrato: {contrato}')
 
@@ -128,6 +131,7 @@ class ClientePegasus:
         return True
 
     def selecionar_empresa(self, cnpj: str) -> bool:
+        cnpj = re.sub(r"\D", "", str(cnpj))
         informar(f"Selecionando empresa CNPJ {cnpj} no Pegasus...")
 
         resp = self._cliente.get(
@@ -147,6 +151,10 @@ class ClientePegasus:
             },
         )
         resp.raise_for_status()
+
+        if "erro" in resp.text.lower():
+            log_erro(f"Falha ao selecionar empresa {cnpj} no Pegasus: {resp.text[:300]}")
+            return False
 
         print(f"RESPOSTA SELEÇÃO EMPRESA: {resp.status_code}")
         print(f"URL APÓS SELEÇÃO: {resp.url}")
@@ -187,12 +195,15 @@ class ClientePegasus:
         informar(f"Empresa {cnpj} selecionada com sucesso")
         return True
 
+    
+
     def consultar_xml_nf(
         self,
         num_nf: str,
         cnpj_empresa: str | None = None,
         cnpj_fornecedor: str | None = None,
         data_emissao_nf: str | None = None,
+        nome_empresa: str | None = None,
         tipo_documento: str | None = None,
     ) -> DadosXML:
         """Consulta XML no Pegasus preenchendo os campos conforme o processo:
@@ -204,7 +215,7 @@ class ClientePegasus:
         data_emissao_pegasus = _formatar_data_filtro(data_emissao_nf)
 
         data_inicial_pegasus = (
-            datetime.strptime(data_emissao_nf, "%Y-%m-%d") - relativedelta(days=3)
+            datetime.strptime(data_emissao_nf, "%Y-%m-%d") - relativedelta(days=30)
         ).strftime("%Y-%m-%d")
         informar(f"Consultando XML da NF {num_nf} no Pegasus (emissao: {data_emissao_pegasus} inicial: {data_inicial_pegasus})...")
 
@@ -256,17 +267,65 @@ class ClientePegasus:
             )
             resp.raise_for_status()
 
-            dados_xml = DadosXML(xml_bruto=resp.text)
-            # print(f'dados_xml {dados_xml}')
-
+            
             dados_grid = self._extrair_dados_js(resp.text)
             if dados_grid:
                 dados_xml = self._extrair_dados_grid(dados_grid, num_nf)
-                dados_xml.xml_bruto = resp.text
+                if dados_xml.erros:
+                    raise RuntimeError(f"TE01: NF {num_nf} nao encontrada no Pegasus")
             else:
                 dados_xml.erros.append(f"TE01: NF {num_nf} nao encontrada no Pegasus")
+                raise f"NF {num_nf} nao encontrada no Pegasus"
+            print(dados_grid)
+            print(dados_xml)
 
-            # print(f'DADOS DO XML: {dados_xml}')
+            caminho_xml = None
+            if dados_xml.chave_nfe:
+                chave_limpa = re.sub(r"\D", "", str(dados_xml.chave_nfe))
+                # Aceita 44 (chave pura) ou 50 (chave + sufixo Pegasus)
+                if len(chave_limpa) in (44, 50):
+                    caminho_xml = baixar_xml_nf(
+                        chave_limpa,
+                        caminho_destino=f"C:/Users/User/Documents/lancamento-notas-servicos/downloads/{dados_xml.numero_nota}.xml",
+                        nome_empresa=nome_empresa
+                    )
+                    if caminho_xml:
+                        informar(f"XML da NF {dados_xml.numero_nota} salvo em: {caminho_xml}")
+                    else:
+                        log_erro(f"Nao foi possivel baixar o XML da NF {dados_xml.numero_nota}")
+                else:
+                    log_erro(
+                        f"NF {dados_xml.numero_nota}: chave com {len(chave_limpa)} digitos "
+                        f"(esperado 44 ou 50) - XML nao baixado. Chave bruta: {dados_xml.chave_nfe[:80]}"
+                    )
+            else:
+                log_erro(f"NF {dados_xml.numero_nota} sem chave de acesso; XML nao baixado")
+            print(f'caminho xml {caminho_xml}')
+
+            print(f'DADOS DO XML1: {dados_xml}')
+            xml = LerXML(str(caminho_xml))
+            if xml.tipo == "nfse":
+                dados = xml.encontrar_dados_xml_nfse()
+            else:
+                dados = xml.encontrar_dados_xml()
+            print(f'dados_xml {dados}')
+            # input()
+
+            def _to_decimal(valor) -> Decimal:
+                try:
+                    return Decimal(str(valor).replace(",", "."))
+                except (InvalidOperation, TypeError):
+                    return Decimal("0")
+
+            dados_xml.valor_total = _to_decimal(dados.get("valor_unitario") or dados.get("valor_total"))
+            dados_xml.data_emissao = dados["emissao"]
+            dados_xml.observacao = dados["descricao"]
+            dados_xml.serie = dados["serie"]
+            dados_xml.base_iss = _to_decimal(dados.get("base_iss", "0"))
+            dados_xml.valor_iss = _to_decimal(dados.get("valor_iss", "0"))
+            dados_xml.aliquota_iss = _to_decimal(dados.get("aliquota", "0"))
+            dados_xml.xml_bruto = dados
+            print(f'DADOS DO XML2 {dados_xml}')
 
             return dados_xml
 
@@ -299,14 +358,12 @@ class ClientePegasus:
             log_erro(f"Erro ao baixar XML ID {xml_id}: {e}")
             return None
 
-    def baixar_xml(self, chave_nfe: str, caminho_destino: str | Path | None = None) -> str | None:
-        """Baixa o XML completo de uma NF a partir da chave de acesso (44 digitos).
-        Se caminho_destino for informado, salva o arquivo nesse caminho e retorna
-        o proprio caminho como string; caso contrario, retorna o conteudo do XML."""
+    def baixar_xml(self, chave_nfe, caminho_destino=None):
         chave = re.sub(r"\D", "", str(chave_nfe or ""))
-        if len(chave) != 44:
+        if len(chave) not in (44, 50):
             log_erro(f"Chave de NFe invalida para download: '{chave_nfe}'")
             return None
+
         try:
             resp = self._cliente.post(
                 f"{self._base_url}/workflow/ajax/peg241.php?acao=printxml",
@@ -319,12 +376,50 @@ class ClientePegasus:
                 },
             )
             resp.raise_for_status()
+
+            # DEBUG: ver o que vem de volta
+            debug(f"printxml status={resp.status_code}")
+            debug(f"printxml url_final={resp.url}")
+            debug(f"printxml headers={dict(resp.headers)}")
+            debug(f"printxml corpo={resp.text[:500]!r}")
+
+            # CASO 1: o corpo eh uma URL direta (comportamento antigo)
             url_xml = resp.text.strip()
-            if not url_xml.startswith("http"):
-                log_erro(f"Resposta inesperada ao gerar XML: {resp.text[:200]}")
+            if url_xml.startswith("http"):
+                pass  # segue o fluxo normal
+
+            # CASO 2: o corpo eh HTML com um redirect/iframe/link pro XML
+            elif "<" in resp.text:
+                # Tenta achar uma URL de XML dentro do HTML
+                match = re.search(
+                    r'(https?://[^\s"\'<>]+\.xml[^\s"\'<>]*)',
+                    resp.text,
+                )
+                if match:
+                    url_xml = match.group(1)
+                else:
+                    # Tenta achar um meta-refresh ou iframe
+                    match = re.search(
+                        r'(?:url=|src=["\'])([^\s"\']+\.xml[^\s"\']*)',
+                        resp.text,
+                        re.IGNORECASE,
+                    )
+                    if match:
+                        url_xml = urljoin(self._base_url, match.group(1))
+                    else:
+                        log_erro(
+                            f"Nao foi possivel extrair URL do XML da resposta: "
+                            f"{resp.text[:500]}"
+                        )
+                        return None
+            else:
+                log_erro(f"Resposta inesperada do printxml: {resp.text[:300]}")
                 return None
 
+            # Baixa o XML de fato
             resp_xml = self._cliente.get(url_xml)
+            debug(f"download xml status={resp_xml.status_code}")
+            debug(f"download xml url={resp_xml.url}")
             resp_xml.raise_for_status()
             if not resp_xml.text.strip():
                 return None
@@ -499,12 +594,14 @@ class ClientePegasus:
             resultado.fornecedor_nome = str(item.get("nomeemit", item.get("ds_razao_emitente", item.get("ds_razao", ""))))
             resultado.fornecedor_razao_social = resultado.fornecedor_nome
             resultado.destinatario_nome = str(item.get("nomedest", item.get("ds_razao_dest", "")))
-            
+
             chave_bruta = str(item.get("chave", item.get("ds_chave_nfe", "")))
             # Extrai apenas os 44 dígitos da chave
-            match_chave = re.search(r"\d{44}", chave_bruta) ###
-            resultado.chave_nfe = match_chave.group(0) if match_chave else chave_bruta ###
-            
+            # match_chave = re.search(r"\d{44}", chave_bruta) ###
+            # resultado.chave_nfe = match_chave.group(0) if match_chave else chave_bruta ###
+            resultado.chave_nfe = re.sub(r"\D", "", chave_bruta)
+
+
             resultado.data_emissao = str(item.get("emissao", item.get("dt_emissao", "")))
             resultado.natureza_operacao = str(item.get("natoper", item.get("ds_natureza", "")))
             resultado.valor_total = _parse_decimal(str(item.get("total", item.get("vl_total", "0"))))
@@ -621,6 +718,7 @@ def consultar_xml_nf(
             cnpj_fornecedor=cnpj_fornecedor,
             data_emissao_nf=data_emissao_nf,
             tipo_documento=tipo_documento,
+            nome_empresa = nome_empresa,
         )
 
     except Exception as e:

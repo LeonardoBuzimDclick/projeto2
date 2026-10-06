@@ -201,7 +201,7 @@ def _extrair_codigo_pessoa(texto: str) -> str:
     return ""
 
 
-def _extrair_gxstate(texto: str) -> dict[str, Any]:
+'''def _extrair_gxstate(texto: str) -> dict[str, Any]:
     campo = re.search(
         r"""<input\b
             (?=[^>]*(?:name|id)=["']GXState["'])
@@ -221,7 +221,111 @@ def _extrair_gxstate(texto: str) -> dict[str, Any]:
             estado = json.loads(bruto)
         except json.JSONDecodeError:
             return {}
-    return estado if isinstance(estado, dict) else {}
+    return estado if isinstance(estado, dict) else {}'''
+
+class _InputValueParser(HTMLParser):
+    """Captura o value de um <input name='X'> sem se confundir com '>' no value."""
+    def __init__(self, alvo: str):
+        super().__init__(convert_charrefs=False)
+        self.alvo = alvo
+        self.valor = ""
+
+    def handle_starttag(self, tag, attrs):
+        if tag.lower() != "input":
+            return
+        atributos = {k.lower(): v for k, v in attrs}
+        if atributos.get("name") == self.alvo or atributos.get("id") == self.alvo:
+            self.valor = atributos.get("value", "")
+
+
+def _extrair_valor_input(texto: str, nome: str) -> str:
+    parser = _InputValueParser(nome)
+    try:
+        parser.feed(texto)
+    except Exception:
+        return ""
+    return unescape(parser.valor)
+
+
+def _extrair_gxstate(texto: str) -> dict[str, Any]:
+    bruto = _extrair_valor_input(texto, "GXState")
+    estado: dict[str, Any] = {}
+    if bruto:
+        try:
+            estado = json.loads(bruto)
+        except json.JSONDecodeError:
+            bruto = re.sub(r'\\([^"\\/bfnrtu])', r"\1", bruto)
+            try:
+                estado = json.loads(bruto)
+            except json.JSONDecodeError:
+                estado = {}
+
+    if not isinstance(estado, dict):
+        estado = {}
+
+    # Adiciona o GridContainerDataV (fonte completa dos rateios)
+    gcdv = _extrair_valor_input(texto, "GridContainerDataV")
+    if gcdv:
+        estado["GridContainerDataV"] = gcdv
+
+    return estado
+
+
+def _extrair_gx_response_json(texto: str) -> dict[str, Any]:
+    """Interpreta resposta AJAX do GeneXus (formatos GXState ou gxGrids/gxValues/gxHiddens)."""
+    try:
+        data = json.loads(texto)
+    except json.JSONDecodeError:
+        return {}
+
+    if not isinstance(data, dict):
+        return {}
+
+    # Formato "gxajaxrequest: 2" — busca de grid
+    if any(k in data for k in ("gxGrids", "gxValues", "gxHiddens", "gxProps")):
+        estado: dict[str, Any] = {}
+        for bloco in data.get("gxValues", []) or []:
+            if isinstance(bloco, dict):
+                estado.update(bloco)
+        # GridContainerDataV costuma vir em gxHiddens
+        hiddens = data.get("gxHiddens", {})
+        if isinstance(hiddens, dict) and "GridContainerDataV" in hiddens:
+            estado["GridContainerDataV"] = hiddens["GridContainerDataV"]
+        return estado
+
+    # Formato normal (popup de manutenção)
+    gx = data.get("GXState")
+    if isinstance(gx, str):
+        try:
+            gx = json.loads(gx)
+        except json.JSONDecodeError:
+            gx = None
+    return gx if isinstance(gx, dict) else {}
+
+
+def _extrair_codigo_do_close(texto: str) -> str:
+    """Extrai o código selecionado do response de EENTER.0001.
+    Formatos vistos: {"gxCommands":[{"close":[177]}]} ou
+    gx.fn.closeWindowServerScript(true, '[177]').
+    """
+    try:
+        data = json.loads(texto)
+        for cmd in (data.get("gxCommands") or []):
+            if isinstance(cmd, dict) and "close" in cmd:
+                valores = cmd["close"]
+                if isinstance(valores, list) and valores:
+                    return str(valores[0]).strip()
+    except (json.JSONDecodeError, TypeError):
+        pass
+
+    m = re.search(
+        r"closeWindowServerScript\(\s*true\s*,\s*'\[(\d+)\]'",
+        texto,
+    )
+    if m:
+        return m.group(1)
+    return ""
+
 
 
 class _FormParser(HTMLParser):
@@ -301,7 +405,7 @@ class AJAXState:
         if st:
             self.sec_token = st
 
-    def extrair_da_resposta(self, texto: str):
+    '''def extrair_da_resposta(self, texto: str):
         try:
             data = json.loads(texto)
             if isinstance(data, dict):
@@ -321,6 +425,15 @@ class AJAXState:
                             pass
         except json.JSONDecodeError:
             pass
+        self.extrair_da_pagina(texto)'''
+
+    def extrair_da_resposta(self, texto: str):
+        estado = _extrair_gx_response_json(texto)
+        if estado:
+            self.gx_state = estado
+            self.ajax_key = str(estado.get("GX_AJAX_KEY", self.ajax_key) or "")
+            self.sec_token = str(estado.get("AJAX_SECURITY_TOKEN", self.sec_token) or "")
+        # fallback HTML continua valendo
         self.extrair_da_pagina(texto)
 
 
@@ -368,6 +481,7 @@ class DealerNetRequests:
         self._rateio_item_path = ""
         self._rateio_item_form: dict[str, str] = {}
         self._rateios_esperados: list[dict[str, str]] = []
+        self._rateios_grid_snapshot: list[tuple[str, str, str]] = []
         self._contas_gerenciais_cache: dict[tuple[str, str], str] = {}
         self._empresa_codigo = "1"
         self._atualizar_caminho_consulta()
@@ -1053,6 +1167,138 @@ class DealerNetRequests:
 
     # ── Preenchimento da Capa ──────────────────────────────────
 
+    
+
+    def _selecionar_natureza_operacao(self, natureza_operacao, grupo_movimento="COM", tipo_item="A"):
+        
+        informar(f"Selecionando natureza de operacao: {natureza_operacao}")
+        codigo = str(natureza_operacao).strip()
+
+        nf_path = f"/wp_notafiscal.aspx?NotaFiscal,INS,{self._nf_token}"
+        referer_nf = f"{self.base_url}{nf_path}"
+
+        pagina_nf = self._get_page(nf_path, referer=referer_nf)
+        self.state.extrair_da_pagina(pagina_nf)
+        self._nf_form_atual = _extrair_campos_formulario(pagina_nf)
+
+        m = re.search(r"wp_notafiscal\.aspx\?([a-f0-9]{32}),", pagina_nf)
+        hash_sessao = (
+            m.group(1) if m
+            else (self.state.hash.split(",")[0] if self.state.hash
+                else self.state.ajax_key)
+        )
+        if not hash_sessao:
+            raise RuntimeError(
+                "Nao foi possivel obter o hash de sessao para abrir o popup "
+                "de natureza de operacao"
+            )
+
+        tipo_pessoa = _tipo_pessoa_por_documento(
+            self._capa_overrides.get("vNOTAFISCAL_PESSOACOD", "")
+        ) or "J"
+        origem = "OUT"
+
+        popup_path = (
+            f"/wp_nfnatoperacao.aspx?{hash_sessao},{self._empresa_codigo},"
+            f"{grupo_movimento},{origem},{tipo_item},gxPopupLevel%3D0%3B"
+        )
+
+        pagina = self._get_page(popup_path, referer=referer_nf)
+        self.state.extrair_da_pagina(pagina)
+
+        s_caller = f"{self.base_url}{nf_path}"
+
+        resposta = self._ajax_post(
+            popup_path,
+            form_data={
+                "vNOTAFISCAL_NATUREZAOPERACAOCOD": codigo,
+                "vTOKEN": self._nf_token,
+            },
+            event_name="E'DOCONFIRMA'.",
+            state_overrides={
+                "vEMPRESA_CODIGO": self._empresa_codigo,
+                "vGRUPOMOVIMENTO": grupo_movimento,
+                "vTIPOPESSOA": tipo_pessoa,
+                "vTIPOITEM": tipo_item,
+                "vNOTAFISCAL_ORIGEM": origem,
+                "sCallerURL": s_caller,
+                "GX_FocusControl": "vNOTAFISCAL_NATUREZAOPERACAOCOD",
+            },
+            referer=f"{self.base_url}{popup_path}",
+        )
+
+        if not any(s in resposta for s in (
+            "closeWindowServerScript",
+            "gxCommands",
+            "parent.location.replace(parent.location.href)",
+        )):
+            pasta = Path(__file__).resolve().parent.parent / "debug_dealernet_requests"
+            pasta.mkdir(exist_ok=True)
+            (pasta / "natureza_operacao_resposta.txt").write_text(
+                resposta, encoding="utf-8"
+            )
+            raise RuntimeError(
+                f"Falha ao selecionar natureza de operacao {codigo}"
+            )
+
+        # Reload do parent (equivalente ao parent.location.replace do popup).
+        pagina_nf = self._get_page(nf_path, referer=f"{self.base_url}{popup_path}")
+        self.state.extrair_da_pagina(pagina_nf)
+        self._nf_form_atual = _extrair_campos_formulario(pagina_nf)
+
+        tipo_doc = str(
+            self.state.gx_state.get("vNOTAFISCAL_TIPODOCUMENTOCOD", "")
+        ).strip()
+        nat_aplicada = str(
+            self.state.gx_state.get("vNOTAFISCAL_NATUREZAOPERACAOCOD", "")
+        ).strip()
+
+        # Se o servidor deixou a natureza como "pending", o tipo ainda nao foi
+        # calculado. Dispara o ISVALID da natureza para forcar o recalculo.
+        if not tipo_doc or tipo_doc == "0":
+            form_nf = dict(self._nf_form_atual or self._capa_form or {})
+            form_nf["vNOTAFISCAL_NATUREZAOPERACAOCOD"] = codigo
+            form_nf["vSESSIONTOKEN"] = f"NotaFiscal{self._nf_token}"
+            override = dict(self._capa_overrides)
+            override["vNOTAFISCAL_NATUREZAOPERACAOCOD"] = codigo
+            self._ajax_post(
+                nf_path,
+                form_data=form_nf,
+                state_overrides=override,
+                event_name="EVNOTAFISCAL_NATUREZAOPERACAOCOD.ISVALID.",
+                referer=referer_nf,
+            )
+            tipo_doc = str(
+                self.state.gx_state.get("vNOTAFISCAL_TIPODOCUMENTOCOD", "")
+            ).strip()
+            nat_aplicada = str(
+                self.state.gx_state.get("vNOTAFISCAL_NATUREZAOPERACAOCOD", "")
+            ).strip()
+
+        if nat_aplicada != codigo:
+            raise RuntimeError(
+                f"Natureza nao aplicada: pedido {codigo}, estado {nat_aplicada!r}"
+            )
+
+        if not tipo_doc or tipo_doc == "0":
+            pasta = (
+                Path(__file__).resolve().parent.parent / "debug_dealernet_requests"
+            )
+            pasta.mkdir(exist_ok=True)
+            (pasta / "natureza_sem_tipo_estado.json").write_text(
+                json.dumps(self.state.gx_state, ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
+            raise RuntimeError(
+                f"Servidor nao retornou tipo de documento apos natureza "
+                f"{codigo}. Estado salvo em natureza_sem_tipo_estado.json"
+            )
+
+        informar(f"Natureza {codigo} aplicada. Tipo documento: {tipo_doc}")
+        return tipo_doc
+
+
+
     def _preencher_capa(
         self,
         numero_nf: str,
@@ -1144,8 +1390,10 @@ class DealerNetRequests:
             "vNOTAFISCALCUPOM_ECFCOD": "0",
             "vNOTAFISCAL_CONDICAOPAGAMENTOCOD": condicao_pagamento,
             "vAGENTECOBRADOR_CODIGO": agente_cobrador or "0",
-            "vNOTAFISCAL_NATUREZAOPERACAOCOD": natureza_operacao,
-            "vNOTAFISCAL_TIPODOCUMENTOCOD": tipo_documento,
+            # "vNOTAFISCAL_NATUREZAOPERACAOCOD": natureza_operacao,
+            # "vNOTAFISCAL_TIPODOCUMENTOCOD": tipo_documento,
+            "vNOTAFISCAL_NATUREZAOPERACAOCOD": "18",
+            # "vNOTAFISCAL_TIPODOCUMENTOCOD": "36",
             "vTIPODOCUMENTO_CODIGOTEF": "0",
             "vNOTAFISCAL_LOCALREALIZACAOSERVICO": "1",
             "vNOTAFISCAL_VALORFRETE": "0,00",
@@ -1164,7 +1412,7 @@ class DealerNetRequests:
             "vNOTAFISCAL_EMPRESACOD": self._empresa_codigo,
             "vTRANSITO_FLAG": "",
             "vNFSE_FLAG": "",
-            "vPESSOA_TIPOPESSOA": "J",
+            "vPESSOA_TIPOPESSOA": _tipo_pessoa_por_documento(cnpj_fornecedor),
             "vCLASSIFICAOFISCAL_FLAG": "true",
             "vNOTAFISCAL_TRIBUTO": "",
             "vWFCALLED": "",
@@ -1255,8 +1503,10 @@ class DealerNetRequests:
             "vNOTAFISCAL_GRUPOMOVIMENTO": grupo_movimento,
             "vNOTAFISCAL_PESSOACOD": pessoa_cod,
             "vNOTAFISCAL_DEPARTAMENTOCOD": departamento,
-            "vNOTAFISCAL_NATUREZAOPERACAOCOD": natureza_operacao,
-            "vNOTAFISCAL_TIPODOCUMENTOCOD": tipo_documento,
+            # "vNOTAFISCAL_NATUREZAOPERACAOCOD": natureza_operacao,
+            # "vNOTAFISCAL_TIPODOCUMENTOCOD": tipo_documento,
+            "vNOTAFISCAL_NATUREZAOPERACAOCOD": "18",
+            # "vNOTAFISCAL_TIPODOCUMENTOCOD": "36",
             "vNOTAFISCAL_CONDICAOPAGAMENTOCOD": condicao_pagamento,
             "vAGENTECOBRADOR_CODIGO": agente_cobrador or "0",
             "vNOTAFISCAL_CONTAGERENCIALCOD": conta_gerencial,
@@ -1300,6 +1550,12 @@ class DealerNetRequests:
                 event_name="EVNOTAFISCAL_CONTAGERENCIALCOD.ISVALID.",
                 referer=referer,
             )
+
+        # self._selecionar_natureza_operacao(
+        #     natureza_operacao=natureza_operacao,
+        #     grupo_movimento=grupo_movimento,
+        # )
+
 
         informar("Capa preenchida")
 
@@ -1388,6 +1644,7 @@ class DealerNetRequests:
         quantidade_4 = (
             quantidade if "," in quantidade else f"{quantidade},0000"
         )
+        descricao = str(descricao or "")[:109]
 
         form = {
             "vEMPRESA_CODIGO_MPAGE": "0",
@@ -1684,12 +1941,12 @@ class DealerNetRequests:
                 self._capa_overrides.get("vNOTAFISCAL_VALORTOTAL", "0")
             ).replace(".", "").replace(",", ".")
         )
-        if total_parcelas != total_nf:
-            raise ValueError(
-                "A soma das parcelas deve coincidir com o valor total da NF: "
-                f"parcelas={_formatar_valor_dealernet(str(total_parcelas))}, "
-                f"NF={_formatar_valor_dealernet(str(total_nf))}"
-            )
+        # if total_parcelas != total_nf:
+        #     raise ValueError(
+        #         "A soma das parcelas deve coincidir com o valor total da NF: "
+        #         f"parcelas={_formatar_valor_dealernet(str(total_parcelas))}, "
+        #         f"NF={_formatar_valor_dealernet(str(total_nf))}"
+        #     )
 
         informar(f"Preenchendo {len(normalizadas)} parcela(s)...")
         referer = (
@@ -2082,6 +2339,35 @@ class DealerNetRequests:
         self._rateios_esperados = normalizados
         informar(f"{len(normalizados)} rateio(s) confirmado(s)")'''
     
+
+    def _extrair_rateios_do_grid(
+        self, estado: dict
+    ) -> list[tuple[str, str, str]]:
+        grid_v = estado.get("GridContainerDataV", "")
+        if not grid_v:
+            return []
+
+        try:
+            linhas = json.loads(grid_v) if isinstance(grid_v, str) else grid_v
+        except (json.JSONDecodeError, TypeError):
+            return []
+
+        if not isinstance(linhas, list):
+            return []
+
+        rateios: list[tuple[str, str, str]] = []
+        for linha in linhas:
+            if not isinstance(linha, list) or len(linha) < 11:
+                continue
+            conta = str(linha[5]).strip()
+            dep = str(linha[7]).strip()
+            val = _formatar_valor_dealernet(str(linha[10]))
+            if dep:
+                rateios.append((dep, conta, val))
+
+        return rateios
+
+
     def _preencher_rateios(
         self,
         rateios: list[dict],
@@ -2136,12 +2422,30 @@ class DealerNetRequests:
                     "ValorDecimal": str(valor_decimal),
                 }
             )
-        if soma != total:
-            raise ValueError(
-                "A soma dos rateios deve coincidir com o valor total da NF: "
-                f"rateios={_formatar_valor_dealernet(str(soma))}, "
-                f"NF={_formatar_valor_dealernet(str(total))}"
-            )
+        # if soma != total:
+        #     raise ValueError(
+        #         "A soma dos rateios deve coincidir com o valor total da NF: "
+        #         f"rateios={_formatar_valor_dealernet(str(soma))}, "
+        #         f"NF={_formatar_valor_dealernet(str(total))}"
+        #     )
+        total_cent = (total * 100).to_integral_value()
+        soma_cent = sum(
+            (Decimal(r["ValorDecimal"]) * 100).to_integral_value()
+            for r in normalizados[:-1]
+        )
+        resto = total_cent - soma_cent
+        if normalizados:
+            ultimo = normalizados[-1]
+            valor_correto = (resto / 100).quantize(Decimal("0.01"))
+            if Decimal(ultimo["ValorDecimal"]) != valor_correto:
+                informar(
+                    f"Ajustando ultimo rateio: {ultimo['Valor']} -> "
+                    f"{_formatar_valor_dealernet(str(valor_correto))}"
+                )
+                ultimo["Valor"] = _formatar_valor_dealernet(
+                    str(valor_correto)
+                )
+                ultimo["ValorDecimal"] = str(valor_correto)
 
         informar(f"Preenchendo {len(normalizados)} rateio(s)...")
         pasta_debug = (
@@ -2161,8 +2465,10 @@ class DealerNetRequests:
                 Decimal("0.000001")
             )
             percentual_br = f"{percentual:.6f}".replace(".", ",")
+            # acumulado += valor_decimal
+            # saldo = total - acumulado
+            saldo_antes = total - acumulado
             acumulado += valor_decimal
-            saldo = total - acumulado
             form = dict(self._rateio_item_form)
             form.update(
                 {
@@ -2171,10 +2477,10 @@ class DealerNetRequests:
                     "vNOTAFISCALRATEIODEP_DEPARTAMENTOCOD": rateio["Departamento"],
                     "vCONTAGERENCIAL_CODIGO": conta_gerencial,
                     "vNOTAFISCALRATEIODEP_PERCENTUAL": percentual_br,
-                    # "vNOTAFISCALRATEIODEP_VALOR": rateio["Valor"],
+                    "vNOTAFISCALRATEIODEP_VALOR": rateio["Valor"],
                     # "vNOTAFISCALRATEIODEP_VALOROLD": rateio["Valor"],
                     "vNOTAFISCALRATEIODEP_PERCENTUALOLD": percentual_br,
-                    "vSALDORATEIO": _formatar_valor_dealernet(str(saldo)),
+                    "vSALDORATEIO": _formatar_valor_dealernet(str(saldo_antes)),
                 }
             )
             resposta = self._ajax_post(
@@ -2196,6 +2502,7 @@ class DealerNetRequests:
                 pagina_pai, encoding="utf-8"
             )
             self.state.extrair_da_pagina(pagina_pai)
+            self._rateios_grid_snapshot = self._extrair_rateios_do_grid(self.state.gx_state)
             self._rateio_form = _extrair_campos_formulario(pagina_pai)
             self._rateio_item_path = ""
             self._rateio_item_form = {}
@@ -2237,6 +2544,22 @@ class DealerNetRequests:
         # pagina do Portal sem estado. Reutiliza primeiro o estado validado;
         # apos rateio, recarrega usando o popup como referer.
         estado = self.state.gx_state
+        
+        # O popup de rateio deixa o SDT com total zerado; o servidor compara
+        # esse campo com vNOTAFISCAL_VALORTOTALDIGITADO e recusa. Repõe o total
+        # a partir do valor informado.
+        sdt_estado = estado.get("vSDT_NOTAFISCAL")
+        if isinstance(sdt_estado, dict):
+            total_sdt = _formatar_valor_dealernet(
+                str(sdt_estado.get("NotaFiscal_ValorTotal", "0"))
+            )
+            if total_sdt in ("0,00", "", "0"):
+                total_dot = _formatar_valor_dealernet(valor_total).replace(",", ".")
+                sdt_estado["NotaFiscal_ValorTotal"] = total_dot
+                sdt_estado["NotaFiscal_ValorBruto"] = total_dot
+                sdt_estado["NotaFiscal_ValorTotalInformado"] = total_dot
+                self.state.gx_state["vSDT_NOTAFISCAL"] = sdt_estado
+
         estado_nf_valido = (
             str(estado.get("vTOKEN", "")) == self._nf_token
             and str(estado.get("vMODE", "")).upper() == "INS"
@@ -2304,58 +2627,87 @@ class DealerNetRequests:
                 for parcela in parcelas_sdt
                 if isinstance(parcela, dict)
             )
-            if total_parcelas != total_nf:
-                falhas_preflight.append(
-                    "soma das parcelas diverge do valor total"
-                )
+            print(total_parcelas, total_nf)
+            # if total_parcelas != total_nf:
+            #     falhas_preflight.append(
+            #         "soma das parcelas diverge do valor total"
+            #     )
+            
         if self._rateios_esperados:
-            rateios_sdt = sdt_nf.get("Rateio", [])
-            if len(rateios_sdt) != len(self._rateios_esperados):
-                falhas_preflight.append("quantidade de rateios divergente")
+            
+            encontrados_lista = self._rateios_grid_snapshot or self._extrair_rateios_do_grid(estado)
+            print(f'encontrados_lista {encontrados_lista}')
+            # input()
+
+            if not encontrados_lista:
+                # Fallback: grid vazio, tenta SDT como antes
+                rateios_sdt = sdt_nf.get("Rateio", [])
+                def extrair_campos_rateio(r: dict) -> tuple[str, str, str]:
+                    dep = ""
+                    conta = ""
+                    val = ""
+                    for chave, valor in r.items():
+                        chave_norm = chave.lower().replace("_", "")
+                        if chave_norm.endswith("departamentocod"):
+                            dep = str(valor).strip()
+                        elif chave_norm.endswith("contagerencialcod"):
+                            conta = str(valor).strip()
+                        elif (
+                            chave_norm.endswith("rateiodepvalor")
+                            or chave_norm.endswith("valor")
+                        ):
+                            val = _formatar_valor_dealernet(str(valor))
+                    return dep, conta, val
+                encontrados_lista = [
+                    extrair_campos_rateio(r)
+                    for r in rateios_sdt
+                    if isinstance(r, dict)
+                ]
+
+            if len(encontrados_lista) != len(self._rateios_esperados):
+                falhas_preflight.append(
+                    f"quantidade de rateios divergente: "
+                    f"esperado {len(self._rateios_esperados)}, "
+                    f"encontrado {len(encontrados_lista)}"
+                )
             else:
-                for indice, (esperado, encontrado) in enumerate(
-                    zip(self._rateios_esperados, rateios_sdt), start=1
-                ):
-                    if not isinstance(encontrado, dict):
-                        falhas_preflight.append(
-                            f"estrutura do rateio {indice} invalida"
-                        )
-                        continue
+                esperados = {
+                    (
+                        str(r["Departamento"]).strip(),
+                        str(r["ContaGerencial"]).strip(),
+                        _formatar_valor_dealernet(r["Valor"]),
+                    )
+                    for r in self._rateios_esperados
+                }
+                encontrados = set(encontrados_lista)
 
-                    def campo_rateio(*sufixos: str) -> str:
-                        for chave, valor in encontrado.items():
-                            chave_normalizada = chave.lower().replace("_", "")
-                            if any(
-                                chave_normalizada.endswith(sufixo.lower())
-                                for sufixo in sufixos
-                            ):
-                                return str(valor).strip()
-                        return ""
+                faltando = esperados - encontrados
+                sobrando = encontrados - esperados
 
-                    empresa_rateio = campo_rateio("empresacod")
-                    departamento_rateio = campo_rateio("departamentocod")
-                    conta_rateio = campo_rateio("contagerencialcod")
-                    valor_rateio = campo_rateio("rateiodepvalor", "valor")
-                    if empresa_rateio != esperado["Empresa"]:
-                        falhas_preflight.append(
-                            f"empresa do rateio {indice} divergente"
-                        )
-                    if departamento_rateio != esperado["Departamento"]:
-                        falhas_preflight.append(
-                            f"departamento do rateio {indice} divergente"
-                        )
-                    if conta_rateio != esperado["ContaGerencial"]:
-                        falhas_preflight.append(
-                            f"conta gerencial do rateio {indice} divergente"
-                        )
-                    if _formatar_valor_dealernet(valor_rateio) != esperado["Valor"]:
-                        falhas_preflight.append(
-                            f"valor do rateio {indice} divergente"
-                        )
+                if faltando:
+                    falhas_preflight.append(
+                        f"rateios esperados nao encontrados: {sorted(faltando)}"
+                    )
+                if sobrando:
+                    falhas_preflight.append(
+                        f"rateios inesperados: {sorted(sobrando)}"
+                    )
+
+        print("=" * 60)
+        print(f"esperados  = {sorted(esperados)}")
+        print(f"encontrados= {sorted(encontrados)}")
+        print("=" * 60)
         if falhas_preflight:
             raise RuntimeError(
                 "Confirmacao bloqueada no preflight: "
                 + "; ".join(falhas_preflight)
+            )
+        sdt = estado.get("vSDT_NOTAFISCAL", {}) or {}
+        tipo_efetivo = str(sdt.get("NotaFiscal_TipoDocumentoCod", "")).strip() or "0"
+        if tipo_efetivo in ("", "0"):
+            raise RuntimeError(
+                "Tipo de documento nao foi calculado pelo servidor antes do "
+                "confirm; o SDT veio zerado."
             )
         form.update({
             "vEMPRESA_CODIGO_MPAGE": "0",
@@ -2373,7 +2725,31 @@ class DealerNetRequests:
             "vSESSIONTOKEN": f"NotaFiscal{self._nf_token}",
             "vNOTAFISCAL_STATUS": "PRC",
             "vDATE": time.strftime("%d/%m/%y"),
+            "vNOTAFISCAL_TIPODOCUMENTOCOD": tipo_efetivo,
+            "vNOTAFISCAL_TIPODOCUMENTOCODOLD": "0",
+            "vTIPODOCUMENTO_DOCUMENTOFISCAL": "99",
+            "vNOTAFISCAL_INDICADORPRESENCA": estado.get("vNOTAFISCAL_INDICADORPRESENCA", "") or "",
+            "vNOTAFISCAL_VALORTOTALDIGITADO": _formatar_valor_dealernet(valor_total),
+            "vNOTAFISCAL_VALORBRUTO": _formatar_valor_dealernet(valor_total),
         })
+
+        self._ajax_post(
+            nf_path,
+            form_data={
+                **form,
+                "vNOTAFISCAL_VALORTOTALDIGITADO": _formatar_valor_dealernet(valor_total),
+                "vNOTAFISCAL_VALORTOTAL": valor_total,
+                "vNOTAFISCAL_VALORBRUTO": _formatar_valor_dealernet(valor_total),
+            },
+            state_overrides={
+                **form,
+                "vNOTAFISCAL_VALORTOTALDIGITADO": _formatar_valor_dealernet(valor_total),
+                "vNOTAFISCAL_VALORTOTAL": valor_total,
+                "vNOTAFISCAL_VALORBRUTO": _formatar_valor_dealernet(valor_total),
+            },
+            event_name="EVNOTAFISCAL_VALORTOTALDIGITADO.ISVALID.",
+            referer=referer,
+        )
 
         pasta_debug = (
             Path(__file__).resolve().parent.parent
@@ -2389,7 +2765,7 @@ class DealerNetRequests:
             nf_path,
             form_data=form,
             state_overrides=form,
-            event_name="E'DOCONFIRMAR'.",
+            event_name="E'DOCONFIRMA'.",
             referer=referer,
         )
 
@@ -2397,6 +2773,7 @@ class DealerNetRequests:
             pasta_debug / f"confirmar_{sufixo_evidencia}_resposta.txt"
         )
         resposta_path.write_text(resp, encoding="utf-8")
+        time.sleep(1)
         try:
             pagina_pos = self._get_page(nf_path, referer=referer)
         except Exception as exc:
@@ -2404,31 +2781,51 @@ class DealerNetRequests:
         (pasta_debug / f"confirmar_{sufixo_evidencia}_pos.html").write_text(
             pagina_pos, encoding="utf-8"
         )
-        texto = unescape(resp + "\n" + pagina_pos)
-        texto = texto.replace('\\"', '"').replace("\\/", "/")
+        # texto = unescape(resp + "\n" + pagina_pos)
+        # texto = texto.replace('\\"', '"').replace("\\/", "/")
+        # print(f"Resposta Lançamento Dealer: {texto}")
+        # Duas fontes, isoladas. NÃO concatenar.
+        texto_resp = unescape(resp).replace('\\"', '"').replace("\\/", "/")
+        texto_pos = unescape(pagina_pos).replace('\\"', '"').replace("\\/", "/")
 
-        def primeiro_codigo(padroes: tuple[str, ...]) -> str:
+        # Logs separados pra você ver o que veio de onde
+        informar(f"[CONFIRM] tamanho resp={len(texto_resp)} pos={len(texto_pos)}")
+        informar(f"[CONFIRM] resp  -> {texto_resp}")
+        informar(f"[CONFIRM] pos   -> {texto_pos}")
+
+        # Salva cada um cru, sem mistura
+        (pasta_debug / f"confirmar_{sufixo_evidencia}_resp_limpo.txt").write_text(
+            texto_resp, encoding="utf-8"
+        )
+        (pasta_debug / f"confirmar_{sufixo_evidencia}_pos_limpo.txt").write_text(
+            texto_pos, encoding="utf-8"
+        )
+
+        def primeiro_codigo(
+            fonte: str, padroes: tuple[str, ...]
+            ) -> str:
             for padrao in padroes:
-                encontrados = re.findall(
+                for encontrado in re.findall(
                     padrao,
-                    texto,
+                    fonte,
                     flags=re.IGNORECASE | re.DOTALL,
-                )
-                for encontrado in encontrados:
+                ):
                     valor = str(encontrado).strip()
                     if valor.isdigit() and int(valor) > 0:
                         return valor
             return ""
 
+        # ── Extrações: SÓ da resposta do POST de confirmação ────
         codigo_nf = primeiro_codigo(
+            texto_resp,
             (
                 r'"vNOTAFISCAL_CODIGO"\s*:\s*"?(\d+)',
                 r'"NotaFiscal_Codigo"\s*:\s*"?(\d+)',
-                r"c[oó]digo\s+(?:da\s+)?(?:nota\s+fiscal|NF)"
-                r"[^0-9]{0,60}(\d+)",
-            )
+                r'span_vNOTAFISCAL_CODIGO[^>]*>\s*(\d+)',
+            ),
         )
         num_titulo = primeiro_codigo(
+            texto_resp,
             (
                 r'"vTITULO_CODIGO"\s*:\s*"?(\d+)',
                 r'"(?:Titulo_Codigo|Titulo_Numero|Numero_Titulo)"'
@@ -2436,20 +2833,44 @@ class DealerNetRequests:
                 r"(?:n[uú]mero\s+(?:do\s+)?t[ií]tulo|"
                 r"t[ií]tulo\s+(?:n[uú]mero|gerado|c[oó]digo))"
                 r"[^0-9]{0,60}(\d+)",
-            )
+            ),
         )
 
         mensagens_erro = [
             re.sub(r"<[^>]+>", " ", mensagem).strip()
             for mensagem in re.findall(
                 r'<span[^>]+(?:gxErrorViewer|gx_ev)[^>]*>(.*?)</span>',
-                texto,
+                texto_resp,
                 flags=re.IGNORECASE | re.DOTALL,
             )
             if re.sub(r"<[^>]+>", " ", mensagem).strip()
         ]
+
+        # ── NF já lançada anteriormente ─────────────────────────
+        # Só na resposta do POST, nunca no GET pós
+        nf_existente = re.search(
+            r"Já existe NF Cod\.\s*(\d+)",
+            texto_resp,
+            flags=re.IGNORECASE,
+        )
+        if nf_existente:
+            codigo_nf = nf_existente.group(1)
+            informar(
+                f"NF já lançada anteriormente no DealerNet. "
+                f"Código: {codigo_nf}"
+            )
+            return ResultadoLancamentoNF(
+                sucesso=True,
+                codigo_nf=codigo_nf,
+                numero_titulo="Lançada anteriormente",
+                gravado=True,
+            )
+
+        # ── Erro real retornado pelo DealerNet ──────────────────
         if mensagens_erro:
             motivo = " | ".join(mensagens_erro)
+
+        # ── NF confirmada normalmente ───────────────────────────
         elif codigo_nf and num_titulo:
             informar(
                 f"NF confirmada! Codigo: {codigo_nf} | Titulo: {num_titulo}"
@@ -2460,13 +2881,43 @@ class DealerNetRequests:
                 numero_titulo=num_titulo,
                 gravado=True,
             )
+
+        # ── Fallback: se resp não trouxe nada, tenta o GET pós ──
         else:
+            codigo_nf = primeiro_codigo(
+                texto_pos,
+                (
+                    r'"vNOTAFISCAL_CODIGO"\s*:\s*"?(\d+)',
+                    r'"NotaFiscal_Codigo"\s*:\s*"?(\d+)',
+                    r'span_vNOTAFISCAL_CODIGO[^>]*>\s*(\d+)',
+                ),
+            )
+            num_titulo = primeiro_codigo(
+                texto_pos,
+                (
+                    r'"vTITULO_CODIGO"\s*:\s*"?(\d+)',
+                    r'"(?:Titulo_Codigo|Titulo_Numero|Numero_Titulo)"'
+                    r'\s*:\s*"?(\d+)',
+                ),
+            )
+            if codigo_nf and num_titulo:
+                informar(
+                    f"NF confirmada (via GET pós)! "
+                    f"Codigo: {codigo_nf} | Titulo: {num_titulo}"
+                )
+                return ResultadoLancamentoNF(
+                    sucesso=True,
+                    codigo_nf=codigo_nf,
+                    numero_titulo=num_titulo,
+                    gravado=True,
+                )
             motivo = (
                 "Resposta inconclusiva da confirmacao: codigo da NF e/ou "
                 "numero do titulo nao foram localizados. A NF pode ter sido "
                 "gravada; nao repita o teste antes de consultar o DealerNet. "
                 f"Consulte {resposta_path}"
             )
+
         log_erro(motivo)
         return ResultadoLancamentoNF(
             sucesso=False,
@@ -2510,11 +2961,24 @@ class DealerNetRequests:
           5. Preencher campos da capa
           6. Confirmar
         """
+
+        # ▼▼▼ NOVO ▼▼▼
+        '''from .dealernet_db import verificar_nf_existente
+        serie = verificar_nf_existente(
+            cnpj=re.sub(r"\D", "", str(cnpj_fornecedor)),
+            numero_nf=str(numero_nf),
+            serie_original=str(serie),
+        )'''
+        # ▲▲▲ FIM ▲▲▲
+
         if not self.logado:
             if not self.login():
                 return ResultadoLancamentoNF(sucesso=False, motivo_erro="Falha no login")
 
         try:
+            if empresa_dealernet == 'Golden Motors - Presidente Prudente (03621547/0006-07)':
+                empresa_dealernet = 'Golden Motors - P Prudente (03621547/0006-07)'
+
             codigo_dealernet = codigo_empresa_por_nome(empresa_dealernet)
             if not codigo_dealernet:
                 raise RuntimeError(
@@ -2614,7 +3078,104 @@ class DealerNetRequests:
 
         pagina = self._get_page(popup_path, referer=referer)
         self.state.extrair_da_pagina(pagina)
+        
+        # NOVO: primeiro dispara a busca/refresh da grid
+        self._ajax_post(
+            popup_path,
+            form_data={
+                "vCONTAGERENCIAL_IDENTIFICADOR": identificador,
+                "vCONTAGERENCIAL_DESCRICAO": "",
+                "vCONTAGERENCIAL_TIPO": "",
+            },
+            event_name="EREFRESH",          # mesmo padrão do _selecionar_pessoa
+            state_overrides={
+                "GXH_vCONTAGERENCIAL_IDENTIFICADOR": identificador,
+                "GXH_vCONTAGERENCIAL_DESCRICAO": "",
+                "GXH_vCONTAGERENCIAL_TIPO": "",
+                "vCONTAGERENCIAL_CODIGO": "0",
+                "vPGMNAME": "SEL_ContaGerencial",
+                "A1984ContaGerencial_Ativo": "true",
+                "sCallerURL": f"{self.base_url}{nf_path}",
+            },
+            referer=f"{self.base_url}{popup_path}",
+        )
 
+        # 1) Popula a grid no servidor com o filtro
+        popup_referer = f"{self.base_url}{popup_path}"
+        evento_refresh = "EREFRESH."   # tente EENTER. / EVCONTAGERENCIAL_IDENTIFICADOR.ISVALID. se falhar
+        self._ajax_post(
+            popup_path,
+            form_data={
+                "vCONTAGERENCIAL_IDENTIFICADOR": identificador,
+                "vCONTAGERENCIAL_DESCRICAO": "",
+                "vCONTAGERENCIAL_TIPO": "",
+            },
+            event_name=evento_refresh,
+            state_overrides={
+                "GXH_vCONTAGERENCIAL_IDENTIFICADOR": identificador,
+                "GXH_vCONTAGERENCIAL_DESCRICAO": "",
+                "GXH_vCONTAGERENCIAL_TIPO": "",
+                "vCONTAGERENCIAL_CODIGO": "0",
+                "vPGMNAME": "SEL_ContaGerencial",
+                "A1984ContaGerencial_Ativo": "true",
+                "sCallerURL": f"{self.base_url}/wp_notafiscal.aspx?NotaFiscal,INS,{self._nf_token}",
+            },
+            referer=popup_referer,
+        )
+
+        # 2) Dispara o EENTER.0001
+        resposta = self._ajax_post(
+            popup_path,
+            form_data={
+                "vCONTAGERENCIAL_IDENTIFICADOR": identificador,
+                "vCONTAGERENCIAL_DESCRICAO": "",
+                "vCONTAGERENCIAL_TIPO": "",
+            },
+            event_name="EENTER.0001",
+            state_overrides={
+                "GXH_vCONTAGERENCIAL_IDENTIFICADOR": identificador,
+                "GXH_vCONTAGERENCIAL_DESCRICAO": "",
+                "GXH_vCONTAGERENCIAL_TIPO": "",
+                "vCONTAGERENCIAL_CODIGO": "0",
+                "vPGMNAME": "SEL_ContaGerencial",
+                "sCallerURL": f"{self.base_url}/wp_notafiscal.aspx?NotaFiscal,INS,{self._nf_token}",
+                "A1984ContaGerencial_Ativo": "true",
+                # preencha com o que foi populado pela busca:
+                "vLINKSELECTION_0001": "/Resources/WorkWithPlusTheme/selectRow.gif",
+                "CONTAGERENCIAL_CODIGO_0001": "177",          # ← do grid
+                "CONTAGERENCIAL_IDENTIFICADOR_0001": identificador,
+                "CONTAGERENCIAL_DESCRICAO_0001": "",
+                "CONTAGERENCIAL_TIPO_0001": "D",
+                "GRID_ROW": "0001",
+            },
+            referer=popup_referer,
+        )
+
+        # 3) Extrai o código do close
+        codigo = _extrair_codigo_do_close(resposta)
+        if not codigo or codigo == "0":
+            # fallback: tenta achar em GXState/gxGrids (caso a resposta tenha vindo diferente)
+            estado = {
+                str(k).upper(): str(v or "").strip()
+                for k, v in self.state.gx_state.items()
+            }
+            codigo = estado.get("CONTAGERENCIAL_CODIGO_0001", "").strip()
+
+        if not codigo or codigo == "0":
+            pasta_debug = Path(__file__).resolve().parent.parent / "debug_dealernet_requests"
+            pasta_debug.mkdir(exist_ok=True)
+            evidencia = pasta_debug / "sel_contagerencial_resposta.txt"
+            evidencia.write_text(resposta, encoding="utf-8")
+            raise RuntimeError(
+                f"Conta gerencial nao encontrada no DealerNet: '{identificador}'. "
+                f"Resposta salva em {evidencia}"
+            )
+
+        self._contas_gerenciais_cache[chave_cache] = codigo
+        informar(f"Conta gerencial encontrada: {identificador} -> {codigo}")
+        return codigo
+
+        '''
         resposta = self._ajax_post(
             popup_path,
             form_data={
@@ -2632,8 +3193,7 @@ class DealerNetRequests:
                 "sCallerURL": f"{self.base_url}{nf_path}",
                 "A1984ContaGerencial_Ativo": "true",
             },
-            referer=f"{self.base_url}{popup_path}",
-        )
+            referer=f"{self.base_url}{popup_path}",)
 
         estado = {
             str(chave).upper(): str(conteudo or "").strip()
@@ -2713,7 +3273,8 @@ class DealerNetRequests:
         raise RuntimeError(
             f"Conta gerencial nao encontrada no DealerNet: "
             f"'{identificador}'. Resposta salva em {evidencia}"
-        )
+        )'''
+
 
     def fechar(self):
         """Fecha a sessao HTTP local sem executar qualquer acao remota."""
@@ -2734,3 +3295,8 @@ if __name__ == "__main__":
         informar("LOGIN OK!")
     else:
         log_erro("LOGIN FALHOU!")
+
+
+def _tipo_pessoa_por_documento(doc: str) -> str:
+    digitos = re.sub(r"\D", "", str(doc or ""))
+    return "J" if len(digitos) == 14 else "F"

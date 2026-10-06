@@ -266,18 +266,23 @@ def main() -> int:
         if encontrada:
             dados_nf = encontrar_baixar_xml(encontrada.numero_nota, encontrada.cnpj_fornecedor)
 
+            print(dados_nf)
+            # input()
+
             resultado = {
                 "numero": encontrada.numero_nota,
                 "serie": encontrada.serie,
                 # "data_emissao": encontrada.data_emissao or data_iso,
-                "data_emissao": encontrada.data_emissao or dados_nf['emissao'],
+                "data_emissao": dados_nf['emissao'],
                 "cnpj_fornecedor": encontrada.cnpj_fornecedor,
                 "fornecedor": encontrada.fornecedor_nome,
-                "valor_total": str(encontrada.valor_total),
+                "valor_total": dados_nf['emissao'],
+                "descricao": dados_nf['descricao'],
                 "dados_nf" : dados_nf
             }
             print("[ENCONTRADA]")
             print(json.dumps(resultado, ensure_ascii=False, indent=2))
+            # input()
             if args.atualizar_massa:
                 massa = json.loads(
                     args.atualizar_massa.read_text(encoding="utf-8")

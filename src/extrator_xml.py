@@ -8,9 +8,18 @@ class LerXML:
         self.tree = ET.parse(caminho)
         self.root = self.tree.getroot()
 
-        self.ns = {
-            "nfe": "http://www.portalfiscal.inf.br/nfe"
-        }
+        self.ns = {"nfe": "http://www.portalfiscal.inf.br/nfe"}
+
+        # Detecta o tipo pelo namespace
+        tag_root = self.root.tag
+        if "sped.fazenda.gov.br/nfse" in tag_root:
+            self.ns = {"nfse": "http://www.sped.fazenda.gov.br/nfse"}
+            self.tipo = "nfse"
+        elif "portalfiscal.inf.br/nfe" in tag_root:
+            self.ns = {"nfe": "http://www.portalfiscal.inf.br/nfe"}
+            self.tipo = "nfe"
+        else:
+            raise ValueError(f"Namespace desconhecido: {tag_root}")
 
 
     def get_text(self, xpath):
@@ -113,6 +122,94 @@ class LerXML:
 
         return dados
     
+
+    def encontrar_dados_xml_nfse(self):
+        """Extrai dados de um XML de NFS-e (padrao SPED)."""
+
+        dt_emissao = self.get_text(".//nfse:dhEmi")
+        if dt_emissao:
+            try:
+                dt_emissao_nf = datetime.fromisoformat(
+                    dt_emissao.split("T")[0]
+                ).strftime("%d/%m/%Y")
+            except ValueError:
+                dt_emissao_nf = dt_emissao
+        else:
+            dt_emissao_nf = None
+
+        today_date = datetime.today()
+
+        dados = {
+            "check": (
+                f'{self.get_text(".//nfse:nNFSe")} - '
+                f'{self.get_text(".//nfse:emit/nfse:CNPJ")} - '
+                f'{self.get_text(".//nfse:valores/nfse:vLiq")}'
+            ),
+            "status": "iniciada",
+
+            # --- IDENTIFICACAO ---
+            "numero_nfe": self.get_text(".//nfse:nNFSe"),
+            "serie": self.get_text(".//nfse:serie"),
+            "emissao": dt_emissao_nf,
+            "chave_nf": self.get_attr(".//nfse:infNFSe", "Id"),
+
+            # --- VALORES ---
+            "valor_total": self.get_text(".//nfse:valores/nfse:vLiq"),
+            "valor_unitario": self.get_text(".//nfse:vServ"),
+            "valor_iss": self.get_text(".//nfse:valores/nfse:vISSQN"),
+            "base_iss": self.get_text(".//nfse:valores/nfse:vBC"),
+            "aliquota": self.get_text(".//nfse:valores/nfse:pAliqAplic"),
+
+            # --- EMITENTE (FORNECEDOR) ---
+            "cnpj_fornecedor": self.get_text(".//nfse:emit/nfse:CNPJ"),
+            "nome_fornecedor": self.get_text(".//nfse:emit/nfse:xNome"),
+            "nome_fantasia_fornecedor": self.get_text(".//nfse:emit/nfse:xFant"),
+            "inscricao_municipal": self.get_text(".//nfse:emit/nfse:IM"),
+            "inscricao_estadual": None,
+            "cep_fornecedor": self.get_text(".//nfse:emit/nfse:enderNac/nfse:CEP"),
+            "logradouro_fornecedor": self.get_text(".//nfse:emit/nfse:enderNac/nfse:xLgr"),
+            "num_logradouro_fornecedor": self.get_text(".//nfse:emit/nfse:enderNac/nfse:nro"),
+            "bairro_fornecedor": self.get_text(".//nfse:emit/nfse:enderNac/nfse:xBairro"),
+            "email_fornecedor": self.get_text(".//nfse:emit/nfse:email"),
+
+            # --- SERVICO ---
+            "descricao": self.get_text(".//nfse:cServ/nfse:xDescServ"),
+            "codigo_servico_nacional": self.get_text(".//nfse:cServ/nfse:cTribNac"),
+            "codigo_nbs": self.get_text(".//nfse:cServ/nfse:cNBS"),
+            "quantidade": "1",
+
+            # --- TOMADOR (DESTINATARIO) ---
+            "cnpj_tomador": self.get_text(".//nfse:toma/nfse:CNPJ"),
+            "nome_tomador": self.get_text(".//nfse:toma/nfse:xNome"),
+            "email_tomador": self.get_text(".//nfse:toma/nfse:email"),
+            "telefone_tomador": self.get_text(".//nfse:toma/nfse:fone"),
+            "cep_tomador": self.get_text(".//nfse:toma/nfse:end/nfse:endNac/nfse:CEP"),
+            "logradouro_tomador": self.get_text(".//nfse:toma/nfse:end/nfse:xLgr"),
+            "numero_tomador": self.get_text(".//nfse:toma/nfse:end/nfse:nro"),
+            "bairro_tomador": self.get_text(".//nfse:toma/nfse:end/nfse:xBairro"),
+            "complemento_tomador": self.get_text(".//nfse:toma/nfse:end/nfse:xCpl"),
+
+            # --- DPS / OUTROS ---
+            "numero_dps": self.get_text(".//nfse:nDPS"),
+            "data_competencia": self.get_text(".//nfse:dCompet"),
+            "municipio_prestacao": self.get_text(".//nfse:xLocPrestacao"),
+            "municipio_emissao": self.get_text(".//nfse:xLocEmi"),
+
+            # --- PADROES ---
+            "data_chegada": today_date.strftime("%d/%m/%Y"),
+            "vencimento": (today_date + timedelta(days=90)).strftime("%d/%m/%Y"),
+            "condicao_pagamento": "30 DIAS (CARTEIRA)",
+            "unidade": "UNIDADE",
+            "item_avulso": "Serviço",
+            "agente": "CARTEIRA",
+            "titulo": "DUPLICATA",
+            "parcela": "1",
+            "qtde_itens": "1",
+        }
+
+        return dados
+
+
 
     def encontrar_dados_xml(self):
 

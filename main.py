@@ -51,6 +51,7 @@ from src.relatorio import (
     enviar_email_inconsistencias,
     enviar_email_sucesso,
 )
+from src.extrator_xml import LerXML
 
 NOME_BOT = "RPA - Lancamento NFS - Saldanha Moreira"
 
@@ -124,8 +125,8 @@ def _extrair_contexto_central(item: dict[str, Any]) -> tuple[str, str]:
                 tarefa_id = str(objeto.get("value") or "").strip()
             if chave in aliases_processo and not processo_id:
                 processo_id = str(objeto.get("value") or "").strip()
-            print('caminho ')
-            input()
+            # print('caminho ')
+            # input()
 
     if not tarefa_id and not processo_id:
         for objeto in _objetos_central(item):
@@ -133,9 +134,12 @@ def _extrair_contexto_central(item: dict[str, Any]) -> tuple[str, str]:
             if re.fullmatch(r"[0-9a-fA-F]{24}", candidato):
                 processo_id = candidato
                 tarefa_id = _tarefa_id_alternativo(processo_id)
-                print(processo_id)
-                input()
+                # print(processo_id)
+                # input()
                 break
+    
+    if not tarefa_id or not processo_id:
+        return None, None
 
     return tarefa_id, processo_id
 
@@ -160,10 +164,10 @@ def _tarefa_id_alternativo(process_id):
             input()
             return atividade["id"]
 
-    raise RuntimeError(
-        f"Tarefa aberta '{nome_tarefa}' não encontrada no processo "
-        f"{processo.get('id')}."
-    )
+    # raise RuntimeError(
+    #     f"Tarefa aberta '{nome_tarefa}' não encontrada no processo "
+    #     f"{processo.get('id')}."
+    # )
 
 
 def _chave_normalizada(valor: str) -> str:
@@ -199,6 +203,23 @@ def _propriedade(tarefa: TarefaHolmes, *nomes: str, padrao: Any = "") -> Any:
             return normalizadas[chave]
     return padrao
 
+def _formatar_data(valor):
+    if not valor:
+        return datetime.now().strftime("%Y-%m-%d")
+    if isinstance(valor, datetime):
+        return valor.strftime("%Y-%m-%d")
+    if isinstance(valor, str):
+        # tenta ISO
+        try:
+            return datetime.fromisoformat(valor.replace("Z", "+00:00")).strftime("%Y-%m-%d")
+        except ValueError:
+            pass
+        # tenta formato BR
+        try:
+            return datetime.strptime(valor, "%Y-%m-%d").strftime("%Y-%m-%d")
+        except ValueError:
+            pass
+    return valor  # devolve como veio se não reconhecer
 
 def _decimal(valor: Any) -> Decimal:
     texto = str(valor or "0").replace("R$", "").replace(" ", "").strip()
@@ -386,7 +407,7 @@ def _dados_da_tarefa(tarefa: TarefaHolmes) -> dict[str, Any]:
                 "CNPJ",
             )
         ).strip(),
-        "data_emissao": str(
+        "data_emissao": _formatar_data(
             _propriedade(
                 tarefa,
                 "Data_emissao_nf",
@@ -395,6 +416,8 @@ def _dados_da_tarefa(tarefa: TarefaHolmes) -> dict[str, Any]:
                 "Data da Emissao",
                 "Data de Emissao",
                 "DATA_EMISSAO_HOLMES",
+                "Data da Solicitação",
+                padrao=datetime.now().strftime("%d/%m/%Y"),
             )
         ).strip(),
         "data_lancamento": str(
@@ -435,7 +458,7 @@ def _dados_da_tarefa(tarefa: TarefaHolmes) -> dict[str, Any]:
         #     )
         # ),
         "departamento": _departamento_do_rateio(rateios, tarefa),
-        "conta_gerencial": str(
+        "conta_gerencial": _texto_propriedade(
                 _propriedade(
                     tarefa,
                     "Conta_Gerencial",
@@ -655,27 +678,7 @@ def _processar_tarefa(
             detalhe = "; ".join(xml.erros) or "NF nao localizada no Pegasus"
             raise RuntimeError(f"TE01: {detalhe}")
 
-        caminho_xml = None
-        if xml.chave_nfe:
-            chave_limpa = re.sub(r"\D", "", str(xml.chave_nfe))
-            if len(chave_limpa) == 44:
-                caminho_xml = baixar_xml_nf(
-                    chave_limpa,
-                    caminho_destino=f"C:/Users/User/Documents/lancamento-notas-servicos/downloads/{xml.numero_nota}.xml",
-                    nome_empresa = dados["empresa"]
-                )
-                if caminho_xml:
-                    informar(f"XML da NF {xml.numero_nota} salvo em: {caminho_xml}")
-                else:
-                    aviso(f"Nao foi possivel baixar o XML da NF {xml.numero_nota}")
-            else:
-                aviso(
-                    f"NF {xml.numero_nota}: chave com {len(chave_limpa)} digitos "
-                    f"(esperado 44) - XML nao baixado. Chave bruta: {xml.chave_nfe[:80]}"
-                )
-        else:
-            aviso(f"NF {xml.numero_nota} sem chave de acesso; XML nao baixado")
-        print(f'caminho xml {caminho_xml}')
+        
 
         dados_registro.update(
             {
@@ -683,7 +686,6 @@ def _processar_tarefa(
                 "cnpj_fornecedor": xml.cnpj_fornecedor,
                 "fornecedor_nome": xml.fornecedor_nome,
                 "valor_total": float(xml.valor_total),
-                "caminho_xml": caminho_xml,
             }
         )
         if dados["valor_holmes"] > 0 and xml.valor_total > 0:
@@ -795,8 +797,14 @@ def _processar_tarefa(
             )
         acao_sucesso = obter("holmes", "acao_sucesso", "Flow_sucesso")
         if propriedades:
+            print('paralisado antes de finalizar')
+            input()
+            input()
             tomar_acao_tarefa(tarefa.id, acao_sucesso, propriedades)
         else:
+            print('paralisado antes de finalizar 2')
+            input()
+            input()
             completar_tarefa(
                 tarefa.id,
                 acao_sucesso,
@@ -834,6 +842,9 @@ def _processar_tarefa(
         codigo, _, mensagem = tratar_excecao(exc, tarefa.id)
         log_erro(f"Falha na tarefa {tarefa.id}: {mensagem}")
         if gravar:
+            print('erro aqui, paralisado antes de avançar')
+            input()
+            input()
             try:
                 assumir_tarefa(tarefa_id)
             except Exception as exc:
@@ -930,8 +941,8 @@ def _processar_fila_central(
                 log_erro("Solicitacao da Central sem ID; ignorada")
                 continue
 
-            print(item)
-            input()
+            # print(item)
+            # input()
             tarefa_id, processo_id = _extrair_contexto_central(item)
             informar(f'Processo {processo_id} - TAREFA {tarefa_id}')
             if not tarefa_id and processo_id:
