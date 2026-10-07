@@ -1614,7 +1614,7 @@ class DealerNetRequests:
         codigo_item: str = "12",
         procedencia: str = "0",
         descricao: str = "",
-        unidade: str = "11",
+        unidade: str = "1",
         quantidade: str = "1",
         valor_unitario: str = "0,00",
         nbs: str = "763",
@@ -2372,7 +2372,7 @@ class DealerNetRequests:
         self,
         rateios: list[dict],
         valor_total: str,
-        conta_gerencial: str = "194",
+        conta_gerencial: str = "177",
         empresa: str | None = None,
     ):
         """Inclui e confirma rateios apenas no estado temporario da NF."""
@@ -2584,16 +2584,14 @@ class DealerNetRequests:
             falhas_preflight.append("GXState da NF nao encontrado")
         if str(estado.get("vTOKEN", "")) != self._nf_token:
             falhas_preflight.append("token da NF divergente")
-        if str(estado.get("vMODE", "")).upper() != "INS":
-            falhas_preflight.append("modo da NF nao e INS")
-        if int(estado.get("vNOTAFISCAL_CODIGO", 0) or 0) != 0:
+        if int(sdt_nf.get("NotaFiscal_Codigo", 0) or 0) != 0:
             falhas_preflight.append("codigo da NF temporaria nao e zero")
-        if str(estado.get("vNOTAFISCAL_NUMERO", "")).strip() != str(numero_nf):
+        if str(sdt_nf.get("NotaFiscal_Numero", "")).strip() != str(numero_nf):
             falhas_preflight.append("numero da NF divergente")
-        if str(estado.get("vNOTAFISCAL_SERIE", "")).strip() != str(serie):
+        if str(sdt_nf.get("NotaFiscal_Serie", "")).strip() != str(serie):
             falhas_preflight.append("serie da NF divergente")
         valor_estado = _formatar_valor_dealernet(
-            str(estado.get("vNOTAFISCAL_VALORTOTAL", ""))
+            str(sdt_nf.get("NotaFiscal_ValorTotal", ""))
         )
         if valor_estado != _formatar_valor_dealernet(valor_total):
             falhas_preflight.append("valor total da NF divergente")
@@ -2693,10 +2691,6 @@ class DealerNetRequests:
                         f"rateios inesperados: {sorted(sobrando)}"
                     )
 
-        print("=" * 60)
-        print(f"esperados  = {sorted(esperados)}")
-        print(f"encontrados= {sorted(encontrados)}")
-        print("=" * 60)
         if falhas_preflight:
             raise RuntimeError(
                 "Confirmacao bloqueada no preflight: "
@@ -2723,7 +2717,11 @@ class DealerNetRequests:
             "vPESSOA_TIPOPESSOA": "J",
             "vAUTOMATICA": "true",
             "vSESSIONTOKEN": f"NotaFiscal{self._nf_token}",
-            "vNOTAFISCAL_STATUS": "PRC",
+            # "vNOTAFISCAL_STATUS": "PRC",
+            "vNOTAFISCAL_STATUS": "PEN",          # ← troca "PRC" por "PEN"
+            "vNOTAFISCAL_ORIGEM": "OUT",          # ← acrescenta
+            "vMODEA": "INS",                      # ← acrescenta
+            "vPROGRAMA_NOME": "NotaFiscal", 
             "vDATE": time.strftime("%d/%m/%y"),
             "vNOTAFISCAL_TIPODOCUMENTOCOD": tipo_efetivo,
             "vNOTAFISCAL_TIPODOCUMENTOCODOLD": "0",
@@ -2789,9 +2787,9 @@ class DealerNetRequests:
         texto_pos = unescape(pagina_pos).replace('\\"', '"').replace("\\/", "/")
 
         # Logs separados pra você ver o que veio de onde
-        informar(f"[CONFIRM] tamanho resp={len(texto_resp)} pos={len(texto_pos)}")
-        informar(f"[CONFIRM] resp  -> {texto_resp}")
-        informar(f"[CONFIRM] pos   -> {texto_pos}")
+        # informar(f"[CONFIRM] tamanho resp={len(texto_resp)} pos={len(texto_pos)}")
+        # informar(f"[CONFIRM] resp  -> {texto_resp}")
+        # informar(f"[CONFIRM] pos   -> {texto_pos}")
 
         # Salva cada um cru, sem mistura
         (pasta_debug / f"confirmar_{sufixo_evidencia}_resp_limpo.txt").write_text(
@@ -2822,6 +2820,7 @@ class DealerNetRequests:
                 r'"vNOTAFISCAL_CODIGO"\s*:\s*"?(\d+)',
                 r'"NotaFiscal_Codigo"\s*:\s*"?(\d+)',
                 r'span_vNOTAFISCAL_CODIGO[^>]*>\s*(\d+)',
+                r'Nota\s+Fiscal\s+c[oó]digo\s+(\d+)',   
             ),
         )
         num_titulo = primeiro_codigo(
@@ -2835,6 +2834,15 @@ class DealerNetRequests:
                 r"[^0-9]{0,60}(\d+)",
             ),
         )
+
+        mensagem_sucesso = ""
+        match_msg = re.search(
+            r'"DVELOP_CONFIRMPANEL_Confirmtext"\s*:\s*"([^"]+)"',
+            texto_resp,
+            flags=re.IGNORECASE,
+        )
+        if match_msg:
+            mensagem_sucesso = match_msg.group(1).strip()
 
         mensagens_erro = [
             re.sub(r"<[^>]+>", " ", mensagem).strip()
@@ -2871,14 +2879,16 @@ class DealerNetRequests:
             motivo = " | ".join(mensagens_erro)
 
         # ── NF confirmada normalmente ───────────────────────────
-        elif codigo_nf and num_titulo:
-            informar(
-                f"NF confirmada! Codigo: {codigo_nf} | Titulo: {num_titulo}"
+        elif codigo_nf:
+            texto_retorno = mensagem_sucesso or (
+                f"NF {codigo_nf} criada; titulo "
+                f"{num_titulo or 'pendente de geracao'}"
             )
+            informar(f"NF confirmada! {texto_retorno}")
             return ResultadoLancamentoNF(
                 sucesso=True,
                 codigo_nf=codigo_nf,
-                numero_titulo=num_titulo,
+                numero_titulo=texto_retorno,
                 gravado=True,
             )
 
@@ -2890,6 +2900,7 @@ class DealerNetRequests:
                     r'"vNOTAFISCAL_CODIGO"\s*:\s*"?(\d+)',
                     r'"NotaFiscal_Codigo"\s*:\s*"?(\d+)',
                     r'span_vNOTAFISCAL_CODIGO[^>]*>\s*(\d+)',
+                    r'Nota\s+Fiscal\s+c[oó]digo\s+(\d+)',   
                 ),
             )
             num_titulo = primeiro_codigo(

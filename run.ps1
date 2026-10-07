@@ -11,7 +11,7 @@ try {
     # }
 
     Write-Output "### Iniciando execucao ###"
-    python .\main.py @args
+    python .\main.py  --central --gravar  @args
     $codigoSaida = $LASTEXITCODE
 
     Write-Output "### Instalando dependencias ###"
@@ -19,7 +19,7 @@ try {
 
     Write-Output "### Iniciando execucao produtiva da fila da Central ###"
     # python main.py --central --gravar @args
-    python main.py --central @args
+    # python main.py --central @args
 
     Write-Output "### Execucao finalizada com codigo '$codigoSaida' ###"
     if ($codigoSaida -ne 0) {

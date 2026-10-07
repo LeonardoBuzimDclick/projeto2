@@ -934,6 +934,8 @@ def _processar_fila_central(
             "solicitacao(oes) disponivel(is)"
         )
 
+        input()
+
         for indice, item in enumerate(itens, start=1):
             request_id = str(item.get("id") or "").strip()
             if not request_id:
@@ -941,8 +943,8 @@ def _processar_fila_central(
                 log_erro("Solicitacao da Central sem ID; ignorada")
                 continue
 
-            # print(item)
-            # input()
+            print(item)
+            input()
             tarefa_id, processo_id = _extrair_contexto_central(item)
             informar(f'Processo {processo_id} - TAREFA {tarefa_id}')
             if not tarefa_id and processo_id:
