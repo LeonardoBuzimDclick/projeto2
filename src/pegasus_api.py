@@ -205,10 +205,13 @@ class ClientePegasus:
         data_emissao_nf: str | None = None,
         nome_empresa: str | None = None,
         tipo_documento: str | None = None,
+        valor_holmes: Decimal | None = None,
     ) -> DadosXML:
         """Consulta XML no Pegasus preenchendo os campos conforme o processo:
         - Emissão de / Emissão Até = Data_emissao_nf
         - Filtro no docto = Num_nf"""
+        print(data_emissao_nf)
+        input()
 
         if not data_emissao_nf:
             data_emissao_nf = datetime.now().strftime("%Y-%m-%d")
@@ -237,7 +240,7 @@ class ClientePegasus:
             "ds_statnfe": "0",
             "nr_cnpjdes": "0",
             "nr_cnpjemi": str(cnpj_fornecedor) if cnpj_fornecedor else "0",
-            "dt_dataini": data_inicial_pegasus,
+            "dt_dataini": data_emissao_pegasus,
             "dt_datafin": data_emissao_pegasus,
             "dt_receini": "1900-02-01T03:44:20.000Z",
             "dt_recefin": "2099-02-01T04:00:00.000Z",
@@ -270,13 +273,15 @@ class ClientePegasus:
             
             dados_grid = self._extrair_dados_js(resp.text)
             if dados_grid:
-                dados_xml = self._extrair_dados_grid(dados_grid, num_nf)
+                dados_xml = self._extrair_dados_grid(
+                    dados_grid, num_nf, valor_holmes
+                )
                 if dados_xml.erros:
                     raise RuntimeError(f"TE01: NF {num_nf} nao encontrada no Pegasus")
             else:
                 dados_xml.erros.append(f"TE01: NF {num_nf} nao encontrada no Pegasus")
                 raise f"NF {num_nf} nao encontrada no Pegasus"
-            print(dados_grid)
+            #print(dados_grid)
             print(dados_xml)
 
             caminho_xml = None
@@ -323,7 +328,7 @@ class ClientePegasus:
             dados_xml.serie = dados["serie"]
             dados_xml.base_iss = _to_decimal(dados.get("base_iss", "0"))
             dados_xml.valor_iss = _to_decimal(dados.get("valor_iss", "0"))
-            dados_xml.aliquota_iss = _to_decimal(dados.get("aliquota", "0"))
+            dados_xml.aliquota_iss = dados["aliquota"]
             dados_xml.xml_bruto = dados
             print(f'DADOS DO XML2 {dados_xml}')
 
@@ -571,7 +576,7 @@ class ClientePegasus:
             debug(f"Erro ao parsear JS do Pegasus: {e}")
             return None
 
-    def _extrair_dados_grid(self, dados: list, num_nf: str) -> DadosXML:
+    '''def _extrair_dados_grid(self, dados: list, num_nf: str) -> DadosXML:
         """Extrai dados do grid do Pegasus mapeando os campos reais da resposta."""
         resultado = DadosXML()
 
@@ -614,6 +619,101 @@ class ClientePegasus:
             resultado.erros.append(f"TE01: NF {num_nf} nao encontrada no Pegasus")
 
         return resultado
+    '''
+
+    def _extrair_dados_grid(
+        self,
+        dados: list,
+        num_nf: str,
+        valor_holmes: Decimal | None = None,
+    ) -> DadosXML:
+        """Extrai dados do grid do Pegasus.
+        Se houver varias NFs com o mesmo numero e o valor do Holmes for
+        informado, escolhe a linha cujo total bate com o valor esperado."""
+        resultado = DadosXML()
+
+        candidatos = [
+            item
+            for item in dados
+            if isinstance(item, dict)
+            and str(item.get("nota", item.get("nr_documen", ""))).strip()
+            == str(num_nf).strip()
+        ]
+
+        if not candidatos:
+            resultado.erros.append(
+                f"TE01: NF {num_nf} nao encontrada no Pegasus"
+            )
+            return resultado
+
+        escolhido = candidatos[0]
+        if len(candidatos) > 1 and valor_holmes and valor_holmes > 0:
+            for item in candidatos:
+                total = _parse_decimal(
+                    str(item.get("total", item.get("vl_total", "0")))
+                )
+                if total == valor_holmes:
+                    escolhido = item
+                    break
+            else:
+                resultado.erros.append(
+                    f"TE01: NF {num_nf} tem {len(candidatos)} linhas no "
+                    f"Pegasus e nenhuma com valor {valor_holmes}"
+                )
+                return resultado
+
+        resultado.numero_nota = str(
+            escolhido.get("nota", escolhido.get("nr_documen", ""))
+        ).strip()
+        resultado.serie = str(
+            escolhido.get("serie", escolhido.get("nr_serie", ""))
+        )
+        resultado.cnpj_fornecedor = (
+            str(escolhido.get("cnpjemit", escolhido.get("nr_cnpjemi", "")))
+            .replace(".", "")
+            .replace("/", "")
+            .replace("-", "")
+            .strip()
+        )
+        resultado.cnpj_destinatario = (
+            str(escolhido.get("cnpjdest", escolhido.get("nr_cnpjdes", "")))
+            .replace(".", "")
+            .replace("/", "")
+            .replace("-", "")
+            .strip()
+        )
+        resultado.fornecedor_nome = str(
+            escolhido.get(
+                "nomeemit",
+                escolhido.get("ds_razao_emitente", escolhido.get("ds_razao", "")),
+            )
+        )
+        resultado.fornecedor_razao_social = resultado.fornecedor_nome
+        resultado.destinatario_nome = str(
+            escolhido.get("nomedest", escolhido.get("ds_razao_dest", ""))
+        )
+        chave_bruta = str(
+            escolhido.get("chave", escolhido.get("ds_chave_nfe", ""))
+        )
+        resultado.chave_nfe = re.sub(r"\D", "", chave_bruta)
+        resultado.data_emissao = str(
+            escolhido.get("emissao", escolhido.get("dt_emissao", ""))
+        )
+        resultado.natureza_operacao = str(
+            escolhido.get("natoper", escolhido.get("ds_natureza", ""))
+        )
+        resultado.valor_total = _parse_decimal(
+            str(escolhido.get("total", escolhido.get("vl_total", "0")))
+        )
+        resultado.base_iss = _parse_decimal(
+            str(escolhido.get("valoservicos", escolhido.get("base_iss", "0")))
+        )
+        resultado.valor_iss = _parse_decimal(
+            str(escolhido.get("valoiss", escolhido.get("valor_iss", "0")))
+        )
+
+        return resultado
+
 
     def _parse_xml_enriquecer(self, dados: DadosXML, xml_conteudo: str):
         """Complementa os dados do grid com informacoes do XML completo."""
@@ -698,6 +798,7 @@ def consultar_xml_nf(
     nome_empresa: str | None = None,
     data_emissao_nf: str | None = None,
     tipo_documento: str | None = None,
+    valor_holmes: Decimal | None = None,
 ) -> DadosXML:
     """Consulta o XML de uma nota fiscal no Pegasus via API AJAX.
     - num_nf: número da NF (preenche "Filtro no docto")
@@ -719,6 +820,7 @@ def consultar_xml_nf(
             data_emissao_nf=data_emissao_nf,
             tipo_documento=tipo_documento,
             nome_empresa = nome_empresa,
+            valor_holmes=valor_holmes,
         )
 
     except Exception as e:

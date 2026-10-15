@@ -52,6 +52,7 @@ from src.relatorio import (
     enviar_email_sucesso,
 )
 from src.extrator_xml import LerXML
+import runner
 
 NOME_BOT = "RPA - Lancamento NFS - Saldanha Moreira"
 
@@ -416,7 +417,7 @@ def _dados_da_tarefa(tarefa: TarefaHolmes) -> dict[str, Any]:
                 "Data da Emissao",
                 "Data de Emissao",
                 "DATA_EMISSAO_HOLMES",
-                "Data da Solicitação",
+                "Data de Emissão NF",
                 padrao=datetime.now().strftime("%d/%m/%Y"),
             )
         ).strip(),
@@ -432,9 +433,10 @@ def _dados_da_tarefa(tarefa: TarefaHolmes) -> dict[str, Any]:
         "valor_holmes": _decimal(
             _propriedade(
                 tarefa,
-                "VALOR_NF_HOLMES",
-                "Valor total",
-                "Valor_total_xml",
+                # "VALOR_NF_HOLMES",
+                # "Valor total",
+                # "Valor_total_xml",
+                "Valor Total da NF",
             )
         ),
         "observacao": str(
@@ -672,7 +674,8 @@ def _processar_tarefa(
             cnpj_empresa=dados["empresa_cnpj"],
             nome_empresa = dados["empresa"],
             data_emissao_nf=dados["data_emissao"],
-            tipo_documento='NS'
+            tipo_documento='NS',
+            valor_holmes=dados["valor_holmes"],
         )
         if not xml.ok:
             detalhe = "; ".join(xml.erros) or "NF nao localizada no Pegasus"
@@ -760,6 +763,7 @@ def _processar_tarefa(
             rateios=dados["rateios"] if dados["tem_rateio"] else None,
             gravar=gravar,
             empresa_dealernet=dados["empresa"],
+            aliquota_iss=xml.aliquota_iss
         )
         if not resultado.sucesso:
             raise RuntimeError(resultado.motivo_erro)
@@ -917,6 +921,7 @@ def _processar_fila_central(
     relatorio: Relatorio,
 ) -> dict[str, int]:
     """Consome as solicitacoes do tipo cadastrado na Central do Runner."""
+    global transaction
     central = CentralProcessamento()
     resumo = {
         "encontradas": 0,
@@ -926,7 +931,7 @@ def _processar_fila_central(
     }
     try:
         itens = central.listar_abertas()
-        limite = min(args.limite or 1, len(itens))
+        limite = min(args.limite or len(itens), len(itens))
         itens = itens[:limite]
         resumo["encontradas"] = len(itens)
         informar(
@@ -934,7 +939,14 @@ def _processar_fila_central(
             "solicitacao(oes) disponivel(is)"
         )
 
-        input()
+        if itens:
+            transaction = runner.create_transaction(
+                key="lancamento_nf_servicos",
+                label="Lancamento NFS Saldanha Moreira",
+                request_id=args.processo_id or args.tarefa_id or "",
+                status=runner.TransactionStatus.RUNNING,
+                total_items=len(itens),
+            )
 
         for indice, item in enumerate(itens, start=1):
             request_id = str(item.get("id") or "").strip()
@@ -943,8 +955,8 @@ def _processar_fila_central(
                 log_erro("Solicitacao da Central sem ID; ignorada")
                 continue
 
-            print(item)
-            input()
+            # print(item)
+            # input()
             tarefa_id, processo_id = _extrair_contexto_central(item)
             informar(f'Processo {processo_id} - TAREFA {tarefa_id}')
             if not tarefa_id and processo_id:
@@ -1012,6 +1024,17 @@ def _processar_fila_central(
                         )
                     )
 
+                if transaction:
+                    transaction.addItem(
+                        status=runner.TransactionItemStatus.SUCCESS,
+                        value={
+                            "processo": processo_id,
+                            "tarefa": tarefa_id,
+                            "mensagem": resultado.get("mensagem", ""),
+                        },
+                        message="Lancamento concluido",
+                    )
+
                 mensagem = str(
                     resultado.get("mensagem")
                     or "Lancamento processado com sucesso"
@@ -1032,6 +1055,15 @@ def _processar_fila_central(
                 resumo["erros"] += 1
                 mensagem = str(exc)[:1500]
                 log_erro(f"[{indice}/{len(itens)}] {mensagem}")
+                if transaction:
+                    transaction.addItem(
+                        status=runner.TransactionItemStatus.ERROR,
+                        value={
+                            "processo": processo_id,
+                            "tarefa": tarefa_id,
+                        },
+                        message=mensagem,
+                    )
                 if args.gravar:
                     try:
                         central.alterar_status(request_id, "erro", mensagem)
@@ -1045,6 +1077,7 @@ def _processar_fila_central(
 
     return resumo
 
+transaction: runner.Transaction | None = None
 
 def executar(args: argparse.Namespace) -> int:
     modo = "PRODUCAO/GRAVACAO" if args.gravar else "VALIDACAO SEM GRAVAR"
@@ -1053,6 +1086,8 @@ def executar(args: argparse.Namespace) -> int:
     dealernet = DealerNetRequests()
     erro_critico: Exception | None = None
     erros_central = 0
+    global transaction
+    transaction = None
     try:
         if args.gravar:
             criar_tabela()
@@ -1102,6 +1137,17 @@ def executar(args: argparse.Namespace) -> int:
                     enviar_email_erro(str(erro_critico))
         except Exception as exc:
             log_erro(f"Falha ao finalizar relatorio/e-mail: {exc}")
+        if transaction:
+            if erro_critico:
+                status_final = runner.TransactionStatus.FAILED
+            elif erros_central:
+                status_final = runner.TransactionStatus.PARTIALLY_COMPLETED
+            else:
+                status_final = runner.TransactionStatus.SUCCESS
+            try:
+                transaction.finish(status=status_final)
+            except Exception as exc:
+                log_erro(f"Falha ao finalizar transacao RUNNER: {exc}")
     informar(f"{NOME_BOT} finalizado")
     if erro_critico:
         return 1

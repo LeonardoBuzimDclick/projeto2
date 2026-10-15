@@ -378,6 +378,70 @@ def _extrair_campos_formulario(texto: str) -> dict[str, str]:
     return parser.campos
 
 
+#---- Novo
+
+def _parse_resultado_consulta(estado: dict) -> list[dict]:
+    """Extrai as NFs da grade de consulta a partir do GXState."""
+    resultado: list[dict] = []
+
+    # Fonte primária: GridContainerDataV (linha crua da grade)
+    grid = estado.get("GridContainerDataV")
+    if isinstance(grid, str) and grid.strip():
+        try:
+            linhas = json.loads(grid)
+        except json.JSONDecodeError:
+            linhas = []
+        if isinstance(linhas, list):
+            for linha in linhas:
+                if not isinstance(linha, list) or len(linha) < 21:
+                    continue
+                codigo = str(linha[2]).strip()
+                if not codigo or codigo == "0":
+                    continue
+                resultado.append({
+                    "codigo": codigo,
+                    "numero": str(linha[3]).strip(),
+                    "serie": str(linha[4]).strip(),
+                    "data_emissao": str(linha[7]).strip()[:10],
+                    "data_movimento": str(linha[8]).strip(),
+                    "pessoa_nome": str(linha[9]).strip(),
+                    "valor_total": _formatar_valor_dealernet(str(linha[10])),
+                    "status": str(linha[11]).strip(),
+                    "pessoa_cod": str(linha[13]).strip(),
+                })
+            return resultado
+
+    # Fallback: GXState (colunas com sufixo _NNNN)
+    nfs: dict[str, dict] = {}
+    for chave, valor in estado.items():
+        m = re.match(
+            r"^(?:v)?NOTAFISCAL_(CODIGO|NUMERO|SERIE|DATAEMISSAO|"
+            r"DATAMOVIMENTO|PESSOANOM|PESSOACOD|STATUS|VALORTOTAL)_(\d{4})$",
+            str(chave),
+        )
+        if m:
+            nfs.setdefault(m.group(2), {})[m.group(1)] = valor
+
+    for idx in sorted(nfs.keys()):
+        nf = nfs[idx]
+        codigo = str(nf.get("CODIGO", "")).strip()
+        if not codigo or codigo == "0":
+            continue
+        resultado.append({
+            "codigo": codigo,
+            "numero": str(nf.get("NUMERO", "")).strip(),
+            "serie": str(nf.get("SERIE", "")).strip(),
+            "data_emissao": str(nf.get("DATAEMISSAO", "")).strip()[:10],
+            "data_movimento": str(nf.get("DATAMOVIMENTO", "")).strip(),
+            "pessoa_nome": str(nf.get("PESSOANOM", "")).strip(),
+            "valor_total": _formatar_valor_dealernet(
+                str(nf.get("VALORTOTAL", "0"))
+            ),
+            "status": str(nf.get("STATUS", "")).strip(),
+            "pessoa_cod": str(nf.get("PESSOACOD", "")).strip(),
+        })
+    return resultado
+
 # ── AJAX State ────────────────────────────────────────────────────
 
 class AJAXState:
@@ -1009,6 +1073,183 @@ class DealerNetRequests:
 
         informar("Tela de consulta aberta")
 
+    #---- Novo
+    def _consultar_nfs(
+        self,
+        numero_nf: str,
+        pessoa_cod: str,
+        data_ini: str = "",
+        data_fim: str = "",
+    ) -> list[dict]:
+        #"""Roda EREFRESH. na tela de consulta e devolve a grade parseada."""
+        self._ajax_post(
+            self._consulta_path,
+            form_data={
+                "vEMPRESA_CODIGO_MPAGE": "0",
+                "vNOTAFISCAL_MOVIMENTO": "E",
+                "vNOTAFISCAL_GRUPOMOVIMENTO": "",
+                "vNOTAFISCAL_CODIGO": "0",
+                "vNOTAFISCAL_NUMERO": numero_nf,
+                "vNOTAFISCAL_STATUS": "",
+                "vNOTAFISCAL_DATAMOVIMENTOINI": data_ini or "  /  /     ",
+                "vNOTAFISCAL_DATAMOVIMENTOFIM": data_fim or "  /  /     ",
+                "vTIPODATA": "1",
+                "vNOTAFISCAL_PROPRIA": "",
+                "vNOTAFISCAL_PESSOACOD": pessoa_cod or "0",
+                "vNOTAFISCAL_PESSOANOM": "",
+                "vNOTAFISCAL_PEDIDOCOD": "",
+                "vNFTRANSITO": "",
+                "vNOTAFISCAL_NATUREZAOPERACAOCOD": "0",
+                "vNOTAFISCAL_NATUREZAOPERACAODES": "",
+                "vNOTAFISCAL_OSNUMERO": "0",
+                "vIMPRESSAONFE": "N",
+                "vNATUREZAOPERACAO_CODIGOCONTAORDEM": "0",
+                "vFILTROSELECAO_PROGRAMA": "",
+                "vISFATURAMENTOPRODUTOMATRIZ": "",
+                "vISFATURAMENTOSERVICOMATRIZ": "",
+                "vEMPRESA_EMPRESACODMATRIZ": "0",
+            },
+            event_name="EREFRESH.",
+            state_overrides={
+                "vNOTAFISCAL_ORIGEM": "OUT",
+                "vNOTAFISCAL_EMPRESACOD": self._empresa_codigo,
+                "vPROGRAMA_NOME": "WP_NFItemAvulsoEntrada",
+                "vPGMNAME": "WP_NotaFiscalConsulta",
+                "GXH_vNOTAFISCAL_GRUPOMOVIMENTO": "",
+                "GXH_vNOTAFISCAL_CODIGO": "0",
+                "GXH_vNOTAFISCAL_NUMERO": str(numero_nf or "0"),
+                "GXH_vNOTAFISCAL_STATUS": "",
+                "GXH_vNOTAFISCAL_DATAMOVIMENTOINI": data_ini or "  /  /     ",
+                "GXH_vNOTAFISCAL_DATAMOVIMENTOFIM": data_fim or "  /  /     ",
+                "GXH_vTIPODATA": "1",
+                "GXH_vNOTAFISCAL_PROPRIA": "false",
+                "GXH_vNOTAFISCAL_PESSOACOD": pessoa_cod or "0",
+                "GXH_vNFTRANSITO": "false",
+                "GXH_vNOTAFISCAL_NATUREZAOPERACAOCOD": "0",
+                "GXH_vNOTAFISCAL_OSNUMERO": "0",
+            },
+            referer=f"{self.base_url}{self._consulta_path}",
+        )
+        from pathlib import Path as _P
+        import json as _j
+        _p = _P(__file__).resolve().parent.parent / "debug_dealernet_requests"
+        _p.mkdir(exist_ok=True)
+        (_p / "consulta_gxstate.json").write_text(
+            _j.dumps(self.state.gx_state, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        return _parse_resultado_consulta(self.state.gx_state)
+
+    def _verificar_nf_existente(
+        self,
+        numero_nf: str,
+        cnpj_fornecedor: str,
+        valor_total: str,
+        data_emissao: str,
+        serie_atual: str,) -> tuple[bool, str | None]:
+        """
+        Etapa nova, antes do lancamento.
+
+        Retorna:
+          (True, None)       -> NF ja existe com dados exatos; nao lancar
+          (False, "N")       -> NF nao existe exata, mas ha NFs com mesmo
+                                numero+pessoa; usar serie "N" (maior + 1)
+          (False, None)      -> nada encontrado; seguir com serie original
+        """
+        informar(
+            f"[PRE-CHECK] Verificando NF {numero_nf} - "
+            f"CNPJ {cnpj_fornecedor}"
+        )
+
+        # Seleciona pessoa (CNPJ fornecedor) — reaproveita o fluxo atual
+        referer_consulta = f"{self.base_url}{self._consulta_path}"
+        try:
+            pessoa_cod = self._selecionar_pessoa(
+                cnpj_fornecedor, referer=referer_consulta
+            )
+        except Exception as exc:
+            informar(f"[PRE-CHECK] Falha ao selecionar pessoa: {exc}")
+            return False, None
+
+        if not pessoa_cod or pessoa_cod == "0":
+            informar(
+                "[PRE-CHECK] Pessoa nao encontrada; pulando verificacao"
+            )
+            return False, None, ""
+
+        self._abrir_tela_nf_consulta()
+
+        # ── Busca 1: numero + pessoa + data de emissao ─────────────
+        data_fmt = _formatar_data_dealernet(data_emissao)
+        informar(
+            f"[PRE-CHECK] Busca exata: numero={numero_nf} "
+            f"pessoa={pessoa_cod} data={data_fmt}"
+        )
+        resultados_exatos = self._consultar_nfs(
+            numero_nf=numero_nf,
+            pessoa_cod=pessoa_cod,
+            data_ini=data_fmt,
+            data_fim=data_fmt,
+        )
+        informar(
+            f"[PRE-CHECK] Busca exata retornou "
+            f"{len(resultados_exatos)} resultado(s)"
+        )
+        input()
+
+        valor_alvo = _formatar_valor_dealernet(valor_total)
+        data_alvo = data_fmt
+        for nf in resultados_exatos:
+            if (
+                nf["numero"] == str(numero_nf).strip()
+                and nf["pessoa_cod"] == pessoa_cod
+                and nf["valor_total"] == valor_alvo
+                and nf["data_emissao"][:10] == data_alvo
+            ):
+                informar(
+                    f"[PRE-CHECK] NF JA EXISTE: codigo={nf['codigo']} "
+                    f"serie={nf['serie']} valor={nf['valor_total']} "
+                    f"status={nf['status']}"
+                )
+                return True, None, nf["codigo"]
+
+        # ── Busca 2: numero + pessoa (sem data) ───────────────────
+        informar(
+            f"[PRE-CHECK] Busca ampla: numero={numero_nf} pessoa={pessoa_cod}"
+        )
+        resultados_amplos = self._consultar_nfs(
+            numero_nf=numero_nf,
+            pessoa_cod=pessoa_cod,
+        )
+        informar(
+            f"[PRE-CHECK] Busca ampla retornou "
+            f"{len(resultados_amplos)} resultado(s)"
+        )
+
+        series_encontradas = [
+            int(nf["serie"])
+            for nf in resultados_amplos
+            if nf["numero"] == str(numero_nf).strip()
+            and nf["pessoa_cod"] == pessoa_cod
+            and nf["serie"].isdigit()
+        ]
+
+        if not series_encontradas:
+            informar(
+                "[PRE-CHECK] Nenhuma NF previa encontrada; seguir normal"
+            )
+            return False, None, ""
+
+        maior_serie = max(series_encontradas)
+        serie_ajustada = str(maior_serie + 1)
+        informar(
+            f"[PRE-CHECK] Series encontradas={series_encontradas}; "
+            f"serie original={serie_atual}; "
+            f"serie ajustada={serie_ajustada}"
+        )
+        return False, serie_ajustada, ""
+
+
     def _clicar_incluir(self) -> str:
         """Clica no '+'. Retorna o token GUID da nova NF."""
         self._exigir_login()
@@ -1076,7 +1317,7 @@ class DealerNetRequests:
 
     # ── Selecao de Pessoa (Fornecedor) ──────────────────────
 
-    def _selecionar_pessoa(self, cnpj: str) -> str:
+    def _selecionar_pessoa(self, cnpj: str, referer: str = None) -> str:
         """
         Abre o popup de selecao de pessoa, pesquisa por CNPJ e retorna o codigo
         da pessoa encontrada.
@@ -1818,6 +2059,359 @@ class DealerNetRequests:
         self._nf_form_atual = _extrair_campos_formulario(pagina_nf)
         informar("Item confirmado")
 
+    # ------ ISS ---------
+    '''def _ajustar_iss_tributo(self, aliquota: str):
+        """Ajusta a aliquota do ISS no tributo do item (antes da confirmacao)."""
+        aliquota = str(aliquota or "").strip().replace(".", ",")
+        if not aliquota:
+            return
+
+        sdt = self.state.gx_state.get("vSDT_NOTAFISCAL") or {}
+        itens = sdt.get("Item") if isinstance(sdt, dict) else None
+        if not isinstance(itens, list) or not itens:
+            informar("ISS: item nao encontrado; pulando ajuste de aliquota")
+            return
+
+        item = itens[0]
+        tributo_iss = next(
+            (
+                t for t in (item.get("Tributo") or [])
+                if isinstance(t, dict)
+                and t.get("GrupoTributo_Codigo") == "ISS"
+            ),
+            None,
+        )
+        if not tributo_iss:
+            informar("ISS: tributo nao encontrado; pulando ajuste")
+            return
+
+        trib_cod = str(tributo_iss.get("NotaFiscalItemTributo_TributoCod") or "305")
+        item_cod = str(item.get("NotaFiscalItem_Codigo") or "1")
+
+        popup_path = (
+            f"/wp_nfitemtributo.aspx?NotaFiscal,UPD,{item_cod},{trib_cod},"
+            f"{self._nf_token},gxPopupLevel%3D0%3B"
+        )
+        referer = f"{self.base_url}{popup_path}"
+
+        informar(f"Ajustando aliquota ISS (tributo {trib_cod}) para {aliquota}%")
+        pagina = self._get_page(popup_path, referer=referer)
+        self.state.extrair_da_pagina(pagina)
+
+        form = _extrair_campos_formulario(pagina)
+        aliquota_fmt = aliquota
+        if "," in aliquota_fmt:
+            inteiro, _, dec = aliquota_fmt.partition(",")
+            aliquota_fmt = f"{inteiro},{dec.ljust(4, '0')[:4]}"
+        else:
+            aliquota_fmt = f"{aliquota_fmt},0000"
+        form["vNOTAFISCALITEMTRIBUTO_PERCALIQUOTA"] = aliquota_fmt
+
+        self._ajax_post(
+            popup_path,
+            form_data=dict(form),
+            state_overrides=dict(form),
+            event_name="EVNOTAFISCALITEMTRIBUTO_PERCALIQUOTA.ISVALID.",
+            referer=referer,
+        )
+        self._ajax_post(                                # ← BLOCO NOVO
+            popup_path,
+            form_data=dict(form),
+            state_overrides=dict(form),
+            event_name="EVNOTAFISCALITEMTRIBUTO_VALORST.ISVALID.",
+            referer=referer,
+        )
+        self._ajax_post(
+            popup_path,
+            form_data=dict(form),
+            state_overrides=dict(form),
+            event_name="E'CONFIRMAR'.",
+            referer=referer,
+        )
+
+        item_path = f"/wp_nfitem.aspx?NotaFiscal,{item_cod},{self._nf_token},UPD"
+        self._get_page(item_path, referer=referer)
+
+        nf_path = f"/wp_notafiscal.aspx?NotaFiscal,INS,{self._nf_token}"
+        pagina_nf = self._get_page(nf_path, referer=referer)
+        self.state.extrair_da_pagina(pagina_nf)
+        self._nf_form_atual = _extrair_campos_formulario(pagina_nf)
+        informar(f"ISS ajustado: {aliquota}%")'''
+
+    def _ajustar_iss_tributo(self, aliquota: str):
+        """Ajusta a aliquota do ISS no tributo do item (antes da confirmacao)."""
+        aliquota = str(aliquota or "").strip().replace(".", ",")
+        if not aliquota:
+            return
+
+        sdt = self.state.gx_state.get("vSDT_NOTAFISCAL") or {}
+        itens = sdt.get("Item") if isinstance(sdt, dict) else None
+        if not isinstance(itens, list) or not itens:
+            informar("ISS: item nao encontrado; pulando ajuste de aliquota")
+            return
+
+        item = itens[0]
+        tributo_iss = next(
+            (
+                t for t in (item.get("Tributo") or [])
+                if isinstance(t, dict)
+                and t.get("GrupoTributo_Codigo") == "ISS"
+            ),
+            None,
+        )
+        if not tributo_iss:
+            informar("ISS: tributo nao encontrado; pulando ajuste")
+            return
+
+        trib_cod = str(
+            tributo_iss.get("NotaFiscalItemTributo_TributoCod") or "305"
+        )
+        item_cod = str(item.get("NotaFiscalItem_Codigo") or "1")
+
+        popup_path = (
+            f"/wp_nfitemtributo.aspx?NotaFiscal,UPD,{item_cod},{trib_cod},"
+            f"{self._nf_token},gxPopupLevel%3D0%3B"
+        )
+        item_referer = (
+            f"{self.base_url}/wp_nfitem.aspx?NotaFiscal,{item_cod},"
+            f"{self._nf_token},INS"
+        )
+
+        informar(f"Ajustando aliquota ISS (tributo {trib_cod}) para {aliquota}%")
+
+        # ▼▼▼ AQUI ESTAVA O BUG: o referer era o proprio popup ▼▼▼
+        pagina = self._get_page(popup_path, referer=item_referer)
+        self.state.extrair_da_pagina(pagina)
+
+        pasta_debug = (
+            Path(__file__).resolve().parent.parent / "debug_dealernet_requests"
+        )
+        pasta_debug.mkdir(exist_ok=True)
+        (pasta_debug / "iss_00_popup_html.html").write_text(
+            pagina, encoding="utf-8"
+        )
+
+        form = _extrair_campos_formulario(pagina)
+        aliquota_fmt = aliquota
+        if "," in aliquota_fmt:
+            inteiro, _, dec = aliquota_fmt.partition(",")
+            aliquota_fmt = f"{inteiro},{dec.ljust(4, '0')[:4]}"
+        else:
+            aliquota_fmt = f"{aliquota_fmt},0000"
+
+        percentual_old_servidor = form.get(
+            "vNOTAFISCALITEMTRIBUTO_PERCALIQUOTAOLD", ""
+        )
+        form["vNOTAFISCALITEMTRIBUTO_PERCALIQUOTA"] = aliquota_fmt
+
+        (pasta_debug / "iss_01_antes_isvalid.json").write_text(
+            json.dumps(
+                {
+                    "aliquota_solicitada": aliquota,
+                    "aliquota_formatada": aliquota_fmt,
+                    "percentual_old_servidor": percentual_old_servidor,
+                    "valor_antigo": form.get(
+                        "vNOTAFISCALITEMTRIBUTO_VALOR"
+                    ),
+                    "base_antiga": form.get(
+                        "vNOTAFISCALITEMTRIBUTO_VALORBASE"
+                    ),
+                    "form_enviado": dict(form),
+                },
+                ensure_ascii=False,
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+
+        # 1) PERCALIQUOTA.ISVALID.
+        resposta_calc = self._ajax_post(
+            popup_path,
+            form_data=dict(form),
+            state_overrides=dict(form),
+            event_name="EVNOTAFISCALITEMTRIBUTO_PERCALIQUOTA.ISVALID.",
+            referer=item_referer,
+        )
+        (pasta_debug / "iss_02a_resposta_bruta.txt").write_text(
+            resposta_calc, encoding="utf-8"
+        )
+        # ▼ O SERVIDOR RESPONDE COM HTML DE FORMULARIO, NAO JSON ▼
+        campos_calc = _extrair_campos_formulario(resposta_calc)
+        campos_calc.pop("GXState", None)
+        (pasta_debug / "iss_02b_campos_calc.json").write_text(
+            json.dumps(campos_calc, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        # Aplica no form tudo que o servidor recalculou (inclui OLD ja atualizado)
+        for chave, valor in campos_calc.items():
+            if valor is None:
+                continue
+            form[chave] = str(valor)
+        self._atualizar_form_iss(form)
+        (pasta_debug / "iss_02_pos_percaliquota.json").write_text(
+            json.dumps(
+                {
+                    "valor_recalculado": form.get(
+                        "vNOTAFISCALITEMTRIBUTO_VALOR"
+                    ),
+                    "base_recalculada": form.get(
+                        "vNOTAFISCALITEMTRIBUTO_VALORBASE"
+                    ),
+                    "percentual_no_form": form.get(
+                        "vNOTAFISCALITEMTRIBUTO_PERCALIQUOTA"
+                    ),
+                    "gxstate_percentual": self.state.gx_state.get(
+                        "vNOTAFISCALITEMTRIBUTO_PERCALIQUOTA"
+                    ),
+                    "gxstate_valor": self.state.gx_state.get(
+                        "vNOTAFISCALITEMTRIBUTO_VALOR"
+                    ),
+                },
+                ensure_ascii=False,
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+
+        # 2) PERCAGREGACAOST.ISVALID.
+        self._ajax_post(
+            popup_path,
+            form_data=dict(form),
+            state_overrides=dict(form),
+            event_name="EVNOTAFISCALITEMTRIBUTO_PERCAGREGACAOST.ISVALID.",
+            referer=item_referer,
+        )
+        self._atualizar_form_iss(form)
+
+        # 3) VALORST.ISVALID.
+        self._ajax_post(
+            popup_path,
+            form_data=dict(form),
+            state_overrides=dict(form),
+            event_name="EVNOTAFISCALITEMTRIBUTO_VALORST.ISVALID.",
+            referer=item_referer,
+        )
+        self._atualizar_form_iss(form)
+        (pasta_debug / "iss_03_pos_valorst.json").write_text(
+            json.dumps(
+                {
+                    "valor_no_form": form.get(
+                        "vNOTAFISCALITEMTRIBUTO_VALOR"
+                    ),
+                    "percentual_no_form": form.get(
+                        "vNOTAFISCALITEMTRIBUTO_PERCALIQUOTA"
+                    ),
+                    "form_enviado": dict(form),
+                },
+                ensure_ascii=False,
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+
+        # PAUSA PARA VOCE CONFERIR O iss_03 ANTES DE CONFIRMAR
+        input(
+            "Confira iss_03_pos_valorst.json e pressione ENTER "
+            "para CONFIRMAR o ISS..."
+        )
+
+        # 4) CONFIRMAR
+        self._ajax_post(
+            popup_path,
+            form_data=dict(form),
+            state_overrides=dict(form),
+            event_name="E'CONFIRMAR'.",
+            referer=item_referer,
+        )
+        (pasta_debug / "iss_04_pos_confirmar.json").write_text(
+            json.dumps(
+                {
+                    "gxstate_pos_confirmar": {
+                        k: v
+                        for k, v in self.state.gx_state.items()
+                        if "NOTAFISCALITEMTRIBUTO" in k.upper()
+                        or "TRIBUTO" in k.upper()
+                    },
+                },
+                ensure_ascii=False,
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+
+        item_path = (
+            f"/wp_nfitem.aspx?NotaFiscal,{item_cod},{self._nf_token},UPD"
+        )
+        self._get_page(item_path, referer=item_referer)
+
+        nf_path = f"/wp_notafiscal.aspx?NotaFiscal,INS,{self._nf_token}"
+        pagina_nf = self._get_page(nf_path, referer=item_referer)
+        self.state.extrair_da_pagina(pagina_nf)
+        self._nf_form_atual = _extrair_campos_formulario(pagina_nf)
+        informar(f"ISS ajustado: {aliquota}%")
+
+    def _atualizar_form_iss(self, form: dict) -> None:
+        """Copia de volta no form os campos do tributo que o servidor recalculou."""
+        estado = self.state.gx_state or {}
+        prefixos = (
+            "vNOTAFISCALITEMTRIBUTO_",
+            "vSITUACAOTRIBUTARIA_",
+            "vVALORBASEST",
+            "vPERCICMS",
+            "vVALORICMS",
+            "vVALORBASECALCULOEFET",
+            "vPERCICMSEFET",
+            "vVALORICMSEFETV",
+            "vPERCREDUCAOBASEEFET",
+        )
+        for chave, valor in estado.items():
+            if not any(str(chave).startswith(p) for p in prefixos):
+                continue
+            if valor is None or valor == "":
+                continue
+            if chave in form:
+                form[chave] = str(valor)
+
+
+    def _extrair_campos_tributo_da_resposta(self, resposta: str) -> dict:
+        """Extrai campos vNOTAFISCALITEMTRIBUTO_* da resposta AJAX,
+        independente do formato (GXState, gxValues, gxHiddens ou regex).
+        """
+        campos: dict[str, str] = {}
+        texto = resposta.replace('\\"', '"').replace("\\/", "/")
+
+        # 1) Regex no texto cru pega qualquer "chave":"valor"
+        padrao = re.compile(
+            r'"(vNOTAFISCALITEMTRIBUTO_[A-Z0-9_]+)"\s*:\s*'
+            r'("?)([^",}\\\]]*)\2'
+        )
+        for m in padrao.finditer(texto):
+            chave, _, valor = m.groups()
+            campos[chave] = valor.strip()
+
+        # 2) Fallback estruturado
+        if not campos:
+            try:
+                data = json.loads(resposta)
+            except json.JSONDecodeError:
+                return campos
+
+            def coletar(obj):
+                if isinstance(obj, dict):
+                    for k, v in obj.items():
+                        if str(k).startswith("vNOTAFISCALITEMTRIBUTO_"):
+                            campos[str(k)] = str(v)
+                        elif isinstance(v, (dict, list)):
+                            coletar(v)
+                elif isinstance(obj, list):
+                    for item in obj:
+                        coletar(item)
+
+            coletar(data)
+
+        return campos
+
+
     # ── Parcelas ──────────────────────────────────────────────
 
     def _abrir_parcelas(self, pessoa_cod: str = ""):
@@ -2475,7 +3069,7 @@ class DealerNetRequests:
                     "vEMPRESA_CODIGO_MPAGE": "0",
                     # "vNOTAFISCALRATEIODEP_EMPRESACOD": rateio["Empresa"],
                     "vNOTAFISCALRATEIODEP_DEPARTAMENTOCOD": rateio["Departamento"],
-                    "vCONTAGERENCIAL_CODIGO": conta_gerencial,
+                    # "vCONTAGERENCIAL_CODIGO": conta_gerencial,
                     "vNOTAFISCALRATEIODEP_PERCENTUAL": percentual_br,
                     "vNOTAFISCALRATEIODEP_VALOR": rateio["Valor"],
                     # "vNOTAFISCALRATEIODEP_VALOROLD": rateio["Valor"],
@@ -2503,6 +3097,12 @@ class DealerNetRequests:
             )
             self.state.extrair_da_pagina(pagina_pai)
             self._rateios_grid_snapshot = self._extrair_rateios_do_grid(self.state.gx_state)
+            self._rateios_grid_snapshot = self._extrair_rateios_do_grid(self.state.gx_state)
+            for dep, conta, val in self._rateios_grid_snapshot:
+                if dep == rateio["Departamento"] and val == rateio["Valor"]:
+                    rateio["ContaGerencial"] = conta
+                    break
+            self._rateio_form = _extrair_campos_formulario(pagina_pai)
             self._rateio_form = _extrair_campos_formulario(pagina_pai)
             self._rateio_item_path = ""
             self._rateio_item_form = {}
@@ -2960,6 +3560,7 @@ class DealerNetRequests:
         rateios: list[dict] | None = None,
         gravar: bool = False,
         empresa_dealernet: str = "",
+        aliquota_iss: str = "",
     ) -> ResultadoLancamentoNF:
         """
         Fluxo completo de insercao de NF via requests.
@@ -2998,6 +3599,37 @@ class DealerNetRequests:
                 )
             self.configurar_empresa(codigo_dealernet)
             self._abrir_tela_nf_consulta()
+
+            # ── ETAPA NOVA: pre-check antes do lancamento ─────────
+            ja_existe, serie_ajustada, codigo_existente = (
+                self._verificar_nf_existente(
+                    numero_nf=numero_nf,
+                    cnpj_fornecedor=cnpj_fornecedor,
+                    valor_total=valor_total,
+                    data_emissao=data_emissao,
+                    serie_atual=serie,
+                )
+            )
+            if ja_existe:
+                informar(
+                    f"[PRE-CHECK] NF {numero_nf} ja lancada no DealerNet. "
+                    f"Codigo: {codigo_existente}"
+                )
+                return ResultadoLancamentoNF(
+                    sucesso=True,
+                    codigo_nf=codigo_existente,
+                    numero_titulo="Lançada anteriormente",
+                    gravado=True,
+                )
+            if serie_ajustada:
+                informar(
+                    f"[PRE-CHECK] Ajustando serie de {serie} "
+                    f"para {serie_ajustada}"
+                )
+                input()
+                serie = serie_ajustada
+            # ── ETAPA NOVA: pre-check antes do lancamento ─────────^
+
             self._clicar_incluir()
             self._preencher_capa(
                 numero_nf=numero_nf,
@@ -3044,6 +3676,14 @@ class DealerNetRequests:
                     valor_total=valor_total,
                     # conta_gerencial=conta_gerencial,
                 )
+
+            if aliquota_iss:
+                self._ajustar_iss_tributo(aliquota_iss)
+
+            print('iss aqui')
+            input()
+            input()
+            input()
 
             if not gravar:
                 informar(
@@ -3113,8 +3753,27 @@ class DealerNetRequests:
 
         # 1) Popula a grid no servidor com o filtro
         popup_referer = f"{self.base_url}{popup_path}"
-        evento_refresh = "EREFRESH."   # tente EENTER. / EVCONTAGERENCIAL_IDENTIFICADOR.ISVALID. se falhar
-        self._ajax_post(
+        evento_refresh = "EREFRESH."   
+        '''self._ajax_post(
+            popup_path,
+            form_data={
+                "vCONTAGERENCIAL_IDENTIFICADOR": identificador,
+                "vCONTAGERENCIAL_DESCRICAO": "",
+                "vCONTAGERENCIAL_TIPO": "",
+            },
+            event_name=evento_refresh,
+            state_overrides={
+                "GXH_vCONTAGERENCIAL_IDENTIFICADOR": identificador,
+                "GXH_vCONTAGERENCIAL_DESCRICAO": "",
+                "GXH_vCONTAGERENCIAL_TIPO": "",
+                "vCONTAGERENCIAL_CODIGO": "0",
+                "vPGMNAME": "SEL_ContaGerencial",
+                "A1984ContaGerencial_Ativo": "true",
+                "sCallerURL": f"{self.base_url}/wp_notafiscal.aspx?NotaFiscal,INS,{self._nf_token}",
+            },
+            referer=popup_referer,
+        )'''
+        resposta_refresh = self._ajax_post(
             popup_path,
             form_data={
                 "vCONTAGERENCIAL_IDENTIFICADOR": identificador,
@@ -3134,7 +3793,46 @@ class DealerNetRequests:
             referer=popup_referer,
         )
 
-        # 2) Dispara o EENTER.0001
+        #2 Descobre a linha que casa com o identificador na grid do EREFRESH.
+        # GridContainerDataV tem o formato:
+        #   [[link, codigo, identificador, descricao, tipo], ...]
+        sufixo_linha = "0001"
+        codigo_linha = ""
+        descricao_linha = ""
+        tipo_linha = ""
+
+        gcdv = (self.state.gx_state or {}).get("GridContainerDataV", "")
+        linhas: list = []
+        if gcdv:
+            try:
+                parsed = json.loads(gcdv) if isinstance(gcdv, str) else gcdv
+                if isinstance(parsed, list):
+                    linhas = parsed
+            except (json.JSONDecodeError, TypeError):
+                linhas = []
+
+        for linha in linhas:
+            if not isinstance(linha, list) or len(linha) < 5:
+                continue
+            if str(linha[2]).strip() == identificador:
+                codigo_linha = str(linha[1]).strip()
+                descricao_linha = str(linha[3]).strip()
+                tipo_linha = str(linha[4]).strip()
+                break
+
+        if not codigo_linha:
+            pasta_debug = (
+                Path(__file__).resolve().parent.parent
+                / "debug_dealernet_requests"
+            )
+            pasta_debug.mkdir(exist_ok=True)
+            evidencia = pasta_debug / "sel_contagerencial_grid.txt"
+            evidencia.write_text(resposta_refresh, encoding="utf-8")
+            raise RuntimeError(
+                f"Conta gerencial {identificador} nao apareceu na grid. "
+                f"Resposta salva em {evidencia}"
+            )
+
         resposta = self._ajax_post(
             popup_path,
             form_data={
@@ -3142,7 +3840,7 @@ class DealerNetRequests:
                 "vCONTAGERENCIAL_DESCRICAO": "",
                 "vCONTAGERENCIAL_TIPO": "",
             },
-            event_name="EENTER.0001",
+            event_name=f"EENTER.{sufixo_linha}",
             state_overrides={
                 "GXH_vCONTAGERENCIAL_IDENTIFICADOR": identificador,
                 "GXH_vCONTAGERENCIAL_DESCRICAO": "",
@@ -3151,13 +3849,12 @@ class DealerNetRequests:
                 "vPGMNAME": "SEL_ContaGerencial",
                 "sCallerURL": f"{self.base_url}/wp_notafiscal.aspx?NotaFiscal,INS,{self._nf_token}",
                 "A1984ContaGerencial_Ativo": "true",
-                # preencha com o que foi populado pela busca:
-                "vLINKSELECTION_0001": "/Resources/WorkWithPlusTheme/selectRow.gif",
-                "CONTAGERENCIAL_CODIGO_0001": "177",          # ← do grid
-                "CONTAGERENCIAL_IDENTIFICADOR_0001": identificador,
-                "CONTAGERENCIAL_DESCRICAO_0001": "",
-                "CONTAGERENCIAL_TIPO_0001": "D",
-                "GRID_ROW": "0001",
+                f"vLINKSELECTION_{sufixo_linha}": "/Resources/WorkWithPlusTheme/selectRow.gif",
+                f"CONTAGERENCIAL_CODIGO_{sufixo_linha}": codigo_linha,
+                f"CONTAGERENCIAL_IDENTIFICADOR_{sufixo_linha}": identificador,
+                f"CONTAGERENCIAL_DESCRICAO_{sufixo_linha}": descricao_linha,
+                f"CONTAGERENCIAL_TIPO_{sufixo_linha}": tipo_linha,
+                "GRID_ROW": sufixo_linha,
             },
             referer=popup_referer,
         )

@@ -11,7 +11,8 @@ try {
     # }
 
     Write-Output "### Iniciando execucao ###"
-    python .\main.py  --central --gravar  @args
+    # python .\main.py  --gravar --limite 1 @args
+    python .\main.py --central --gravar  @args
     $codigoSaida = $LASTEXITCODE
 
     Write-Output "### Instalando dependencias ###"
