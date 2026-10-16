@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="Windows-1252"?><NFSe xmlns="http://www.sped.fazenda.gov.br/nfse" versao="1.01"><infNFSe Id="NFS50006091217623084000112000000001782826092359247340"><xLocEmi>AMAMBAI</xLocEmi><xLocPrestacao>AMAMBAI</xLocPrestacao><nNFSe>17828</nNFSe><cLocIncid>5000609</cLocIncid><xLocIncid>AMAMBAI</xLocIncid><xTribNac>Hospedagem em hot?is, hotelaria mar?tima e cong?neres (o valor da alimenta??o e gorjeta, quando inclu?do no pre?o da di?ria, fica sujeito ao Imposto Sobre Servi?os).</xTribNac><verAplic>1.8.3-SNAPSHOT</verAplic><ambGer>1</ambGer><tpEmis>2</tpEmis><cStat>100</cStat><dhProc>2026-09-26T15:42:23-03:00</dhProc><nDFSe>990256</nDFSe><emit><CNPJ>17623084000112</CNPJ><IM>33950694</IM><xNome>FISTAROL &amp; COATTI LTDA</xNome><xFant>ROYAL PARK HOTEL</xFant><enderNac><xLgr>NICOLAU OTANO</xLgr><nro>1542</nro><xBairro>MANVAILER</xBairro><cMun>5000609</cMun><UF>MS</UF><CEP>79990130</CEP></enderNac></emit><valores><vCalcDR>0.00</vCalcDR><vBC>752.00</vBC><pAliqAplic>4.19</pAliqAplic><vISSQN>31.51</vISSQN><vTotalRet>0.00</vTotalRet><vLiq>752.00</vLiq></valores><DPS versao="1.01"><infDPS Id="DPS500060921762308400011200003000000000017828"><tpAmb>1</tpAmb><dhEmi>2026-09-26T15:42:23-03:00</dhEmi><verAplic>3.11.1</verAplic><serie>3</serie><nDPS>17828</nDPS><dCompet>2026-09-26</dCompet><tpEmit>1</tpEmit><cLocEmi>5000609</cLocEmi><prest><CNPJ>17623084000112</CNPJ><IM>33950694</IM><regTrib><opSimpNac>3</opSimpNac><regApTribSN>1</regApTribSN><regEspTrib>0</regEspTrib></regTrib></prest><toma><CNPJ>02199684000390</CNPJ><xNome>DOURAMOTORS VEICULOS LTDA</xNome><end><endNac><cMun>5006606</cMun><CEP>79006000</CEP></endNac><xLgr>RODOVIA BR 463</xLgr><nro>2595</nro><xCpl>KM 05</xCpl><xBairro>JARDIM MARAMBAIA</xBairro></end></toma><serv><locPrest><cLocPrestacao>5000609</cLocPrestacao></locPrest><cServ><cTribNac>090101</cTribNac><xDescServ><![CDATA[HOSPEDAGEM
+
+DADOS DA RESERVA:
+Reserva N?: 61014
+Per?odo: 23/09/26 at? 26/09/26
+Quantidade de di?rias: 3
+Acomoda??o: 1 CAMA CASAL / 1 SOLTEIRO
+Classe: FAMILIAR
+Tarifa: 26.4.1.1.INDIVIDUAL_TARIFA_NET
+Valor da di?ria: R$ 249,00
+
+RELA??O DE H?SPEDES:
+- GIOVANE SGUBE DELBANE
+
+Consumo de Frigobar (Agua Mineral 500ml) R$ 5,00]]></xDescServ></cServ><infoCompl><xInfComp><![CDATA[DADOS BANC?RIOS - BANCO SICREDI Banco: 748 - Banco Cooperativo Sicredi S.A. Ag?ncia: 0903 Conta: 49401-5 PIX (CNPJ): 17.623.084/0001-12 Vencimento: 03/10/2026]]></xInfComp></infoCompl></serv><valores><vServPrest><vServ>752.00</vServ></vServPrest><trib><tribMun><tribISSQN>1</tribISSQN><tpRetISSQN>1</tpRetISSQN></tribMun><tribFed><piscofins><CST>00</CST><vBCPisCofins>0.00</vBCPisCofins><pAliqPis>0.00</pAliqPis><pAliqCofins>0.00</pAliqCofins><vPis>0.00</vPis></piscofins></tribFed><totTrib><vTotTrib><vTotTribFed>0.00</vTotTribFed><vTotTribEst>0.00</vTotTribEst><vTotTribMun>0.00</vTotTribMun></vTotTrib></totTrib></trib></valores></infDPS><Signature xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/><SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1"/><Reference URI="#DPS500060921762308400011200003000000000017828"><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/><Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/></Transforms><DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/><DigestValue>maYow5wLLh2wKpWQ9ur7YF7N7Vs=</DigestValue></Reference></SignedInfo><SignatureValue>Cjd+nhF0PXvNjjIf5TXyewgcNGTpK8UStOFCjtfYGQlfpnoRIp1xwG8HcxIRdatxBwmPzQ0s4au68xg/mNeAmPVcmMg5vThCGzNDz815n+qMFiNMcxXOkA70P9IcojDc5Ml4BE0xJL2ZIVotsO9OMrWNO9cDqj3eV6izBZRZ5wOpKJizw/5ex4JYR+tCI6PM8MOsUPb4zGhAuY9cs5EgIwXu0QZxP3wYuymGKVxXZFHR+rZHfMTWDN04yi31bYQzczk1NwyjgK8mPtdNzoTlTaVbDpYam2sPvMoYA7qfkYgV3EA8VJDQtIVCxaWfwi+W2fZOlBkHf22QSkhrsSvyfQ==</SignatureValue><KeyInfo><X509Data><X509Certificate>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</X509Certificate></X509Data></KeyInfo></Signature></DPS></infNFSe><Signature xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/><SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1"/><Reference URI="#NFS50006091217623084000112000000001782826092359247340"><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/><Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/></Transforms><DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/><DigestValue>KLr2TMAnWC6gvckxNs4KaDL6XnQ=</DigestValue></Reference></SignedInfo><SignatureValue>A6K+myZQn/+HlcbbAQbYQsiGKbcVCedk4b2o5z63pq2af3Pa8wYHqyHiAg7r/5+gMh/4wLpPvwSJ&#13;
+XFc8ysJb11rpLknaljByLkU/DB+Y+o7D5Ce2GrKWTrJWYMkT3bPUy1pEVDtfENPqA/mKDORxViFF&#13;
+T+aNDpemXHvKyeiV2F246BwWP+2TE4pv176sLchWdwXecw6sCVhUz/dpd3KhlLXwntG9CFxA8t0T&#13;
+kOMWlSmINyhFURjHebmJ8pHU2V1SDXbpnCEmvKUwi6Gi6sEdRhpxl7YSAGMNliucIBQAiTkoDrWS&#13;
+CMrugWoht5J2jKSLbFAuHdR+2pTXh8XQT7vb1g==</SignatureValue><KeyInfo><X509Data><X509Certificate>MIIHXDCCBUSgAwIBAgIJAKl2/Nureak+MA0GCSqGSIb3DQEBCwUAMF0xCzAJBgNVBAYTAkJSMRMw&#13;
+EQYDVQQKDApJQ1AtQnJhc2lsMRgwFgYDVQQLDA9BQyBESUdJVEFMIE1BSVMxHzAdBgNVBAMMFkFD&#13;
+IERJR0lUQUwgTVVMVElQTEEgRzEwHhcNMjUxMjI5MTk0MzE1WhcNMjYxMjI5MTk0MzE1WjCB2jEL&#13;
+MAkGA1UEBhMCQlIxEzARBgNVBAoMCklDUC1CcmFzaWwxCzAJBgNVBAgMAk1TMRAwDgYDVQQHDAdB&#13;
+TUFNQkFJMR8wHQYDVQQLDBZBQyBESUdJVEFMIE1VTFRJUExBIEcxMRcwFQYDVQQLDA4yMjQyODAy&#13;
+NjAwMDE3ODETMBEGA1UECwwKcHJlc2VuY2lhbDEaMBgGA1UECwwRQ2VydGlmaWNhZG8gUEogQTEx&#13;
+LDAqBgNVBAMMI01VTklDSVBJTyBERSBBTUFNQkFJOjAzNTY4NDMzMDAwMTM2MIIBIjANBgkqhkiG&#13;
+9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuHAZWs9WcO/Y009lWS2whZSyBGopstHPKPcZmUBI2/U0FtEq&#13;
+OkTAsyhObpcDGubY+d/eF4BLn/75/r7HJnxJ6iKu85CqxcP3l5SVPrRehdXSd6sXUdYFHzfwuL1F&#13;
+T/hZvNcP0ALam9g9KyUL5JiSAP+da38y8IeLGPio+R11LSuWnAlR4UDsku876axmR4YgvVNltW6G&#13;
+4ZFcPZZm8Rc0XshW9glsU2jUy8oUpYamrtTV/jvXIzhr1R81dWosHfbKd93V142yxZVHSK705roc&#13;
+L+tdtAJbGy5npnowPcwB3T+ugHrAy3QYfc7J7yYqf3Zz0mSPslNo40J8wgHeuofwTQIDAQABo4IC&#13;
+nzCCApswgbUGA1UdEQSBrTCBqqA4BgVgTAEDBKAvBC0yODEyMTk2NDQ2ODU2ODg5OTY4MDAwMDAw&#13;
+MDAwMDAwMDAwMDAwMDAwMDAwMDCgIgYFYEwBAwKgGQQXU0VSR0lPIERJT1pFQklPIEJBUkJPU0Gg&#13;
+GQYFYEwBAwOgEAQOMDM1Njg0MzMwMDAxMzagFwYFYEwBAwegDgQMMDAwMDAwMDAwMDAwgRZHT1Yu&#13;
+QlJBU0lMQEhPVE1BSUwuQ09NMAkGA1UdEwQCMAAwHwYDVR0jBBgwFoAUbImlth5CgYXvHRrr16cn&#13;
+UzTg0AgwYwYDVR0gBFwwWjBYBgZgTAECAWwwTjBMBggrBgEFBQcCARZAaHR0cDovL3JlcG9zaXRv&#13;
+cmlvLmFjZGlnaXRhbC5jb20uYnIvZG9jcy9hYy1kaWdpdGFsLW11bHRpcGxhLnBkZjCBoAYDVR0f&#13;
+BIGYMIGVMEigRqBEhkJodHRwOi8vcmVwb3NpdG9yaW8uYWNkaWdpdGFsLmNvbS5ici9sY3IvYWMt&#13;
+ZGlnaXRhbC1tdWx0aXBsYS1nMS5jcmwwSaBHoEWGQ2h0dHA6Ly9yZXBvc2l0b3JpbzIuYWNkaWdp&#13;
+dGFsLmNvbS5ici9sY3IvYWMtZGlnaXRhbC1tdWx0aXBsYS1nMS5jcmwwDgYDVR0PAQH/BAQDAgXg&#13;
+MB0GA1UdJQQWMBQGCCsGAQUFBwMCBggrBgEFBQcDBDAdBgNVHQ4EFgQU3rA8FylxiXtpBB8C0D1c&#13;
+fXobXagwXwYIKwYBBQUHAQEEUzBRME8GCCsGAQUFBzAChkNodHRwOi8vcmVwb3NpdG9yaW8uYWNk&#13;
+aWdpdGFsLmNvbS5ici9jZXJ0L2FjLWRpZ2l0YWwtbXVsdGlwbGEtZzEucDdiMA0GCSqGSIb3DQEB&#13;
+CwUAA4ICAQAT3GvOLabA6urAeURTVMJsMcUaDXGIi0laR3LmRG66R6ypjO2VqKbTizvI0yFXEpZA&#13;
+Qkivm0XOyIRWdqCFbREHqPjN+iQjvVRE6lFvaCg6YwaeD5At+xMZQL5sx56KFR77bGTIg35phGnZ&#13;
+Q/Xobp9H0d/yfqCjAuBVYjJXhqwKCOVk9Yr/I2UiD7a3sqi8Ja4mqhjcgn9H+7swPHCacQ6qyit4&#13;
+w87SQOHe8gJvhnfKLis6vGVYN4j+2znmtImWFSdd/5kKt8W7AK7tCskUNiAwF4Ef3xLawzUaAocq&#13;
+aEXZt9vl4WNq9MwEBKhUA+kvxshUI1c+x0wC5cbpoXx9R6LF4vdXFvT+/RTGChkGC5JrWo1PWbOK&#13;
+SadpKbNBGnh/JZdz4gMOk0bbqyyNC1int4aUh3w1P/+zNZ8q4HVg9oczlHHGaAh6IxzgpQGMPT3I&#13;
+v9AJ7u+hItJ4/0a5uob90pTDr2jcTp4own2AFGpw0oZRwuyXE80w0rJl6i9pIFMiEm8sLi6oLJdL&#13;
+vjlhaaw1EHAtbY1Epa5vIMWyoeFjL32rbIs0zUrBiy5mNwWT3Zi6q4gasL04m/+qDdErT/mOtqJM&#13;
+0+RZ7a2h8uf/zJvMQ+xdzdw6+FtQN8Mw2UJKaQqaqwjJC1Ub8LrgZXRI6Z0xYBbSieIbL8aIkXFv&#13;
+DUhZhAJfBQ==</X509Certificate></X509Data></KeyInfo></Signature></NFSe>

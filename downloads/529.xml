@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="Windows-1252"?>
+<NFSe versao="1.01" xmlns="http://www.sped.fazenda.gov.br/nfse" xmlns:ns2="http://www.w3.org/2000/09/xmldsig#">
+    <infNFSe Id="NFS50024071233993900000136000000000052926096521347414">
+        <xLocEmi>Caarap?</xLocEmi>
+        <xLocPrestacao>Bodoquena</xLocPrestacao>
+        <nNFSe>529</nNFSe>
+        <cLocIncid>5002407</cLocIncid>
+        <xLocIncid>Caarap?</xLocIncid>
+        <xTribNac>Agenciamento de not?cias.</xTribNac>
+        <xNBS>Servi?os de ag?ncias de not?cias para jornais e peri?dicos</xNBS>
+        <verAplic>1.1.0</verAplic>
+        <ambGer>1</ambGer>
+        <tpEmis>2</tpEmis>
+        <cStat>100</cStat>
+        <dhProc>2026-09-23T18:17:20-03:00</dhProc>
+        <nDFSe>529</nDFSe>
+        <emit>
+            <CNPJ>33993900000136</CNPJ>
+            <IM>5014</IM>
+            <xNome>B DA S CALLEGARI COMUNICA?AO</xNome>
+            <enderNac>
+                <xLgr>AV BARAO DE RIO BRANCO</xLgr>
+                <nro>49</nro>
+                <xBairro>CENTRO MUNICIPIO</xBairro>
+                <cMun>5002407</cMun>
+                <UF>MS</UF>
+                <CEP>79940000</CEP>
+           </enderNac>
+            <fone>67992278171</fone>
+       </emit>
+        <valores>
+            <vBC>465.60</vBC>
+            <pAliqAplic>2.41</pAliqAplic>
+            <vISSQN>11.22</vISSQN>
+            <vTotalRet>0.00</vTotalRet>
+            <vLiq>465.60</vLiq>
+       </valores>
+        <DPS versao="1.01">
+            <infDPS Id="DPS500240723399390000013600001000000000000529">
+                <tpAmb>1</tpAmb>
+                <dhEmi>2026-09-23T18:17:20-03:00</dhEmi>
+                <verAplic>1.1.0</verAplic>
+                <serie>1</serie>
+                <nDPS>529</nDPS>
+                <dCompet>2026-09-23</dCompet>
+                <tpEmit>1</tpEmit>
+                <cLocEmi>5002407</cLocEmi>
+                <prest>
+                    <CNPJ>33993900000136</CNPJ>
+                    <IM>5014</IM>
+                    <fone>67992278171</fone>
+                    <regTrib>
+                        <opSimpNac>3</opSimpNac>
+                        <regApTribSN>1</regApTribSN>
+                        <regEspTrib>0</regEspTrib>
+                   </regTrib>
+               </prest>
+                <toma>
+                    <CNPJ>03621547000364</CNPJ>
+                    <xNome>GOLDEN MOTORS VE?CULOS LTDA</xNome>
+                    <end>
+                        <endNac>
+                            <cMun>5003702</cMun>
+                            <CEP>79830001</CEP>
+                       </endNac>
+                        <xLgr>MARCELINO PIRES</xLgr>
+                        <nro>4523</nro>
+                        <xBairro>Centro</xBairro>
+                   </end>
+                    <fone>6734246717</fone>
+                    <email>CONTABILIDADE@GRUPOSALDANHAMOREIRA.COM.BR</email>
+               </toma>
+                <serv>
+                    <locPrest>
+                        <cLocPrestacao>5002159</cLocPrestacao>
+                   </locPrest>
+                    <cServ>
+                        <cTribNac>100701</cTribNac>
+                        <xDescServ>Divulgacao em Bodoquena FM, confome PI de autorizacao 9.</xDescServ>
+                        <cNBS>117041000</cNBS>
+                        <cIntContrib>1260</cIntContrib>
+                   </cServ>
+                    <infoCompl>
+                        <xInfComp>Optante pelo Simples Nacional.</xInfComp>
+                   </infoCompl>
+               </serv>
+                <valores>
+                    <vServPrest>
+                        <vServ>465.60</vServ>
+                   </vServPrest>
+                    <trib>
+                        <tribMun>
+                            <tribISSQN>1</tribISSQN>
+                            <tpRetISSQN>1</tpRetISSQN>
+                       </tribMun>
+                        <totTrib>
+                            <pTotTrib>
+                                <pTotTribFed>13.45</pTotTribFed>
+                                <pTotTribEst>0.00</pTotTribEst>
+                                <pTotTribMun>5.00</pTotTribMun>
+                           </pTotTrib>
+                       </totTrib>
+                   </trib>
+               </valores>
+           </infDPS>
+       </DPS>
+   </infNFSe>
+<Signature xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/><SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1"/><Reference URI="#NFS50024071233993900000136000000000052926096521347414"><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/><Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/></Transforms><DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/><DigestValue>D3vwTX6IST91ntohDn8qabeOmhE=</DigestValue></Reference></SignedInfo><SignatureValue>ckzYguR+Jb9+fgVuotoOa8WjMSAm2KRGt/gFC5I0YK0nvQgfqxVmhEOlTnzIMX+7b8lc0QPqKNDk&#xd;
+ibwG1JzCmC38PyUzFmpeRhwPXTWusSy6iO+l9NpV2H5JsIUSYTMR3D1uHz/wdW0s6Nm0Bxuxr/AZ&#xd;
+/rFFY7aLKwmd0bkBmbybeDyh73CKFBXxdeiDV4LMg2eyzCG3J9M2hlBK4gtMRdzx1izybKuaRZEN&#xd;
+V9ZOCO2pkoOdrcWrBvG90IItw9uuBAqQbwS4sNnKgqqOcKKkhA5EjSJdw0W+eEkDwczgewkJJPAs&#xd;
+r/9nkOOhvF1BejxxOeSE8kf8iMwXw6hIlxEWnw==</SignatureValue><KeyInfo><X509Data><X509Certificate>MIIHPzCCBSegAwIBAgIIGg4lEiNG4aAwDQYJKoZIhvcNAQELBQAwWTELMAkGA1UEBhMCQlIxEzAR&#xd;
+BgNVBAoTCklDUC1CcmFzaWwxFTATBgNVBAsTDEFDIFNPTFVUSSB2NTEeMBwGA1UEAxMVQUMgU09M&#xd;
+VVRJIE11bHRpcGxhIHY1MB4XDTI1MTIyMzE1MTMwMFoXDTI2MTIyMzE1MTMwMFowgeIxCzAJBgNV&#xd;
+BAYTAkJSMRMwEQYDVQQKEwpJQ1AtQnJhc2lsMQswCQYDVQQIEwJNUzEQMA4GA1UEBxMHQ2FhcmFw&#xd;
+bzEeMBwGA1UECxMVQUMgU09MVVRJIE11bHRpcGxhIHY1MRcwFQYDVQQLEw4zNTc4Mjg4MzAwMDEx&#xd;
+MzEcMBoGA1UECxMTQ2VydGlmaWNhZG8gRGlnaXRhbDEaMBgGA1UECxMRQ2VydGlmaWNhZG8gUEog&#xd;
+QTExLDAqBgNVBAMTI01VTklDSVBJTyBERSBDQUFSQVBPOjAzMTU1OTAwMDAwMTA0MIIBIjANBgkq&#xd;
+hkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvZREfKrn0lpq4wHRrGJ5ourB2WCPfF1Z2bmKT8L/o8+5&#xd;
+Y51pNWV0vWbjvSfibMviAs+WmiXF9Dl5FyrK4rDOzbElLr3x+todWyuoDB69eKjYgNKsxpE8UUhb&#xd;
+XwLg8OCkUmmaUvmuCOfmaxwUtzigbRbLH8D+WGI2wROyY8zW77zkfIB/OmaMF4hfZ89HzUZGgY0t&#xd;
+I4XFB1/lUJF60sGQexNFT4Dt0TFf/9uOrTi3dA5KA8JMrgjEhydi6o3Smu1tQWppzWoaiAi/zYxE&#xd;
+cmHYE5EPNJBeE5mUD7OSbS0c5BCxGPhuMUoqfPpdO9rTdTAqjnD68Qw30A1uPa63vE/kwQIDAQAB&#xd;
+o4ICfzCCAnswCQYDVR0TBAIwADAfBgNVHSMEGDAWgBTFUu0lgAnfnILIn0fG3bRfMd25sTBUBggr&#xd;
+BgEFBQcBAQRIMEYwRAYIKwYBBQUHMAKGOGh0dHA6Ly9jY2QuYWNzb2x1dGkuY29tLmJyL2xjci9h&#xd;
+Yy1zb2x1dGktbXVsdGlwbGEtdjUucDdiMIG6BgNVHREEgbIwga+BHW1hcmlhbHVyZGVzcG9ydHVn&#xd;
+YWxAZ21haWwuY29toCAGBWBMAQMCoBcTFU1BUklBIExVUkRFUyBQT1JUVUdBTKAZBgVgTAEDA6AQ&#xd;
+Ew4wMzE1NTkwMDAwMDEwNKA4BgVgTAEDBKAvEy0yMTA0MTk2ODM2NjUwMTAyMTcyMDAwMDAwMDAw&#xd;
+MDAwMDAwMDAwMDAwMDAwMDCgFwYFYEwBAwegDhMMMDAwMDAwMDAwMDAwMF0GA1UdIARWMFQwUgYG&#xd;
+YEwBAgEmMEgwRgYIKwYBBQUHAgEWOmh0dHA6Ly9jY2QuYWNzb2x1dGkuY29tLmJyL2RvY3MvZHBj&#xd;
+LWFjLXNvbHV0aS1tdWx0aXBsYS5wZGYwHQYDVR0lBBYwFAYIKwYBBQUHAwIGCCsGAQUFBwMEMIGM&#xd;
+BgNVHR8EgYQwgYEwPqA8oDqGOGh0dHA6Ly9jY2QuYWNzb2x1dGkuY29tLmJyL2xjci9hYy1zb2x1&#xd;
+dGktbXVsdGlwbGEtdjUuY3JsMD+gPaA7hjlodHRwOi8vY2NkMi5hY3NvbHV0aS5jb20uYnIvbGNy&#xd;
+L2FjLXNvbHV0aS1tdWx0aXBsYS12NS5jcmwwHQYDVR0OBBYEFGur6uU35PnWweBGbe1m6zujxp6I&#xd;
+MA4GA1UdDwEB/wQEAwIF4DANBgkqhkiG9w0BAQsFAAOCAgEAQpWDqU/Lk4A8SCTz9gbZZN4rKffC&#xd;
+/QCJtygmo7deHb463IwdY/aGyQ6NiLmvlpS1T5qQMF0eCEPYFwtcpawKkZQXxpWesM1I5+yaSt3T&#xd;
+c90S+A2mR8OIqy1ITMVs8rBQYSgL9HDfS3t1HIgWyBMba392k3kF2hrquZlZ8t7HKu+IR9RtcL3J&#xd;
+kbfAtz1KmNk/1ghO+hSOhh35YQ9JESdFdk1SPLPQIORXWXUMTLWqqqFaLX5UyRGyeVJBXCkchmJb&#xd;
+qc4D+eYjYwYFIjVA0TBmSCeq2n/PP8ccv1icwZP5gWj3MyqHM6L1jS6Ls3XjMpvtD5VVmAfDZg8C&#xd;
+k8PFLGPlgMTcORXHcXZo55oonXh8NyyhuNM9TLG8P/HFKOoNx7j+sAvTfnqStxTGOaMKoZ2akJod&#xd;
+kI7rauqzYe76YBYTOGFZyHzFnFwpVkFxtH4bTkoBG3+lmYdCu7LIbtliFiT8m7+GzevFPo1fjnCo&#xd;
+AlCAxgttUZZu1f9Ky85ivdA+mB8WGheXcy4cElO9p/lKY+NelnAoRhsbNzGXJM5bXt9ZmeHKN9tD&#xd;
+cbpJPc+3knWlK41wYvWJaHkz/2MBznkVcAEPm4ImgmqEzPACPC1eHTD1nDaYksSCt0xavWxMWNpn&#xd;
+2EBCeWPMDJJAIM9/9GeULGIzJtrqN/oILJPJGVp7RfkFdCw=</X509Certificate></X509Data></KeyInfo></Signature></NFSe>

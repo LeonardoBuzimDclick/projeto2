@@ -210,15 +210,16 @@ class ClientePegasus:
         """Consulta XML no Pegasus preenchendo os campos conforme o processo:
         - Emissão de / Emissão Até = Data_emissao_nf
         - Filtro no docto = Num_nf"""
-        print(data_emissao_nf)
-        input()
+        # print(data_emissao_nf)
+        #input()
 
         if not data_emissao_nf:
             data_emissao_nf = datetime.now().strftime("%Y-%m-%d")
+        
         data_emissao_pegasus = _formatar_data_filtro(data_emissao_nf)
 
         data_inicial_pegasus = (
-            datetime.strptime(data_emissao_nf, "%Y-%m-%d") - relativedelta(days=30)
+            datetime.strptime(data_emissao_pegasus, "%Y-%m-%d") - relativedelta(days=30)
         ).strftime("%Y-%m-%d")
         informar(f"Consultando XML da NF {num_nf} no Pegasus (emissao: {data_emissao_pegasus} inicial: {data_inicial_pegasus})...")
 
@@ -307,14 +308,14 @@ class ClientePegasus:
                 log_erro(f"NF {dados_xml.numero_nota} sem chave de acesso; XML nao baixado")
             print(f'caminho xml {caminho_xml}')
 
-            print(f'DADOS DO XML1: {dados_xml}')
+            # print(f'DADOS DO XML1: {dados_xml}')
             xml = LerXML(str(caminho_xml))
             if xml.tipo == "nfse":
                 dados = xml.encontrar_dados_xml_nfse()
             else:
                 dados = xml.encontrar_dados_xml()
-            print(f'dados_xml {dados}')
-            # input()
+            # print(f'dados_xml {dados}')
+            # #input()
 
             def _to_decimal(valor) -> Decimal:
                 try:
@@ -330,7 +331,7 @@ class ClientePegasus:
             dados_xml.valor_iss = _to_decimal(dados.get("valor_iss", "0"))
             dados_xml.aliquota_iss = dados["aliquota"]
             dados_xml.xml_bruto = dados
-            print(f'DADOS DO XML2 {dados_xml}')
+            print(f'DADOS DO XML {dados_xml}')
 
             return dados_xml
 

@@ -517,7 +517,7 @@ class ClientePegasus:
         resultado = DadosXML()
 
         print('extrair dados grid')
-        input()
+        #input()
 
         for item in dados:
             if not isinstance(item, dict):

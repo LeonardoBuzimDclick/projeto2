@@ -94,13 +94,13 @@ def _criar_session():
 
 def _get(s, url, impersonate=True, **kwargs):
     if _IMPERSONATE_AVAILABLE and impersonate:
-        return s.get(url, impersonate="chrome120", **kwargs)
+        return s.get(url, impersonate="chrome120", **kwargs, timeout=90)
     return s.get(url, **kwargs)
 
 
 def _post(s, url, impersonate=True, **kwargs):
     if _IMPERSONATE_AVAILABLE and impersonate:
-        return s.post(url, impersonate="chrome120", **kwargs)
+        return s.post(url, impersonate="chrome120", **kwargs, timeout=90)
     return s.post(url, **kwargs)
 
 
@@ -1195,7 +1195,7 @@ class DealerNetRequests:
             f"[PRE-CHECK] Busca exata retornou "
             f"{len(resultados_exatos)} resultado(s)"
         )
-        input()
+        #input()
 
         valor_alvo = _formatar_valor_dealernet(valor_total)
         data_alvo = data_fmt
@@ -2310,10 +2310,10 @@ class DealerNetRequests:
         )
 
         # PAUSA PARA VOCE CONFERIR O iss_03 ANTES DE CONFIRMAR
-        input(
+        '''input(
             "Confira iss_03_pos_valorst.json e pressione ENTER "
             "para CONFIRMAR o ISS..."
-        )
+        )'''
 
         # 4) CONFIRMAR
         self._ajax_post(
@@ -3235,7 +3235,7 @@ class DealerNetRequests:
             
             encontrados_lista = self._rateios_grid_snapshot or self._extrair_rateios_do_grid(estado)
             print(f'encontrados_lista {encontrados_lista}')
-            # input()
+            # #input()
 
             if not encontrados_lista:
                 # Fallback: grid vazio, tenta SDT como antes
@@ -3626,7 +3626,7 @@ class DealerNetRequests:
                     f"[PRE-CHECK] Ajustando serie de {serie} "
                     f"para {serie_ajustada}"
                 )
-                input()
+                #input()
                 serie = serie_ajustada
             # ── ETAPA NOVA: pre-check antes do lancamento ─────────^
 
@@ -3680,10 +3680,10 @@ class DealerNetRequests:
             if aliquota_iss:
                 self._ajustar_iss_tributo(aliquota_iss)
 
-            print('iss aqui')
-            input()
-            input()
-            input()
+            # print('iss aqui')
+            #input()
+            #input()
+            #input()
 
             if not gravar:
                 informar(

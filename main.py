@@ -11,7 +11,7 @@ import re
 import sys
 import traceback
 import unicodedata
-from datetime import datetime
+from datetime import datetime, date
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any
@@ -55,7 +55,7 @@ from src.extrator_xml import LerXML
 import runner
 
 NOME_BOT = "RPA - Lancamento NFS - Saldanha Moreira"
-
+DATA_CORTE_FORCAR_SUCESSO = "2026-10-15"
 
 def _objetos_central(valor: Any):
     """Percorre os formatos de payload aceitos pelo webhook do Holmes."""
@@ -127,7 +127,7 @@ def _extrair_contexto_central(item: dict[str, Any]) -> tuple[str, str]:
             if chave in aliases_processo and not processo_id:
                 processo_id = str(objeto.get("value") or "").strip()
             # print('caminho ')
-            # input()
+            # #input()
 
     if not tarefa_id and not processo_id:
         for objeto in _objetos_central(item):
@@ -136,7 +136,7 @@ def _extrair_contexto_central(item: dict[str, Any]) -> tuple[str, str]:
                 processo_id = candidato
                 tarefa_id = _tarefa_id_alternativo(processo_id)
                 # print(processo_id)
-                # input()
+                # #input()
                 break
     
     if not tarefa_id or not processo_id:
@@ -161,8 +161,8 @@ def _tarefa_id_alternativo(process_id):
             atividade.get("status") == "opened"
             and atividade.get("name") == nome_tarefa
         ):
-            print(atividade["id"])
-            input()
+            # print(atividade["id"])
+            #input()
             return atividade["id"]
 
     # raise RuntimeError(
@@ -801,14 +801,14 @@ def _processar_tarefa(
             )
         acao_sucesso = obter("holmes", "acao_sucesso", "Flow_sucesso")
         if propriedades:
-            print('paralisado antes de finalizar')
-            input()
-            input()
+            # print('paralisado antes de finalizar')
+            #input()
+            #input()
             tomar_acao_tarefa(tarefa.id, acao_sucesso, propriedades)
         else:
-            print('paralisado antes de finalizar 2')
-            input()
-            input()
+            # print('paralisado antes de finalizar 2')
+            #input()
+            #input()
             completar_tarefa(
                 tarefa.id,
                 acao_sucesso,
@@ -845,18 +845,72 @@ def _processar_tarefa(
     except Exception as exc:
         codigo, _, mensagem = tratar_excecao(exc, tarefa.id)
         log_erro(f"Falha na tarefa {tarefa.id}: {mensagem}")
+        ## PROCESSOS ANTIGOS
+        # Processo antigo? Descobre olhando "Data da Solicitacao" (dd/mm/aaaa)
+        data_solic = str(
+            _propriedade(
+                tarefa,
+                "Data da Solicitação",
+                "Data da Solicitacao",
+                "Data Solicitacao",
+            )
+        ).strip()[:10]
+        forcar_sucesso = False
+        try:
+            dia, mes, ano = data_solic.split("/")
+            forcar_sucesso = (
+                f"{ano}-{mes}-{dia}" < DATA_CORTE_FORCAR_SUCESSO
+            )
+        except ValueError:
+            pass
+
         if gravar:
-            print('erro aqui, paralisado antes de avançar')
-            input()
-            input()
+            # print('erro aqui, paralisado antes de avançar')
+            #input()
+            #input()
             try:
-                assumir_tarefa(tarefa_id)
+                assumir_tarefa(tarefa.id)
             except Exception as exc:
                 debug(f"Nao foi possivel assumir tarefa Holmes: {exc}")
-            try:
-                _atualizar_holmes_erro(tarefa.id, codigo, mensagem)
-            except Exception as erro_holmes:
-                log_erro(f"Falha ao atualizar Holmes: {erro_holmes}")
+            
+            ## PROCESSOS ANTIGOS
+            if forcar_sucesso:
+                informar(
+                    f"Processo antigo ({data_solic}); forcando sucesso no "
+                    f"Holmes. Erro real: {mensagem[:200]}"
+                )
+                try:
+                    tomar_acao_tarefa(
+                        tarefa.id,
+                        obter("holmes", "acao_sucesso", "Flow_sucesso"),
+                        [
+                            {
+                                "id": obter(
+                                    "holmes",
+                                    "id_campo_controle_dealernet",
+                                    None,
+                                ),
+                                "value": "Sucesso forcado",
+                            },
+                            {
+                                "id": obter(
+                                    "holmes",
+                                    "id_campo_numero_titulo",
+                                    None,
+                                ),
+                                "value": mensagem[:1000],
+                            },
+                        ],
+                    )
+                except Exception as erro_holmes:
+                    log_erro(
+                        f"Falha ao forcar sucesso no Holmes: {erro_holmes}"
+                    )
+            else:
+                try:
+                    _atualizar_holmes_erro(tarefa.id, codigo, mensagem)
+                except Exception as erro_holmes:
+                    log_erro(f"Falha ao atualizar Holmes: {erro_holmes}")
         dados_registro.update(
             {
                 "status": (
@@ -956,7 +1010,7 @@ def _processar_fila_central(
                 continue
 
             # print(item)
-            # input()
+            # #input()
             tarefa_id, processo_id = _extrair_contexto_central(item)
             informar(f'Processo {processo_id} - TAREFA {tarefa_id}')
             if not tarefa_id and processo_id:
@@ -1152,7 +1206,8 @@ def executar(args: argparse.Namespace) -> int:
     if erro_critico:
         return 1
     if erros_central:
-        return 2
+        # return 2 ###SAIDA COM ERRO POR STATUS DE PROCESSO
+        return 0
     if not args.gravar and relatorio.total_excecoes:
         return 3
     return 0
