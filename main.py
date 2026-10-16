@@ -911,6 +911,24 @@ def _processar_tarefa(
                     _atualizar_holmes_erro(tarefa.id, codigo, mensagem)
                 except Exception as erro_holmes:
                     log_erro(f"Falha ao atualizar Holmes: {erro_holmes}")
+
+        if forcar_sucesso:
+            dados_registro.update(
+                {"status": STATUS_SUCESSO, "motivo": f"Sucesso forcado: {mensagem}"}
+            )
+            _registrar_resultado(
+                relatorio,
+                dados_registro,
+                "Sucesso forcado",
+                mensagem,
+                gravar=gravar,
+            )
+            return {
+                "ok": True,
+                "status": "concluido_forcado",
+                "mensagem": f"Sucesso forcado: {mensagem[:200]}",
+            }
+        
         dados_registro.update(
             {
                 "status": (
