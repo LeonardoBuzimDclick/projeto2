@@ -857,10 +857,12 @@ def _processar_tarefa(
         ).strip()[:10]
         forcar_sucesso = False
         try:
-            dia, mes, ano = data_solic.split("/")
-            forcar_sucesso = (
-                f"{ano}-{mes}-{dia}" < DATA_CORTE_FORCAR_SUCESSO
-            )
+            if "/" in data_solic:
+                dia, mes, ano = data_solic.split("/")
+                data_iso = f"{ano}-{mes}-{dia}"
+            else:
+                data_iso = data_solic
+            forcar_sucesso = data_iso < DATA_CORTE_FORCAR_SUCESSO
         except ValueError:
             pass
 
