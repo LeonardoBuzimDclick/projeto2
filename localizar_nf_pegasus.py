@@ -266,7 +266,7 @@ def main() -> int:
         if encontrada:
             dados_nf = encontrar_baixar_xml(encontrada.numero_nota, encontrada.cnpj_fornecedor)
 
-            # print(dados_nf)
+            print(dados_nf)
             # #input()
 
             resultado = {

@@ -210,7 +210,7 @@ class ClientePegasus:
         """Consulta XML no Pegasus preenchendo os campos conforme o processo:
         - Emissão de / Emissão Até = Data_emissao_nf
         - Filtro no docto = Num_nf"""
-        # print(data_emissao_nf)
+        informar(data_emissao_nf)
         #input()
 
         if not data_emissao_nf:
@@ -221,7 +221,7 @@ class ClientePegasus:
         data_inicial_pegasus = (
             datetime.strptime(data_emissao_pegasus, "%Y-%m-%d") - relativedelta(days=30)
         ).strftime("%Y-%m-%d")
-        informar(f"Consultando XML da NF {num_nf} no Pegasus (emissao: {data_emissao_pegasus} inicial: {data_inicial_pegasus})...")
+        informar(f"Consultando XML da NF {num_nf} no Pegasus (emissao: {data_emissao_pegasus} inicial: {data_emissao_pegasus})...")
 
         tipo_documento = str(
             # tipo_documento or obter("pegasus", "tipo_documento", "55")
@@ -261,7 +261,11 @@ class ClientePegasus:
 
             resp = self._cliente.post(
                 f"{self._base_url}/workflow/ajax/clickFiltrar.php?tipoFiltro=P",
-                data={"doc": "", "camposFiltro": json.dumps(campos_filtro)},
+                data={
+                    "doc": "",
+                    "camposFiltro": json.dumps(campos_filtro),
+                    "gridMontadoSig": f"{tipo_documento}|0|P|0",
+                },
                 headers={
                     "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
                     "Referer": pagina_filtro,
@@ -271,8 +275,17 @@ class ClientePegasus:
             )
             resp.raise_for_status()
 
+            from pathlib import Path
+            _dbg = Path("debug_pegasus")
+            _dbg.mkdir(exist_ok=True)
+            (_dbg / f"clickFiltrar_{num_nf or 'todas'}.html").write_text(
+                resp.text, encoding="utf-8"
+            )
+
+            # input()
             
             dados_grid = self._extrair_dados_js(resp.text)
+            dados_xml = DadosXML()
             if dados_grid:
                 dados_xml = self._extrair_dados_grid(
                     dados_grid, num_nf, valor_holmes
@@ -280,10 +293,14 @@ class ClientePegasus:
                 if dados_xml.erros:
                     raise RuntimeError(f"TE01: NF {num_nf} nao encontrada no Pegasus")
             else:
-                dados_xml.erros.append(f"TE01: NF {num_nf} nao encontrada no Pegasus")
-                raise f"NF {num_nf} nao encontrada no Pegasus"
+                # Grade vazia com filtro por número = nota não encontrada
+                log_erro(f"Pegasus devolveu vazio para NF {num_nf}. Resposta: {resp.text}")
+                raise RuntimeError(f"TE01: NF {num_nf} nao encontrada no Pegasus")
+            
             #print(dados_grid)
             print(dados_xml)
+            # print('achou')
+            # input()
 
             caminho_xml = None
             if dados_xml.chave_nfe:
@@ -331,7 +348,7 @@ class ClientePegasus:
             dados_xml.valor_iss = _to_decimal(dados.get("valor_iss", "0"))
             dados_xml.aliquota_iss = dados["aliquota"]
             dados_xml.xml_bruto = dados
-            print(f'DADOS DO XML {dados_xml}')
+            informar(f'DADOS DO XML {dados_xml}')
 
             return dados_xml
 
@@ -456,6 +473,7 @@ class ClientePegasus:
             tipo_documento=tipo_documento,
         )
         informar(consulta)
+        # input()
         itens = self._extrair_dados_js(consulta.xml_bruto) or []
         if caminho_evidencia:
             diretorio = Path(caminho_evidencia)

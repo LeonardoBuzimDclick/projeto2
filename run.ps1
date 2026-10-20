@@ -11,7 +11,7 @@ try {
     # }
 
     Write-Output "### Iniciando execucao ###"
-    # python .\main.py  --gravar --limite 1 @args
+    # python $PSScriptRoot\main.py  --gravar --limite 1 @args
     python $PSScriptRoot\main.py --central --gravar  @args
     $codigoSaida = $LASTEXITCODE
 

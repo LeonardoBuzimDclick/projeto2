@@ -93,14 +93,16 @@ def _criar_session():
 
 
 def _get(s, url, impersonate=True, **kwargs):
+    kwargs.setdefault("timeout", 90)
     if _IMPERSONATE_AVAILABLE and impersonate:
-        return s.get(url, impersonate="chrome120", **kwargs, timeout=90)
+        return s.get(url, impersonate="chrome120", **kwargs)
     return s.get(url, **kwargs)
 
 
 def _post(s, url, impersonate=True, **kwargs):
+    kwargs.setdefault("timeout", 90)
     if _IMPERSONATE_AVAILABLE and impersonate:
-        return s.post(url, impersonate="chrome120", **kwargs, timeout=90)
+        return s.post(url, impersonate="chrome120", **kwargs)
     return s.post(url, **kwargs)
 
 
@@ -765,7 +767,7 @@ class DealerNetRequests:
             self.login_url,
             impersonate=self._curl_cffi,
             allow_redirects=True,
-            timeout=30,
+            timeout=90,
         )
         _get(
             self.session,
@@ -773,7 +775,7 @@ class DealerNetRequests:
             impersonate=self._curl_cffi,
             headers={"Referer": self.login_url},
             allow_redirects=True,
-            timeout=30,
+            timeout=90,
         )
         loginaux_url = urljoin(self.base_url, "/LoginAux.aspx?Windows")
         pagina = _get(
@@ -782,7 +784,7 @@ class DealerNetRequests:
             impersonate=self._curl_cffi,
             headers={"Referer": urljoin(self.base_url, "/login.aspx")},
             allow_redirects=True,
-            timeout=30,
+            timeout=90,
         )
         pagina.raise_for_status()
         self.state.extrair_da_pagina(pagina.text)
@@ -849,7 +851,7 @@ class DealerNetRequests:
             data=dados,
             headers=headers,
             allow_redirects=True,
-            timeout=30,
+            timeout=90,
         )
         debug(f"Login tradicional: status={resp.status_code}, url={resp.url}")
         if "texto da imagem" in unescape(resp.text or "").lower():
@@ -877,7 +879,7 @@ class DealerNetRequests:
                     url,
                     impersonate=self._curl_cffi,
                     headers={"Referer": loginaux_url},
-                    timeout=30,
+                    timeout=90,
                 ).content,
             )
 
@@ -953,7 +955,7 @@ class DealerNetRequests:
                 data=dados_com_captcha,
                 headers=headers,
                 allow_redirects=True,
-                timeout=30,
+                timeout=90,
             )
             debug(
                 f"Login com CAPTCHA resolvido: "
@@ -1002,7 +1004,7 @@ class DealerNetRequests:
             impersonate=self._curl_cffi,
             headers={"Referer": urljoin(self.base_url, "/Portal/default.html")},
             allow_redirects=True,
-            timeout=30,
+            timeout=90,
         )
         if (
             pagina_protegida.status_code >= 400
@@ -3629,6 +3631,9 @@ class DealerNetRequests:
                 #input()
                 serie = serie_ajustada
             # ── ETAPA NOVA: pre-check antes do lancamento ─────────^
+
+            # print('logou')
+            # input()
 
             self._clicar_incluir()
             self._preencher_capa(

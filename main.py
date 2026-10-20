@@ -655,7 +655,7 @@ def _processar_tarefa(
 
     try:
         dados = _dados_da_tarefa(tarefa)
-        print(f'DADOS DO PROCESSOS {dados}')
+        informar(f'DADOS DO PROCESSO: {dados}')
         # dados_nf = recuperar_doc_process(dados["processo_id"])
         # print(f'DADOS DA NF/XML {dados_nf}')
 
@@ -802,13 +802,13 @@ def _processar_tarefa(
         acao_sucesso = obter("holmes", "acao_sucesso", "Flow_sucesso")
         if propriedades:
             # print('paralisado antes de finalizar')
-            #input()
-            #input()
+            # input()
+            # input()
             tomar_acao_tarefa(tarefa.id, acao_sucesso, propriedades)
         else:
             # print('paralisado antes de finalizar 2')
-            #input()
-            #input()
+            # input()
+            # input()
             completar_tarefa(
                 tarefa.id,
                 acao_sucesso,
@@ -824,7 +824,7 @@ def _processar_tarefa(
             }
         )
 
-        print(f'DADOS REGISTRO {dados_registro}')
+        informar(f'DADOS REGISTRO {dados_registro}')
 
         _registrar_resultado(
             relatorio,
@@ -868,8 +868,8 @@ def _processar_tarefa(
 
         if gravar:
             # print('erro aqui, paralisado antes de avançar')
-            #input()
-            #input()
+            # input()
+            # input()
             try:
                 assumir_tarefa(tarefa.id)
             except Exception as exc:
