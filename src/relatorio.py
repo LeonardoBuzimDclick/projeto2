@@ -14,8 +14,18 @@ from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from .config import obter
 from .logger import informar, debug, erro as log_erro, _ARQUIVO_LOG
 
+import json
+import os
+import re
+
+
 _DIR_RELATORIOS = Path(__file__).resolve().parent.parent / "relatorios"
 _DIR_RELATORIOS.mkdir(parents=True, exist_ok=True)
+
+_DIR_ACUMULADO = _DIR_RELATORIOS / "acumulado"
+_DIR_ENVIADOS = _DIR_ACUMULADO / "enviados"
+_DIR_ENVIADOS.mkdir(parents=True, exist_ok=True)
+
 
 
 class Relatorio:
@@ -36,6 +46,9 @@ class Relatorio:
         self.total_sucesso = 0
         self.total_duplicados = 0
         self.total_excecoes = 0
+
+        self.linhas: list[dict] = []
+        self.inicio = datetime.datetime.now()
 
     def _configurar_resumo(self):
         cabecalho = Font(bold=True, color="FFFFFF")
@@ -60,20 +73,41 @@ class Relatorio:
 
         colunas = [
             "NF", "CNPJ Fornecedor", "Fornecedor", "Valor Total",
-            "Status", "Código DealerNet", "Motivo", "Data/Hora",
+            "Status", "Código DealerNet",
+            "Empresa/Filial", "Processo Holmes",        # <-- ADICIONAR
+            "Motivo", "Data/Hora",
         ]
         for i, col in enumerate(colunas, 1):
             cell = self.ws_detalhe.cell(row=1, column=i, value=col)
             cell.font = cabecalho
             cell.fill = fundo
 
-        widths = [15, 20, 35, 15, 15, 20, 50, 20]
+        widths = [15, 20, 35, 15, 15, 20, 25, 28, 50, 20]
         for i, w in enumerate(widths, 1):
             self.ws_detalhe.column_dimensions[self._col_letter(i)].width = w
 
     @staticmethod
     def _col_letter(n: int) -> str:
         return chr(64 + n) if n <= 26 else "A" + chr(64 + n - 26)
+
+    def acumular_dia(self):
+        if not self.linhas:
+            return
+        
+        agora = self.inicio
+        # A janela de faturamento do relatorio comeca as 22h.
+        # Tudo processado depois das 22h pertence ao "dia seguinte" na contabilidade.
+        dia_ref = agora.date()
+        if agora.hour >= 22:
+            dia_ref += datetime.timedelta(days=1)
+            
+        arq = _DIR_ACUMULADO / f"{dia_ref:%Y-%m-%d}.jsonl"
+        texto = "".join(json.dumps(l, ensure_ascii=False) + "\n" for l in self.linhas)
+        with open(arq, "a", encoding="utf-8") as f:
+            f.write(texto)
+        informar(f"{len(self.linhas)} linha(s) acumulada(s) em {arq.name} (ref. dia {dia_ref})")
+
+
 
     def adicionar_resultado(
         self,
@@ -84,6 +118,9 @@ class Relatorio:
         status: str,
         codigo_dealernet: str = "",
         motivo: str = "",
+        data_hora: str = "",
+        empresa: str = "",
+        processo_holmes: str = "",
     ):
         self.total_processados += 1
         status_lower = status.lower()
@@ -95,11 +132,22 @@ class Relatorio:
         elif "erro" in status_lower or "exce" in status_lower:
             self.total_excecoes += 1
 
+        data_hora = data_hora or datetime.datetime.now().strftime("%d/%m/%Y %H:%M:%S")
+        
+        self.linhas.append(dict(
+            numero_nota=numero_nota, cnpj=cnpj, fornecedor=fornecedor, valor=valor,
+            status=status, codigo_dealernet=codigo_dealernet, motivo=motivo,
+            data_hora=data_hora,
+            empresa=empresa,                    # <-- ADICIONAR
+            processo_holmes=processo_holmes,    # <-- ADICIONAR
+        ))
         valores = [
             numero_nota, cnpj, fornecedor, valor,
-            status, codigo_dealernet, motivo,
-            datetime.datetime.now().strftime("%d/%m/%Y %H:%M:%S"),
+            status, codigo_dealernet,
+            empresa, processo_holmes,           # <-- ADICIONAR (antes de motivo)
+            motivo, data_hora,
         ]
+
         for i, v in enumerate(valores, 1):
             self.ws_detalhe.cell(row=self.linha_detalhe, column=i, value=v)
 
@@ -287,6 +335,78 @@ Robo RPA Fiscal"""
         informar(f"E-mail de inconsistencias enviado para {destinatarios}")
     except Exception as e:
         log_erro(f"Falha ao enviar e-mail de inconsistencias: {e}")
+
+
+def _enviar_email_diario(rel: "Relatorio", caminho: Path, periodo: str) -> bool:
+    try:
+        user = obter("email.enviar", "user", "")
+        password = obter("email.enviar", "password", "")
+        host = obter("email.enviar", "host", "smtp.gmail.com")
+        porta = int(obter("email.enviar", "porta", "587"))
+        destinatarios = obter("email.destinatarios", "sucesso", "")
+        if not all([user, password, destinatarios]):
+            informar("Configuracoes de e-mail ausentes, pulando envio")
+            return False
+
+        assunto = f"RPA - Lançamento de Notas Fiscais de Serviço - Relatório diário ({periodo})"
+        corpo = f"""Prezados,
+
+Segue o relatório consolidado do período {periodo}.
+
+Total de documentos processados com sucesso: {rel.total_sucesso}
+Total de documentos identificados em duplicidade: {rel.total_duplicados}
+Total de exceções registradas para análise manual: {rel.total_excecoes}
+Total geral: {rel.total_processados}
+
+Atenciosamente,
+Robô RPA Fiscal"""
+        msg = _criar_mensagem_email(assunto, corpo, destinatarios, [caminho])
+        with smtplib.SMTP(host, porta) as servidor:
+            servidor.starttls()
+            servidor.login(user, password)
+            servidor.send_message(msg)
+        informar(f"E-mail diario enviado para {destinatarios}")
+        return True
+    except Exception as e:
+        log_erro(f"Falha ao enviar e-mail diario: {e}")
+        return False
+
+
+def enviar_relatorio_diario(nome_bot: str) -> bool:
+    """Consolida os acumulados pendentes (hoje e dias anteriores) e envia um e-mail."""
+    hoje = f"{datetime.date.today():%Y-%m-%d}"
+    stamp = datetime.datetime.now().strftime("%H%M%S")
+
+    # "Reserva" os arquivos por rename: execucoes que gravarem durante o envio
+    # criam um .jsonl novo, que sera enviado no proximo disparo.
+    for p in _DIR_ACUMULADO.glob("*.jsonl"):
+        if p.stem <= hoje:
+            os.replace(p, p.with_name(f"{p.stem}_{stamp}.processando"))
+
+    arquivos = sorted(_DIR_ACUMULADO.glob("*.processando"))
+    if not arquivos:
+        informar("Relatorio diario: nada acumulado para enviar")
+        return True
+
+    rel = Relatorio(f"{nome_bot} - Consolidado")
+    for arq in arquivos:
+        for linha in arq.read_text(encoding="utf-8").splitlines():
+            if linha.strip():
+                rel.adicionar_resultado(**json.loads(linha))
+
+    inicio, fim = arquivos[0].stem[:10], arquivos[-1].stem[:10]
+    fmt = lambda d: datetime.datetime.strptime(d, "%Y-%m-%d")
+    ini = fmt(inicio) - datetime.timedelta(days=1)
+    fim_ = fmt(fim)
+    periodo = f"{ini:%d/%m/%Y} 22:01 a {fim_:%d/%m/%Y} 21:59"
+
+    caminho = rel.finalizar()
+    if not _enviar_email_diario(rel, caminho, periodo):
+        return False  # os .processando ficam e entram no proximo disparo
+
+    for arq in arquivos:
+        os.replace(arq, _DIR_ENVIADOS / arq.name)
+    return True
 
 
 @atexit.register

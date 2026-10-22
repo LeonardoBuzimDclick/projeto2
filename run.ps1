@@ -1,26 +1,30 @@
 $localAlterado = $false
 
 try {
-    Write-Output "### Iniciando RPA Lancamento NFS Saldanha Moreira ###"    Push-Location $PSScriptRoot -ErrorAction Stop
+    Write-Output "### Iniciando RPA Lancamento NFS Saldanha Moreira ###"
+    Push-Location $PSScriptRoot -ErrorAction Stop
     $localAlterado = $true
 
-    Write-Output "### Instalando dependencias do projeto ###"
-    # python -m pip install --disable-pip-version-check .
-    # if ($LASTEXITCODE -ne 0) {
-        # throw "Falha ao instalar dependencias. Codigo: $LASTEXITCODE"
-    # }
+    # --- Relatorio diario: a partir das 22h, uma vez por dia ---
+    $agora = Get-Date
+    $marcador = Join-Path $PSScriptRoot "relatorios\acumulado\ultimo_envio.txt"
+    $hojeStr = $agora.ToString("yyyy-MM-dd")
+    $ultimoEnvio = if (Test-Path $marcador) { (Get-Content $marcador -Raw).Trim() } else { "" }
+
+    if ($agora.Hour -ge 22 -and $ultimoEnvio -ne $hojeStr) {
+        Write-Output "### Disparando relatorio diario ###"
+        python $PSScriptRoot\main.py --relatorio-diario
+        if ($LASTEXITCODE -eq 0) {
+            Set-Content -Path $marcador -Value $hojeStr
+        }
+        Write-Output "### Relatorio diario finalizado com codigo '$LASTEXITCODE' ###"
+        return
+    }
 
     Write-Output "### Iniciando execucao ###"
+    python $PSScriptRoot\main.py --central --gravar @args
     # python $PSScriptRoot\main.py  --gravar --limite 1 @args
-    python $PSScriptRoot\main.py --central --gravar  @args
     $codigoSaida = $LASTEXITCODE
-
-    Write-Output "### Instalando dependencias ###"
-    # python -m pip install httpx requests curl_cffi openpyxl python-dotenv python-dateutil configparser 2>&1
-
-    Write-Output "### Iniciando execucao produtiva da fila da Central ###"
-    # python main.py --central --gravar @args
-    # python main.py --central @args
 
     Write-Output "### Execucao finalizada com codigo '$codigoSaida' ###"
     if ($codigoSaida -ne 0) {
@@ -36,6 +40,5 @@ finally {
     if ($localAlterado) {
         Pop-Location
     }
-
     Write-Output "### Finalizando script ###"
 }

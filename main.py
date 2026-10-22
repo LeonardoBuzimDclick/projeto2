@@ -50,6 +50,7 @@ from src.relatorio import (
     enviar_email_erro,
     enviar_email_inconsistencias,
     enviar_email_sucesso,
+    enviar_relatorio_diario,
 )
 from src.extrator_xml import LerXML
 import runner
@@ -139,10 +140,23 @@ def _extrair_contexto_central(item: dict[str, Any]) -> tuple[str, str]:
                 # #input()
                 break
     
-    if not tarefa_id or not processo_id:
-        return None, None
+    if not processo_id:
+        return "", ""
 
-    return tarefa_id, processo_id
+    return tarefa_id or "", processo_id
+
+
+def _tarefa_webhook_aberta(processo_id: str) -> str | None:
+    """ID da tarefa 'webhook | RPA' aberta agora, ou None se o processo esta em outra etapa."""
+    resposta = _get_cliente().get(f"/v1/processes/{processo_id}")
+    resposta.raise_for_status()
+    for atividade in resposta.json().get("current_activities", []):
+        if (
+            atividade.get("status") == "opened"
+            and atividade.get("name") == "webhook | RPA"
+        ):
+            return atividade["id"]
+    return None
 
 
 def _tarefa_id_alternativo(process_id):
@@ -418,6 +432,7 @@ def _dados_da_tarefa(tarefa: TarefaHolmes) -> dict[str, Any]:
                 "Data de Emissao",
                 "DATA_EMISSAO_HOLMES",
                 "Data de Emissão NF",
+                "Data da Solicitação",
                 padrao=datetime.now().strftime("%d/%m/%Y"),
             )
         ).strip(),
@@ -611,6 +626,8 @@ def _registrar_resultado(
         status=status_texto,
         codigo_dealernet=str(dados_registro.get("codigo_dealernet") or ""),
         motivo=motivo,
+        empresa=str(dados_registro.get("empresa") or ""),
+        processo_holmes=str(dados_registro.get("processo_holmes_id") or ""),
     )
 
 
@@ -628,12 +645,15 @@ def _atualizar_holmes_erro(
             mensagem,
             campo_motivo,
         )
+        return True
     elif acao == AcaoExcecao.CONCLUIR:
         completar_tarefa(
             tarefa_id,
             obter("holmes", "acao_sucesso", "Flow_sucesso"),
             mensagem,
         )
+    return False
+    
 
 
 def _processar_tarefa(
@@ -658,6 +678,11 @@ def _processar_tarefa(
         informar(f'DADOS DO PROCESSO: {dados}')
         # dados_nf = recuperar_doc_process(dados["processo_id"])
         # print(f'DADOS DA NF/XML {dados_nf}')
+        dados_registro["empresa"] = dados["empresa"]
+        dados_registro["valor_total"] = float(dados["valor_holmes"] or 0)
+        dados_registro["fornecedor_nome"] = _texto_propriedade(
+            _propriedade(tarefa, "Nome do Fornecedor", "Fornecedor")
+        )
 
         _validar_dados_holmes(dados)
         dados_registro["numero_nota"] = dados["numero_nf"]
@@ -715,6 +740,8 @@ def _processar_tarefa(
                     valor=str(xml.valor_total),
                     status="Duplicado",
                     motivo=mensagem,
+                    empresa=dados["empresa"],
+                    processo_holmes=tarefa.processo_id,
                 )
                 return {
                     "ok": True,
@@ -732,11 +759,12 @@ def _processar_tarefa(
 
         resultado = dealernet.inserir_nota_fiscal(
             numero_nf=xml.numero_nota,
-            serie=(
-                xml.serie
-                if str(xml.serie or "").strip() not in {"", "0"}
-                else obter("constantes", "serie_padrao", "13")
-            ),
+            serie="1",
+            # serie=(
+            #     xml.serie
+            #     if str(xml.serie or "").strip() not in {"", "0"}
+            #     else obter("constantes", "serie_padrao", "1")
+            # ),
             data_emissao=xml.data_emissao or dados["data_emissao"],
             data_lancamento=dados["data_lancamento"],
             cnpj_fornecedor=xml.cnpj_fornecedor,
@@ -866,6 +894,8 @@ def _processar_tarefa(
         except ValueError:
             pass
 
+        pendenciada = False
+
         if gravar:
             # print('erro aqui, paralisado antes de avançar')
             # input()
@@ -910,7 +940,7 @@ def _processar_tarefa(
                     )
             else:
                 try:
-                    _atualizar_holmes_erro(tarefa.id, codigo, mensagem)
+                    pendenciada = _atualizar_holmes_erro(tarefa.id, codigo, mensagem)
                 except Exception as erro_holmes:
                     log_erro(f"Falha ao atualizar Holmes: {erro_holmes}")
 
@@ -953,6 +983,7 @@ def _processar_tarefa(
             "status": "erro",
             "codigo": codigo.value,
             "mensagem": mensagem,
+            "pendenciada": pendenciada,
         }
 
 
@@ -1013,48 +1044,63 @@ def _processar_fila_central(
             "solicitacao(oes) disponivel(is)"
         )
 
-        if itens:
-            transaction = runner.create_transaction(
-                key="lancamento_nf_servicos",
-                label="Lancamento NFS Saldanha Moreira",
-                request_id=args.processo_id or args.tarefa_id or "",
-                status=runner.TransactionStatus.RUNNING,
-                total_items=len(itens),
-            )
-
-        for indice, item in enumerate(itens, start=1):
+        # Pré-processa: resolve tarefa_id/processo_id e separa so os validos
+        itens_validos = []
+        for item in itens:
             request_id = str(item.get("id") or "").strip()
             if not request_id:
                 resumo["ignoradas"] += 1
                 log_erro("Solicitacao da Central sem ID; ignorada")
                 continue
 
-            # print(item)
-            # #input()
             tarefa_id, processo_id = _extrair_contexto_central(item)
-            informar(f'Processo {processo_id} - TAREFA {tarefa_id}')
-            if not tarefa_id and processo_id:
-                tarefas_processo = consultar_tarefas_processo(
-                    processo_id,
-                    status="opened",
-                )
-                if tarefas_processo:
-                    tarefa_id = str(
-                        tarefas_processo[0].get("id")
-                        or tarefas_processo[0].get("task_id")
-                        or ""
-                    ).strip()
+            informar(f"Processo {processo_id} - TAREFA {tarefa_id}")
+            if processo_id:
+                try:
+                    tarefa_atual = _tarefa_webhook_aberta(processo_id)
+                except Exception as exc:
+                    log_erro(f"Processo {processo_id}: falha ao consultar etapa: {exc}")
+                    resumo["ignoradas"] += 1
+                    continue
+                if not tarefa_atual:
+                    informar(f"Processo {processo_id} fora da etapa webhook | RPA; aguardando retorno")
+                    resumo["ignoradas"] += 1
+                    continue
+                tarefa_id = tarefa_atual
 
             if not tarefa_id:
                 mensagem = (
                     "Payload da Central sem ID_TAREFA_HOLMES e sem uma "
                     "tarefa aberta resolvivel por ID_PROCESSO_HOLMES"
                 )
-                resumo["erros"] += 1
-                log_erro(f"[{indice}/{len(itens)}] {mensagem}")
+                resumo["ignoradas"] += 1
+                log_erro(f"Solicitacao {request_id}: {mensagem}")
                 if args.gravar:
                     central.alterar_status(request_id, "erro", mensagem)
                 continue
+
+            itens_validos.append(
+                {
+                    "request_id": request_id,
+                    "tarefa_id": tarefa_id,
+                    "processo_id": processo_id,
+                }
+            )
+
+        # Cria a transacao so com os itens que serao de fato processados
+        if itens_validos:
+            transaction = runner.create_transaction(
+                key="lancamento_nf_servicos",
+                label="Lancamento NFS Saldanha Moreira",
+                request_id=args.processo_id or args.tarefa_id or "",
+                status=runner.TransactionStatus.RUNNING,
+                total_items=len(itens_validos),
+            )
+
+        for indice, info in enumerate(itens_validos, start=1):
+            request_id = info["request_id"]
+            tarefa_id = info["tarefa_id"]
+            processo_id = info["processo_id"]
             
             #FILTRAR PROCESSO
             # id_busca = '6aa9a3f3c6b4889ded0f8d5a'
@@ -1075,6 +1121,16 @@ def _processar_fila_central(
                     log_erro(
                         f"Solicitacao {request_id} nao foi assumida: {exc}"
                     )
+                    # Avisa a transação que esse item falhou, para não ficar pendente
+                    if transaction:
+                        transaction.addItem(
+                            status=runner.TransactionItemStatus.ERROR,
+                            value={
+                                "processo": processo_id,
+                                "tarefa": tarefa_id,
+                            },
+                            message=f"Falha ao assumir na Central: {exc}",
+                        )
                     continue
 
             try:
@@ -1090,6 +1146,20 @@ def _processar_fila_central(
                     relatorio,
                     gravar=args.gravar,
                 )
+
+                if not resultado.get("ok", False) and resultado.get("pendenciada"):
+                    mensagem = str(resultado.get("mensagem") or "Pendenciada")[:1500]
+                    if args.gravar:
+                        central.alterar_status(request_id, "pendente", mensagem)
+                    if transaction:
+                        transaction.addItem(
+                            status=runner.TransactionItemStatus.ERROR,
+                            value={"processo": processo_id, "tarefa": tarefa_id},
+                            message=f"Pendenciada: {mensagem}",
+                        )
+                    resumo["erros"] += 1
+                    continue
+
                 if not resultado.get("ok", False):
                     raise RuntimeError(
                         str(
@@ -1122,13 +1192,13 @@ def _processar_fila_central(
                 resumo["concluidas"] += 1
                 estado = "concluida" if args.gravar else "validada sem gravar"
                 informar(
-                    f"[{indice}/{len(itens)}] Solicitacao "
+                    f"[{indice}/{len(itens_validos)}] Solicitacao "
                     f"{request_id} {estado}"
                 )
             except Exception as exc:
                 resumo["erros"] += 1
                 mensagem = str(exc)[:1500]
-                log_erro(f"[{indice}/{len(itens)}] {mensagem}")
+                log_erro(f"[{indice}/{len(itens_validos)}] {mensagem}")
                 if transaction:
                     transaction.addItem(
                         status=runner.TransactionItemStatus.ERROR,
@@ -1196,7 +1266,12 @@ def executar(args: argparse.Namespace) -> int:
         dealernet.fechar()
         try:
             caminho = relatorio.finalizar()
-            if args.gravar or args.enviar_email:
+            teve_problema = bool(erro_critico or relatorio.total_excecoes)
+
+            if args.gravar:
+                relatorio.acumular_dia()  # tudo entra no consolidado do dia
+
+            if teve_problema or args.enviar_email:
                 enviar_email_sucesso(
                     relatorio.total_sucesso,
                     relatorio.total_duplicados,
@@ -1204,11 +1279,10 @@ def executar(args: argparse.Namespace) -> int:
                     caminho,
                 )
                 if relatorio.total_excecoes:
-                    enviar_email_inconsistencias(
-                        relatorio.total_excecoes, caminho
-                    )
+                    enviar_email_inconsistencias(relatorio.total_excecoes, caminho)
                 if erro_critico:
                     enviar_email_erro(str(erro_critico))
+
         except Exception as exc:
             log_erro(f"Falha ao finalizar relatorio/e-mail: {exc}")
         if transaction:
@@ -1273,6 +1347,11 @@ def _argumentos() -> argparse.Namespace:
         action="store_true",
         help="envia relatorio mesmo no modo de validacao",
     )
+    parser.add_argument(
+        "--relatorio-diario",
+        action="store_true",
+        help="envia o relatorio consolidado do dia e encerra",
+    )
     args = parser.parse_args()
     if not args.central and not args.tarefa_id and not args.processo_id:
         args.central = True
@@ -1292,7 +1371,11 @@ def _argumentos() -> argparse.Namespace:
 
 
 def main() -> int:
-    return executar(_argumentos())
+    args = _argumentos()
+    if args.relatorio_diario:
+        enviar_relatorio_diario(NOME_BOT)
+        return 0
+    return executar(args)
 
 
 if __name__ == "__main__":

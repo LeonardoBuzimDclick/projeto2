@@ -71,12 +71,14 @@ class ClientePegasus:
     def login(self, nome_empresa) -> bool:
         usuario, senha = obter_obrigatorias("pegasus", "usuario", "senha")
 
-        if 'douramotors' in nome_empresa.lower():
+        nome = (nome_empresa or "").lower()
+        if 'douramotors' in nome:
             contrato = obter("pegasus", "contrato", "434")
-            print(f'1 contrato: {contrato}')
-        if 'golden' in nome_empresa.lower():
+        elif 'golden' in nome:
             contrato = obter("pegasus", "contrato2", "435")
-            print(f'2 contrato: {contrato}')
+        else:
+            raise ValueError(f"Empresa sem contrato mapeado: {nome_empresa!r}")
+        debug(f"Login Pegasus com contrato {contrato} ({nome_empresa})")
 
         informar("Iniciando login no Pegasus...")
 
@@ -213,6 +215,11 @@ class ClientePegasus:
         informar(data_emissao_nf)
         #input()
 
+        num_nf_original = str(num_nf or "").strip()
+        # "14/09" -> "14" ; "000123" -> "123"
+        parte_principal = re.split(r"[/\\\-\s]", num_nf_original)[0]
+        num_nf = re.sub(r"\D", "", parte_principal).lstrip("0") or num_nf_original
+
         if not data_emissao_nf:
             data_emissao_nf = datetime.now().strftime("%Y-%m-%d")
         
@@ -221,7 +228,7 @@ class ClientePegasus:
         data_inicial_pegasus = (
             datetime.strptime(data_emissao_pegasus, "%Y-%m-%d") - relativedelta(days=30)
         ).strftime("%Y-%m-%d")
-        informar(f"Consultando XML da NF {num_nf} no Pegasus (emissao: {data_emissao_pegasus} inicial: {data_emissao_pegasus})...")
+        informar(f"Consultando XML da NF {num_nf} (original recebido {num_nf_original}) no Pegasus (emissao: {data_emissao_pegasus} inicial: {data_emissao_pegasus})...")
 
         tipo_documento = str(
             # tipo_documento or obter("pegasus", "tipo_documento", "55")
@@ -276,9 +283,10 @@ class ClientePegasus:
             resp.raise_for_status()
 
             from pathlib import Path
-            _dbg = Path("debug_pegasus")
+            _dbg = Path(__file__).resolve().parent.parent / "debug_pegasus"
             _dbg.mkdir(exist_ok=True)
-            (_dbg / f"clickFiltrar_{num_nf or 'todas'}.html").write_text(
+            nome_seguro = re.sub(r"[^\w.-]", "_", str(num_nf or "todas"))
+            (_dbg / f"clickFiltrar_{nome_seguro}.html").write_text(
                 resp.text, encoding="utf-8"
             )
 
@@ -291,11 +299,16 @@ class ClientePegasus:
                     dados_grid, num_nf, valor_holmes
                 )
                 if dados_xml.erros:
-                    raise RuntimeError(f"TE01: NF {num_nf} nao encontrada no Pegasus")
+                    vistos = sorted({(str(i.get("nota")), str(i.get("cnpjdest"))) for i in dados_grid if isinstance(i, dict)})
+                    log_erro(
+                        f"NF {num_nf} ausente. empresa={cnpj_empresa} "
+                        f"nome={nome_empresa} erros={dados_xml.erros} itens={vistos}"
+                    )
+                    raise RuntimeError(f"TE01: NF {num_nf} nao encontrada no Pegasus com a data {data_emissao_pegasus}")
             else:
                 # Grade vazia com filtro por número = nota não encontrada
                 log_erro(f"Pegasus devolveu vazio para NF {num_nf}. Resposta: {resp.text}")
-                raise RuntimeError(f"TE01: NF {num_nf} nao encontrada no Pegasus")
+                raise RuntimeError(f"TE01: NF {num_nf} nao encontrada no Pegasus com a data {data_emissao_pegasus}")
             
             #print(dados_grid)
             print(dados_xml)
@@ -436,24 +449,30 @@ class ClientePegasus:
                         )
                         return None
             else:
-                log_erro(f"Resposta inesperada do printxml: {resp.text[:300]}")
+                amostra = resp.content[:300].decode("utf-8", errors="replace")
+                log_erro(f"Resposta inesperada do printxml: {amostra}")
                 return None
 
-            # Baixa o XML de fato
+                        # Baixa o XML de fato
             resp_xml = self._cliente.get(url_xml)
             debug(f"download xml status={resp_xml.status_code}")
             debug(f"download xml url={resp_xml.url}")
             resp_xml.raise_for_status()
-            if not resp_xml.text.strip():
+
+            # .content = bytes crus, sem decodificacao. Preserva Windows-1252.
+            conteudo_bytes = resp_xml.content
+            if not conteudo_bytes or not conteudo_bytes.strip():
+                log_erro(f"Download XML vazio (chave {chave})")
                 return None
 
             if caminho_destino:
                 caminho = Path(caminho_destino)
                 caminho.parent.mkdir(parents=True, exist_ok=True)
-                caminho.write_text(resp_xml.text, encoding="utf-8")
+                caminho.write_bytes(conteudo_bytes)
                 return str(caminho)
 
-            return resp_xml.text
+            # Sem caminho_destino: retorna como texto apenas para compatibilidade
+            return conteudo_bytes.decode("utf-8", errors="replace")
         except Exception as e:
             log_erro(f"Erro ao baixar XML da chave {chave}: {e}")
             return None
@@ -784,15 +803,27 @@ class ClientePegasus:
             debug(f"Erro ao parsear XML complementar: {e}")
 
 
-_cliente_pegasus: ClientePegasus | None = None
+_clientes: dict[str, ClientePegasus] = {}
+
+
+def _chave_contrato(nome_empresa) -> str:
+    n = (nome_empresa or "").lower()
+    if "douramotors" in n:
+        return "douramotors"
+    if "golden" in n:
+        return "golden"
+    raise ValueError(f"Empresa sem contrato mapeado no Pegasus: {nome_empresa!r}")
 
 
 def obter_cliente(nome_empresa) -> ClientePegasus:
-    global _cliente_pegasus
-    if _cliente_pegasus is None:
-        _cliente_pegasus = ClientePegasus()
-        _cliente_pegasus.login(nome_empresa)
-    return _cliente_pegasus
+    chave = _chave_contrato(nome_empresa)
+    cliente = _clientes.get(chave)
+    if cliente is None:
+        cliente = ClientePegasus()
+        if not cliente.login(nome_empresa):
+            raise Exception(f"TE01: Falha no login do Pegasus ({chave})")
+        _clientes[chave] = cliente
+    return cliente
 
 
 def fazer_login_pegasus(cnpj_empresa: str | None = None) -> ClientePegasus:
