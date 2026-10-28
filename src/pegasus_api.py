@@ -22,6 +22,9 @@ from decimal import Decimal, InvalidOperation
 
 _TIMEOUT_PADRAO = 120
 
+class SessaoExpirada(Exception):
+    """Sessao do Pegasus invalidada durante o download (resposta NEWSESSION)."""
+    pass
 
 @dataclass
 class DadosXML:
@@ -323,7 +326,8 @@ class ClientePegasus:
                     caminho_xml = baixar_xml_nf(
                         chave_limpa,
                         caminho_destino=f"C:/Users/User/Documents/lancamento-notas-servicos/downloads/{dados_xml.numero_nota}.xml",
-                        nome_empresa=nome_empresa
+                        nome_empresa=nome_empresa,
+                        cnpj_empresa=cnpj_empresa,
                     )
                     if caminho_xml:
                         informar(f"XML da NF {dados_xml.numero_nota} salvo em: {caminho_xml}")
@@ -337,6 +341,13 @@ class ClientePegasus:
             else:
                 log_erro(f"NF {dados_xml.numero_nota} sem chave de acesso; XML nao baixado")
             print(f'caminho xml {caminho_xml}')
+
+            if not caminho_xml:
+                raise RuntimeError(
+                    f"TE01: Nao foi possivel baixar o XML da NF "
+                    f"{dados_xml.numero_nota}"
+                )
+
 
             # print(f'DADOS DO XML1: {dados_xml}')
             xml = LerXML(str(caminho_xml))
@@ -421,6 +432,8 @@ class ClientePegasus:
 
             # CASO 1: o corpo eh uma URL direta (comportamento antigo)
             url_xml = resp.text.strip()
+            if url_xml == "NEWSESSION":
+                raise SessaoExpirada("Sessao do Pegasus expirou (NEWSESSION)")
             if url_xml.startswith("http"):
                 pass  # segue o fluxo normal
 
@@ -473,6 +486,8 @@ class ClientePegasus:
 
             # Sem caminho_destino: retorna como texto apenas para compatibilidade
             return conteudo_bytes.decode("utf-8", errors="replace")
+        except SessaoExpirada:
+            raise
         except Exception as e:
             log_erro(f"Erro ao baixar XML da chave {chave}: {e}")
             return None
@@ -1009,8 +1024,28 @@ def baixar_documento(caminho, url):
 
 
 
-def baixar_xml_nf(chave_nfe: str, caminho_destino: str | Path , nome_empresa: str) -> str | None:
+def baixar_xml_nf(
+    chave_nfe: str,
+    caminho_destino: str | Path,
+    nome_empresa: str,
+    cnpj_empresa: str | None = None,
+) -> str | None:
     """Baixa o XML completo de uma NF pela chave de acesso, reaproveitando
-    a sessao ja autenticada no Pegasus."""
+    a sessao ja autenticada no Pegasus. Se a sessao tiver expirado
+    (resposta NEWSESSION), refaz o login e tenta mais uma vez."""
     cliente = obter_cliente(nome_empresa)
-    return cliente.baixar_xml(chave_nfe, caminho_destino)
+    try:
+        return cliente.baixar_xml(chave_nfe, caminho_destino)
+    except SessaoExpirada:
+        log_erro(
+            "Sessao do Pegasus expirou (NEWSESSION); refazendo login e "
+            "tentando baixar o XML de novo."
+        )
+        _clientes.pop(_chave_contrato(nome_empresa), None)
+        cliente = obter_cliente(nome_empresa)
+        if cnpj_empresa:
+            try:
+                cliente.selecionar_empresa(cnpj_empresa)
+            except Exception as e:
+                log_erro(f"Relogin: falha ao selecionar empresa {cnpj_empresa}: {e}")
+        return cliente.baixar_xml(chave_nfe, caminho_destino)

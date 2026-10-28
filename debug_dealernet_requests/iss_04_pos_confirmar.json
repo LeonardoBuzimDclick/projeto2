@@ -2,6 +2,6 @@
   "gxstate_pos_confirmar": {
     "GridtributoauxContainerData": "{\"GridName\":\"Gridtributoaux\",\"Class\":\"WorkWith\",\"Cellpadding\":\"1\",\"Cellspacing\":\"2\",\"Backcolorstyle\":\"3\",\"CmpContext\":\"\",\"InMasterPage\":\"false\",\"Allowselection\":\"0\",\"Selectioncolor\":\"0\",\"Allowhover\":\"0\",\"Hovercolor\":\"0\",\"Allowcollapsing\":\"0\",\"Collapsed\":\"0\",\"Wrapped\":false,\"Columns\":[{\"Value\":\"\",\"Enabled\":\"0\"},{\"Value\":\"\"},{\"Value\":\"\"}],\"Count\":0}",
     "nRC_Gridtributoaux": "0",
-    "vNOTAFISCALITEMTRIBUTO_TRIBUTOCODP": "306"
+    "vNOTAFISCALITEMTRIBUTO_TRIBUTOCODP": "305"
   }
 }
