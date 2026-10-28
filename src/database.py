@@ -6,6 +6,7 @@ from contextlib import contextmanager
 from typing import Any
 
 from .config import obter, _DIR_RAIZ
+from .logger import erro as log_erro
 
 STATUS_PENDENTE = 0
 STATUS_SUCESSO = 1
@@ -76,6 +77,13 @@ def criar_tabela():
             CREATE INDEX IF NOT EXISTS idx_numero_nota
             ON controle_nf_servico(numero_nota)
         """)
+        colunas = {r[1] for r in conn.execute(f"PRAGMA table_info({TABELA})")}
+        if "chave_nfe" not in colunas:
+            conn.execute(f"ALTER TABLE {TABELA} ADD COLUMN chave_nfe TEXT")
+        conn.execute(f"""
+            CREATE INDEX IF NOT EXISTS idx_chave_nfe
+            ON {TABELA}(chave_nfe)
+        """)
 
 
 def inserir_nf(dados: dict) -> int | None:
@@ -88,8 +96,8 @@ def inserir_nf(dados: dict) -> int | None:
                     (processo_holmes_id, tarefa_holmes_id, numero_nota,
                      cnpj_fornecedor, fornecedor_nome, valor_total, status,
                      motivo, codigo_dealernet, numero_titulo_dealernet,
-                     dados_originais)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                     dados_originais, chave_nfe)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                 (
                     dados.get("processo_holmes_id"),
                     dados.get("tarefa_holmes_id"),
@@ -102,10 +110,13 @@ def inserir_nf(dados: dict) -> int | None:
                     dados.get("codigo_dealernet"),
                     dados.get("numero_titulo_dealernet"),
                     json.dumps(dados, ensure_ascii=False, default=str),
+                    dados.get("chave_nfe"),
                 ),
             )
             return cursor.lastrowid
-        except sqlite3.IntegrityError:
+        except sqlite3.IntegrityError as e:
+            log_erro(f"inserir_nf: IntegrityError processo={dados.get('processo_holmes_id')} "
+                     f"nota={dados.get('numero_nota')}: {e}")
             return None
 
 
@@ -115,7 +126,8 @@ def inserir_ou_atualizar_nf(dados: dict) -> int | None:
     numero_nota = dados.get("numero_nota", "")
     cnpj = dados.get("cnpj_fornecedor", "")
 
-    existente = obter_por_nf(numero_nota, cnpj)
+    processo = dados.get("processo_holmes_id")
+    existente = obter_por_processo_holmes(processo) if processo else None
     if existente:
         atualizar_status(
             existente["id"],
@@ -123,6 +135,7 @@ def inserir_ou_atualizar_nf(dados: dict) -> int | None:
             dados.get("motivo", "Reinserido"),
             dados.get("codigo_dealernet"),
             dados.get("numero_titulo_dealernet"),
+            chave_nfe=dados.get("chave_nfe"),
         )
         return existente["id"]
 
@@ -135,14 +148,17 @@ def atualizar_status(
     motivo: str | None = None,
     codigo_dealernet: str | None = None,
     numero_titulo_dealernet: str | None = None,
+    chave_nfe: str | None = None,
 ):
     with _conexao() as conn:
         conn.execute(
             f"""UPDATE {TABELA}
                 SET status = ?, motivo = ?, codigo_dealernet = ?,
-                    numero_titulo_dealernet = ?, atualizado_em = ?
+                    numero_titulo_dealernet = ?,
+                    chave_nfe = COALESCE(?, chave_nfe), atualizado_em = ?
                 WHERE id = ?""",
-            (status, motivo, codigo_dealernet, numero_titulo_dealernet, datetime.now(), registro_id),
+            (status, motivo, codigo_dealernet, numero_titulo_dealernet,
+             chave_nfe, datetime.now(), registro_id),
         )
 
 
@@ -168,6 +184,31 @@ def obter_por_nf(numero_nota: str, cnpj_fornecedor: str) -> dict | None:
             (numero_nota, cnpj_fornecedor),
         ).fetchone()
         return dict(row) if row else None
+
+
+
+def obter_duplicata(numero_nota, cnpj_fornecedor, chave_nfe, valor_total) -> dict | None:
+    """Linha de nota JA LANCADA no DealerNet que seja a mesma nota fiscal."""
+    criar_tabela()
+    with _conexao() as conn:
+        rows = conn.execute(
+            f"""SELECT * FROM {TABELA}
+                WHERE numero_nota = ? AND cnpj_fornecedor = ?
+                  AND status = {STATUS_SUCESSO}
+                  AND codigo_dealernet IS NOT NULL
+                  AND TRIM(codigo_dealernet) <> ''
+                ORDER BY id DESC""",
+            (numero_nota, cnpj_fornecedor),
+        ).fetchall()
+    for row in rows:
+        row = dict(row)
+        if row.get("chave_nfe"):
+            if row["chave_nfe"] == chave_nfe:
+                return row
+        elif abs(float(row.get("valor_total") or 0) - float(valor_total or 0)) < 0.01:
+            return row  # linha antiga, sem chave: compara pelo valor
+    return None
+
 
 
 def obter_por_processo_holmes(processo_holmes_id: str) -> dict | None:

@@ -786,7 +786,14 @@ class DealerNetRequests:
             allow_redirects=True,
             timeout=90,
         )
-        pagina.raise_for_status()
+        try:
+            pagina.raise_for_status()
+        except Exception as e:
+            raise RuntimeError(
+                f"DealerNet respondeu HTTP {pagina.status_code} ao abrir a "
+                f"página de login (LoginAux). O portal pode estar fora do ar "
+                f"ou instável — verifique se abre no navegador."
+            ) from e
         self.state.extrair_da_pagina(pagina.text)
         if not self.state.gx_state:
             log_erro("Nao foi possivel extrair GXState do LoginAux.")
@@ -3592,6 +3599,9 @@ class DealerNetRequests:
         try:
             if empresa_dealernet == 'Golden Motors - Presidente Prudente (03621547/0006-07)':
                 empresa_dealernet = 'Golden Motors - P Prudente (03621547/0006-07)'
+
+            elif empresa_dealernet == 'Douramotors - Tservice (02199684/0005-51)':
+                empresa_dealernet = 'Douramotors - T service (02199684/0005-51)'
 
             codigo_dealernet = codigo_empresa_por_nome(empresa_dealernet)
             if not codigo_dealernet:

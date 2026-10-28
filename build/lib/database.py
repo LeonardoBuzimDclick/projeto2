@@ -180,7 +180,7 @@ def obter_por_processo_holmes(processo_holmes_id: str) -> dict | None:
         return dict(row) if row else None
 
 
-def listar_pendentes(limite: int = 50) -> list[dict]:
+def listar_pendentes(limite: int = 200) -> list[dict]:
     criar_tabela()
     with _conexao() as conn:
         rows = conn.execute(

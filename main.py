@@ -27,6 +27,7 @@ from src.database import (
     criar_tabela,
     inserir_ou_atualizar_nf,
     obter_por_nf,
+    obter_duplicata,
 )
 from src.de_para import traduzir_conta_gerencial, traduzir_departamento
 from src.dealernet_requests import DealerNetRequests
@@ -54,6 +55,44 @@ from src.relatorio import (
 )
 from src.extrator_xml import LerXML
 import runner
+import functools
+import time
+import httpx
+
+
+def _com_retry(tentativas: int = 3, espera_base: int = 2):
+    """Retenta a funcao em erros transitorios do Holmes (5xx / timeout / conexao).
+    Erros 4xx (cliente) sobem direto, sem retry.
+    """
+    def decorator(funcao):
+        @functools.wraps(funcao)
+        def wrapper(*args, **kwargs):
+            for tentativa in range(1, tentativas + 1):
+                try:
+                    return funcao(*args, **kwargs)
+                except httpx.HTTPStatusError as e:
+                    status = e.response.status_code
+                    if status < 500 or tentativa == tentativas:
+                        raise
+                    espera = espera_base ** tentativa
+                    informar(
+                        f"{funcao.__name__} retornou HTTP {status}; "
+                        f"tentando novamente em {espera}s "
+                        f"({tentativa}/{tentativas})"
+                    )
+                    time.sleep(espera)
+                except (httpx.TimeoutException, httpx.ConnectError) as e:
+                    if tentativa == tentativas:
+                        raise
+                    espera = espera_base ** tentativa
+                    informar(
+                        f"{funcao.__name__} falhou ({type(e).__name__}); "
+                        f"tentando novamente em {espera}s "
+                        f"({tentativa}/{tentativas})"
+                    )
+                    time.sleep(espera)
+        return wrapper
+    return decorator
 
 NOME_BOT = "RPA - Lancamento NFS - Saldanha Moreira"
 DATA_CORTE_FORCAR_SUCESSO = "2026-10-15"
@@ -159,6 +198,27 @@ def _tarefa_webhook_aberta(processo_id: str) -> str | None:
     return None
 
 
+
+STATUS_PROCESSO_CONCLUIDO = {"closed"}
+STATUS_PROCESSO_CANCELADO = {"canceled", "cancelled"}  # valor a confirmar no Holmes
+
+
+def _situacao_processo(processo_id: str) -> tuple[str | None, str]:
+    """(id da tarefa 'webhook | RPA' aberta ou None, status do processo no Holmes)."""
+    resposta = _get_cliente().get(f"/v1/processes/{processo_id}")
+    resposta.raise_for_status()
+    processo = resposta.json()
+    status = str(processo.get("status") or "").strip().lower()
+    for atividade in processo.get("current_activities", []):
+        if (
+            atividade.get("status") == "opened"
+            and atividade.get("name") == "webhook | RPA"
+        ):
+            return atividade["id"], status
+    return None, status
+
+
+@_com_retry(tentativas=3, espera_base=5)
 def _tarefa_id_alternativo(process_id):
     debug(f"Consultando processo Holmes: {process_id}")
     nome_tarefa = "webhook | RPA"
@@ -714,6 +774,7 @@ def _processar_tarefa(
                 "cnpj_fornecedor": xml.cnpj_fornecedor,
                 "fornecedor_nome": xml.fornecedor_nome,
                 "valor_total": float(xml.valor_total),
+                "chave_nfe": xml.chave_nfe,
             }
         )
         if dados["valor_holmes"] > 0 and xml.valor_total > 0:
@@ -725,9 +786,17 @@ def _processar_tarefa(
                 )
 
         if gravar:
-            existente = obter_por_nf(xml.numero_nota, xml.cnpj_fornecedor)
-            if existente and existente.get("status") == STATUS_SUCESSO:
+            existente = obter_duplicata(
+                xml.numero_nota, xml.cnpj_fornecedor, xml.chave_nfe, xml.valor_total
+            )
+            if existente:
                 mensagem = "DUPL: Nota ja processada com sucesso anteriormente"
+                informar(
+                    f"DUPL: NF {xml.numero_nota}/{xml.cnpj_fornecedor} ja lancada "
+                    f"(registro id={existente['id']}, processo={existente.get('processo_holmes_id')}, "
+                    f"cod_dealernet={existente.get('codigo_dealernet')}, "
+                    f"criado_em={existente.get('criado_em')})"
+                )
                 completar_tarefa(
                     tarefa.id,
                     obter("holmes", "acao_sucesso", "Flow_sucesso"),
@@ -1033,11 +1102,12 @@ def _processar_fila_central(
         "concluidas": 0,
         "erros": 0,
         "ignoradas": 0,
+        "encerradas": 0,
     }
     try:
         itens = central.listar_abertas()
-        limite = min(args.limite or len(itens), len(itens))
-        itens = itens[:limite]
+        # limite = min(args.limite or len(itens), len(itens))
+        # itens = itens[:limite]
         resumo["encontradas"] = len(itens)
         informar(
             f"Central de Processamento: {len(itens)} "
@@ -1047,6 +1117,8 @@ def _processar_fila_central(
         # Pré-processa: resolve tarefa_id/processo_id e separa so os validos
         itens_validos = []
         for item in itens:
+            if args.limite and len(itens_validos) >= args.limite:
+                break
             request_id = str(item.get("id") or "").strip()
             if not request_id:
                 resumo["ignoradas"] += 1
@@ -1057,10 +1129,28 @@ def _processar_fila_central(
             informar(f"Processo {processo_id} - TAREFA {tarefa_id}")
             if processo_id:
                 try:
-                    tarefa_atual = _tarefa_webhook_aberta(processo_id)
+                    tarefa_atual, status_processo = _situacao_processo(processo_id)
                 except Exception as exc:
                     log_erro(f"Processo {processo_id}: falha ao consultar etapa: {exc}")
                     resumo["ignoradas"] += 1
+                    continue
+                if status_processo in STATUS_PROCESSO_CONCLUIDO | STATUS_PROCESSO_CANCELADO:
+                    cancelado = status_processo in STATUS_PROCESSO_CANCELADO
+                    mensagem = (
+                        f"Processo ja encerrado no Holmes (status={status_processo}); "
+                        "solicitacao encerrada sem processamento"
+                    )
+                    informar(f"Processo {processo_id}: {mensagem}")
+                    if args.gravar:
+                        try:
+                            central.alterar_status(
+                                request_id,
+                                "concluida",
+                                mensagem,
+                            )
+                        except Exception as exc:
+                            log_erro(f"Solicitacao {request_id}: falha ao encerrar na Central: {exc}")
+                    resumo["encerradas"] += 1
                     continue
                 if not tarefa_atual:
                     informar(f"Processo {processo_id} fora da etapa webhook | RPA; aguardando retorno")

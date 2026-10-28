@@ -22,7 +22,7 @@ try {
     }
 
     Write-Output "### Iniciando execucao ###"
-    python $PSScriptRoot\main.py --central --gravar @args
+    python $PSScriptRoot\main.py --central --gravar --limite 300 @args
     # python $PSScriptRoot\main.py  --gravar --limite 1 @args
     $codigoSaida = $LASTEXITCODE
 

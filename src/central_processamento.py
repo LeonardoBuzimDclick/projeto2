@@ -134,14 +134,31 @@ class CentralProcessamento:
 
     def listar_abertas(self) -> list[dict[str, Any]]:
         """Lista solicitacoes novas ou pendentes do tipo/identificacao configurados."""
-        resposta = self._requisicao(
-            "GET",
-            "/api/request-center/requests/open",
-            params={"requestTypeCode": self.tipo},
-        )
+        # resposta = self._requisicao(
+        #     "GET",
+        #     "/api/request-center/requests/open",
+        #     params={"requestTypeCode": self.tipo, "limit": 200},
+        # )
+        todos: list[dict[str, Any]] = []
+        offset = 0
+        while True:
+            resposta = self._requisicao(
+                "GET",
+                "/api/request-center/requests/open",
+                params={
+                    "requestTypeCode": self.tipo,
+                    "limit": 200,
+                    "offset": offset,
+                },
+            )
+            lote = self._lista_resposta(resposta)
+            todos.extend(lote)
+            if len(lote) < 200:
+                break
+            offset += 200
         itens = [
             item
-            for item in self._lista_resposta(resposta)
+            for item in todos
             if str(item.get("status") or "").lower() in {"nova", "pendente"}
             and item.get("requestTypeCode") in (None, "", self.tipo)
             and (
@@ -151,8 +168,9 @@ class CentralProcessamento:
             )
         ]
         itens.sort(
-            key=lambda item: str(
-                item.get("createdAt") or item.get("created_at") or ""
+            key=lambda item: (
+                0 if str(item.get("status") or "").lower() == "nova" else 1,
+                str(item.get("createdAt") or item.get("created_at") or ""),
             )
         )
         return itens
