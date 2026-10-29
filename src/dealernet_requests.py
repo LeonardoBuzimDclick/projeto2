@@ -2990,9 +2990,11 @@ class DealerNetRequests:
         soma = Decimal("0")
         for indice, rateio in enumerate(rateios, start=1):
             departamento = str(rateio.get("Departamento", "")).strip()
-            valor = _formatar_valor_dealernet(
-                str(rateio.get("Rateio_Departamento") or rateio.get("Valor") or "")
-            )
+            valor_bruto = rateio.get("Rateio_Departamento") or rateio.get("Valor") or ""
+            valor = _formatar_valor_dealernet(str(valor_bruto))
+            if len(rateios) == 1 and valor in ("", "0,00"):
+                # Rateio unico sem valor informado = 100% da NF
+                valor = _formatar_valor_dealernet(valor_total)
             # empresa_item = str(
             #     rateio.get("Empresa") or empresa or self._empresa_codigo
             # ).strip()

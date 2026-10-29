@@ -383,6 +383,7 @@ def _dados_da_tarefa(tarefa: TarefaHolmes) -> dict[str, Any]:
                     "VALOR_NF_HOLMES",
                     "Valor total",
                     "Valor_total_xml",
+                    "Valor Total da NF",
                 )
                 if not valor_total:
                     soma_custos = sum(
@@ -394,6 +395,41 @@ def _dados_da_tarefa(tarefa: TarefaHolmes) -> dict[str, Any]:
                     if soma_custos:
                         valor_total = str(soma_custos)
                 valores = [("valor", valor_total)]
+            
+            # NOVO: vários vencimentos sem valores individuais.
+            # Divide o total pela quantidade e usa a última parcela como
+            # "resto" para garantir que a soma feche exatamente o total.
+            if not valores and len(vencimentos) > 1:
+                valor_total_bruto = _propriedade(
+                    tarefa,
+                    "VALOR_NF_HOLMES",
+                    "Valor total",
+                    "Valor_total_xml",
+                    "Valor Total da NF",
+                )
+                if not valor_total_bruto:
+                    soma_custos = sum(
+                        Decimal(str(valor))
+                        for chave, valor in tarefa.propriedades.items()
+                        if re.match(r"^\s*Custo\s*-\s*.+$", str(chave), flags=re.IGNORECASE)
+                        and valor not in (None, "")
+                    )
+                    if soma_custos:
+                        valor_total_bruto = str(soma_custos)
+
+                total_dec = _decimal(str(valor_total_bruto))
+
+                if total_dec > 0:
+                    qtd = len(vencimentos)
+                    valor_parcela = (total_dec / qtd).quantize(Decimal("0.01"))
+                    anteriores = valor_parcela * (qtd - 1)
+                    ultima = (total_dec - anteriores).quantize(Decimal("0.01"))
+
+                    valores = [
+                        ("valor", str(valor_parcela))
+                        for _ in range(qtd - 1)
+                    ] + [("valor", str(ultima))]
+
             if len(vencimentos) == len(valores):
                 parcelas = [
                     {"Vencimento": vencimento, "Valor": valor}
